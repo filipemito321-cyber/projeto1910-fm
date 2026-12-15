@@ -255,7 +255,7 @@
     }
 
     // --- INITIAL DATA ---
-    const STORAGE_KEY = "projeto1910_standalone_v1";
+    const STORAGE_KEY = "projeto1910_standalone_v2";
 
     const DEFAULT_STATE = {
       activeTab: "painel",
@@ -269,7 +269,7 @@
       elencoSearch: "",
       params: {
         dataBase: "2026-12-31",
-        dividaInicial: 2385000000,
+        dividaInicial: 2800000000,
         metaReducaoDivida: 450000000,
         taxaJurosMensal: 0.0085,
         tetoFolhaMensal: 22000000,
@@ -280,16 +280,14 @@
         mesAtualSave: 1
       },
       debts: [
-        { id: "DIV-001", credor: "Caixa Econômica Federal (Neo Química Arena)", saldoAtual: 710000000, taxaMensal: 0.0075, parcelaMensal: 6800000, vencimento: "2041-12-31" },
-        { id: "DIV-002", credor: "PGFN / União (Parcelamento Fiscal Federal)", saldoAtual: 520000000, taxaMensal: 0.0080, parcelaMensal: 4500000, vencimento: "2036-12-31" },
-        { id: "DIV-003", credor: "RCE — Regime Centralizado de Execuções", saldoAtual: 295000000, taxaMensal: 0.0070, parcelaMensal: 3200000, vencimento: "2034-12-31" },
-        { id: "DIV-004", credor: "Clubes Estrangeiros / FIFA (Transferban)", saldoAtual: 185000000, taxaMensal: 0.0095, parcelaMensal: 4200000, vencimento: "2028-06-30" },
-        { id: "DIV-005", credor: "CNRD / Clubes Nacionais", saldoAtual: 140000000, taxaMensal: 0.0090, parcelaMensal: 2600000, vencimento: "2029-12-31" },
-        { id: "DIV-006", credor: "Ex-Jogadores e Comissões Técnicas", saldoAtual: 165000000, taxaMensal: 0.0085, parcelaMensal: 2800000, vencimento: "2029-06-30" },
-        { id: "DIV-007", credor: "Instituições Financeiras / Bancos", saldoAtual: 135000000, taxaMensal: 0.0125, parcelaMensal: 3100000, vencimento: "2028-12-31" },
-        { id: "DIV-008", credor: "Empresários e Intermediários", saldoAtual: 95000000, taxaMensal: 0.0080, parcelaMensal: 1400000, vencimento: "2029-12-31" },
-        { id: "DIV-009", credor: "Fornecedores Operacionais", saldoAtual: 75000000, taxaMensal: 0.0075, parcelaMensal: 1100000, vencimento: "2028-12-31" },
-        { id: "DIV-010", credor: "FGTS / INSS / Tributos", saldoAtual: 65000000, taxaMensal: 0.0080, parcelaMensal: 950000, vencimento: "2031-12-31" }
+        { id: "DIV-001", credor: "Neo Química Arena (Caixa — Balanço: R$ 630 Mi | Execução: R$ 536,09 Mi / Recálculo: R$ 280,34 Mi)", saldoAtual: 630000000, taxaMensal: 0.0075, parcelaMensal: 6200000, vencimento: "2041-12-31" },
+        { id: "DIV-002", credor: "Dívida Tributária PGFN / União (6 meses em atraso — Risco perda desconto R$ 600 Mi)", saldoAtual: 679000000, taxaMensal: 0.0080, parcelaMensal: 5800000, vencimento: "2036-12-31" },
+        { id: "DIV-003", credor: "Credores do Futebol & Lista Judicial (~250 credores — Suspensão 60 dias)", saldoAtual: 862000000, taxaMensal: 0.0085, parcelaMensal: 7500000, vencimento: "2032-12-31" },
+        { id: "DIV-004", credor: "Pendências Elenco Atual (Direitos de Imagem e Folha fora da lista judicial)", saldoAtual: 60000000, taxaMensal: 0.0095, parcelaMensal: 5000000, vencimento: "2027-06-30" },
+        { id: "DIV-005", credor: "Clubes Estrangeiros / FIFA (Transferbans e Acordos Emergenciais)", saldoAtual: 142500000, taxaMensal: 0.0095, parcelaMensal: 4200000, vencimento: "2028-06-30" },
+        { id: "DIV-006", credor: "Instituições Financeiras / Bancos", saldoAtual: 185000000, taxaMensal: 0.0125, parcelaMensal: 3600000, vencimento: "2028-12-31" },
+        { id: "DIV-007", credor: "FGTS / INSS / Tributos Correntes", saldoAtual: 131500000, taxaMensal: 0.0080, parcelaMensal: 1800000, vencimento: "2031-12-31" },
+        { id: "DIV-008", credor: "Fornecedores Operacionais e Clube Social", saldoAtual: 110000000, taxaMensal: 0.0075, parcelaMensal: 1500000, vencimento: "2029-12-31" }
       ],
       transferbans: [
         { id: "TB-001", credor: "Santos Laguna (México) — Félix Torres", motivo: "Parcelas em atraso da compra de Félix Torres (FIFA)", valor: 42000000, vencimento: "2026-11-30", status: "Ativo" },
@@ -499,7 +497,7 @@
             <div class="card card-kpi">
               <div class="kpi-label">Dívida Consolidada Atual</div>
               <div class="kpi-value">${fmtBRL(m.dividaAtual)}</div>
-              <div class="kpi-sub">Base Dez/2026: ${fmtBRL(state.params.dividaInicial)}</div>
+              <div class="kpi-sub">Balanço 2026 (Déficit 10m: R$ 392,2 Mi)</div>
             </div>
             <div class="card card-kpi">
               <div class="kpi-label">Caixa Total do Clube</div>
@@ -527,12 +525,12 @@
               <div class="progress-track"><div class="progress-fill" style="width:${(m.pctMetaDivida * 100).toFixed(1)}%"></div></div>
               <div class="grid-2" style="margin:12px 0;">
                 <div style="background:#000;padding:10px;border-radius:8px;border:1px solid var(--border);">
-                  <div class="kpi-label">Dívida Paga no Save</div>
-                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${fmtBRL(m.totalPagoDivida)}</div>
+                  <div class="kpi-label">Déficit (10 Primeiros Meses)</div>
+                  <div style="font-size:15px;font-weight:900;margin-top:3px;">R$ 392.200.000</div>
                 </div>
                 <div style="background:#000;padding:10px;border-radius:8px;border:1px solid var(--border);">
-                  <div class="kpi-label">Juros Est. Próx. Mês</div>
-                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${fmtBRL(m.jurosProximoMes)}</div>
+                  <div class="kpi-label">Dívida Paga no Save</div>
+                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${fmtBRL(m.totalPagoDivida)}</div>
                 </div>
               </div>
               <button class="btn btn-primary" onclick="setTab('gestao')">Abrir Gestão do Clube, Empréstimos & Transferbans →</button>
@@ -797,6 +795,27 @@
       } else {
         subContent = `
           <div class="section-stack">
+            <div class="card">
+              <div class="card-title">Diagnóstico Financeiro — Balanço 2026 (Dívida Total: ~R$ 2,80 Bilhões | Déficit 10m: R$ 392,2 Mi)</div>
+              <div class="grid-3" style="margin-top:10px;">
+                <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:12px;">
+                  <span class="badge-white">Neo Química Arena (Caixa)</span>
+                  <div style="font-size:16px;font-weight:900;margin-top:6px;">R$ 630,00 Mi (Balanço)</div>
+                  <div class="kpi-sub">Execução judicial: <strong>R$ 536,09 Mi</strong>. Recálculo preliminar aponta possível queda para <strong>R$ 280,34 Mi</strong> após auditoria (conversas suspensas).</div>
+                </div>
+                <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:12px;">
+                  <span class="badge-white">Credores do Futebol</span>
+                  <div style="font-size:16px;font-weight:900;margin-top:6px;">R$ 862,00 Mi (Suspensos 60d)</div>
+                  <div class="kpi-sub">Cerca de <strong>250 credores</strong> (até ~R$ 1 bi relatado). Fora da lista judicial: <strong>R$ 60 Mi</strong> em pendências (imagem/folha) com o elenco atual.</div>
+                </div>
+                <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:12px;">
+                  <span class="badge-white">Dívida Tributária (PGFN)</span>
+                  <div style="font-size:16px;font-weight:900;margin-top:6px;">R$ 679,00 Mi (6m atraso)</div>
+                  <div class="kpi-sub">Acordo reduziu de R$ 1,2 bi para R$ 679 Mi, mas 6 meses de atraso colocam em risco <strong>desconto de ~R$ 600 Mi</strong> se rescindido.</div>
+                </div>
+              </div>
+            </div>
+
             <form class="card" onsubmit="amortizeDebt(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
               <div class="field" style="flex:1;min-width:220px;">
                 <label>Amortizar Bloco de Dívida</label>
@@ -877,7 +896,7 @@
               Meus Contratos (${state.loanContracts.length})
             </button>
             <button class="btn ${state.gestaoSubTab === "dividas" ? "btn-primary" : ""}" onclick="setGestaoSub('dividas')">
-              Passivo Consolidado (10 Blocos)
+              Passivo Consolidado (R$ 2,80 Bi)
             </button>
           </div>
 
