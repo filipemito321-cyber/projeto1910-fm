@@ -3,1577 +3,1596 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0d0d" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="projeto1910" />
-  <title>projeto1910 — Gestão Financeira & Esportiva</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <meta name="theme-color" content="#000000" />
+  <title>projeto1910 — Sport Club Corinthians Paulista | PES 2027</title>
   <style>
-    body {
-      background-color: #0a0a0a;
-      color: #f5f5f5;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    :root {
+      --bg: #050505;
+      --card: #0e0e0e;
+      --card-2: #161616;
+      --border: rgba(255,255,255,0.22);
+      --border-strong: #ffffff;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --accent: #ffffff;
+      --accent-text: #000000;
     }
-    /* Custom thin scrollbar for mobile & desktop tables */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #121212; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #c8102e; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(0,0,0,0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; max-width: 1240px; margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-title h1 { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; color: #fff; }
+    .badge-white {
+      background: #fff; color: #000; font-size: 10px; font-weight: 900;
+      padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-dark {
+      background: #1f1f1f; color: #e5e5e5; border: 1px solid var(--border);
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; text-transform: uppercase;
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      border: 1px solid var(--border); background: #141414; color: #fff; transition: 0.15s;
+    }
+    .btn:hover { background: #242424; }
+    .btn-primary {
+      background: #fff; color: #000; border-color: #fff;
+    }
+    .btn-primary:hover { background: #e5e5e5; }
+    .btn-full { width: 100%; padding: 10px; }
+
+    /* NAV */
+    nav {
+      display: flex; overflow-x: auto; border-top: 1px solid rgba(255,255,255,0.1);
+      background: #080808; max-width: 1240px; margin: 0 auto; padding: 0 8px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 11px 14px; font-size: 13px; font-weight: 700; white-space: nowrap;
+      background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted);
+    }
+    .tab-btn:hover { color: #fff; }
+    .tab-btn.active {
+      background: #fff; color: #000; border-bottom-color: #fff;
+    }
+    .tab-pill {
+      display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 99px;
+      font-size: 10px; font-weight: 900; background: #fff; color: #000;
+    }
+    .tab-btn.active .tab-pill { background: #000; color: #fff; }
+
+    /* MAIN & GRID */
+    main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+    .section-stack { display: flex; flex-direction: column; gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    /* CARDS */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .card-kpi {
+      border-left: 4px solid #fff;
+    }
+    .card-highlight {
+      border: 2px solid #fff;
+    }
+    .kpi-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .kpi-value { font-size: 22px; font-weight: 900; color: #fff; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card-title { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; color: #fff; margin-bottom: 6px; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+    /* PROGRESS BAR */
+    .progress-track {
+      width: 100%; height: 12px; background: #1a1a1a; border: 1px solid var(--border);
+      border-radius: 99px; overflow: hidden; margin: 10px 0;
+    }
+    .progress-fill { height: 100%; background: #fff; transition: width 0.3s; }
+
+    /* INPUTS & FORMS */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    input[type="text"], input[type="number"], input[type="url"], select {
+      width: 100%; background: #000; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #fff;
+    }
+    input:focus, select:focus { outline: none; border-color: #fff; }
+    input[type="range"] { width: 100%; accent-color: #fff; cursor: pointer; }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th {
+      background: #000; color: var(--muted); font-weight: 800; padding: 10px 12px;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .num-input {
+      width: 48px !important; text-align: center; font-weight: 900 !important;
+      background: #fff !important; color: #000 !important; padding: 4px !important;
+    }
+
+    /* SUB-TABS */
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+    /* JERSEY ANIMATION */
+    @keyframes floatJersey {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .jersey-box {
+      background: #000; border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .jersey-svg { width: 100%; max-width: 280px; animation: floatJersey 4s ease-in-out infinite; }
+    .spot-item {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #000; color: #fff; font-size: 12px; margin-bottom: 6px; text-align: left;
+    }
+    .spot-item.selected { background: #fff; color: #000; font-weight: 900; border-color: #fff; }
+
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 99;
+      background: #fff; color: #000; border: 2px solid #000;
+      padding: 12px 16px; border-radius: 12px; font-size: 12px; font-weight: 900;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.8); display: none; max-width: 340px;
+    }
+    footer {
+      border-top: 1px solid var(--border); padding: 16px; text-align: center;
+      font-size: 11px; color: var(--muted); background: #000;
+    }
   </style>
 </head>
-<body class="bg-neutral-950 text-neutral-100 antialiased selection:bg-red-700 selection:text-white">
-  <div id="root"></div>
+<body>
 
-  <script type="text/babel">
-    const { useState, useEffect, useMemo, useRef } = React;
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <!-- CORINTHIANS CREST SVG -->
+        <svg width="42" height="48" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="22" y1="18" x2="98" y2="122" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" />
+          <line x1="98" y1="18" x2="22" y2="122" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M16 12L29 22L23 28L12 16Z" fill="#FFFFFF" />
+          <path d="M104 12L91 22L97 28L108 16Z" fill="#FFFFFF" />
+          <path d="M60 16V124" stroke="#E5E5E5" stroke-width="5" stroke-linecap="round" />
+          <path d="M44 28H76" stroke="#E5E5E5" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="60" cy="14" r="5" stroke="#FFFFFF" stroke-width="3" fill="#000000" />
+          <path d="M32 102C36 120 50 126 60 126C70 126 84 120 88 102" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+          <polygon points="28,104 36,96 38,108" fill="#FFFFFF" />
+          <polygon points="92,104 84,96 82,108" fill="#FFFFFF" />
+          <circle cx="60" cy="70" r="35" fill="#000000" stroke="#FFFFFF" stroke-width="5" />
+          <circle cx="60" cy="70" r="24" fill="#FFFFFF" stroke="#000000" stroke-width="2.5" />
+          <rect x="57" y="34" width="6" height="12" fill="#000000" />
+          <rect x="57" y="94" width="6" height="12" fill="#000000" />
+          <rect x="24" y="67" width="12" height="6" fill="#000000" />
+          <rect x="84" y="67" width="12" height="6" fill="#000000" />
+          <text x="60" y="77" text-anchor="middle" fill="#000000" font-size="22" font-weight="900" font-family="Georgia, serif">CP</text>
+          <rect x="42" y="106" width="36" height="12" rx="2" fill="#000000" stroke="#FFFFFF" stroke-width="1.5" />
+          <text x="60" y="115" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800" font-family="monospace">1910</text>
+        </svg>
+        <div>
+          <div class="brand-title">
+            <h1>projeto1910</h1>
+            <span class="badge-white">PES 2027 • Gogozs Patch</span>
+          </div>
+          <div class="brand-sub" id="header-subtitle">Sport Club Corinthians Paulista • Mês 1 (2026-12-31)</div>
+        </div>
+      </div>
 
-    // --- FORMATTERS ---
-    const fmtBRL = (v) => {
-      const num = Number(v) || 0;
-      return num.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="advanceMonth()">+1 Mês</button>
+        <button class="btn" onclick="exportJSON()">Exportar</button>
+        <button class="btn" onclick="document.getElementById('import-file').click()">Importar</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)" />
+      </div>
+    </div>
+
+    <nav id="main-nav"></nav>
+  </header>
+
+  <main id="app-root"></main>
+
+  <div id="toast"></div>
+
+  <footer>
+    projeto1910 • Sport Club Corinthians Paulista • Master Liga PES 2027 (Gogozs Patch)
+  </footer>
+
+  <script>
+    // --- HELPERS ---
+    function fmtBRL(v) {
+      const n = Number(v) || 0;
+      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    }
+    function fmtPct(v) {
+      return ((Number(v) || 0) * 100).toFixed(2) + "%";
+    }
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3500);
+    }
+
+    // --- INITIAL DATA ---
+    const STORAGE_KEY = "projeto1910_standalone_v1";
+
+    const DEFAULT_STATE = {
+      activeTab: "painel",
+      gestaoSubTab: "bans",
+      jerseySide: "frente",
+      selectedSponsorId: "REC-001",
+      loanSimAmount: 100000000,
+      loanSimMonths: 36,
+      elencoFilterPos: "TODOS",
+      elencoFilterInt: "TODOS",
+      elencoSearch: "",
+      params: {
+        dataBase: "2026-12-31",
+        dividaInicial: 2385000000,
+        metaReducaoDivida: 450000000,
+        taxaJurosMensal: 0.0085,
+        tetoFolhaMensal: 22000000,
+        aliquotaEncargosCLT: 0.35,
+        pctDestinacaoDividaNovosPatrocinios: 0.50,
+        caixaInicial: 145000000,
+        pctOrcamentoSalario: 65,
+        mesAtualSave: 1
+      },
+      debts: [
+        { id: "DIV-001", credor: "Caixa Econômica Federal (Neo Química Arena)", saldoAtual: 710000000, taxaMensal: 0.0075, parcelaMensal: 6800000, vencimento: "2041-12-31" },
+        { id: "DIV-002", credor: "PGFN / União (Parcelamento Fiscal Federal)", saldoAtual: 520000000, taxaMensal: 0.0080, parcelaMensal: 4500000, vencimento: "2036-12-31" },
+        { id: "DIV-003", credor: "RCE — Regime Centralizado de Execuções", saldoAtual: 295000000, taxaMensal: 0.0070, parcelaMensal: 3200000, vencimento: "2034-12-31" },
+        { id: "DIV-004", credor: "Clubes Estrangeiros / FIFA (Transferban)", saldoAtual: 185000000, taxaMensal: 0.0095, parcelaMensal: 4200000, vencimento: "2028-06-30" },
+        { id: "DIV-005", credor: "CNRD / Clubes Nacionais", saldoAtual: 140000000, taxaMensal: 0.0090, parcelaMensal: 2600000, vencimento: "2029-12-31" },
+        { id: "DIV-006", credor: "Ex-Jogadores e Comissões Técnicas", saldoAtual: 165000000, taxaMensal: 0.0085, parcelaMensal: 2800000, vencimento: "2029-06-30" },
+        { id: "DIV-007", credor: "Instituições Financeiras / Bancos", saldoAtual: 135000000, taxaMensal: 0.0125, parcelaMensal: 3100000, vencimento: "2028-12-31" },
+        { id: "DIV-008", credor: "Empresários e Intermediários", saldoAtual: 95000000, taxaMensal: 0.0080, parcelaMensal: 1400000, vencimento: "2029-12-31" },
+        { id: "DIV-009", credor: "Fornecedores Operacionais", saldoAtual: 75000000, taxaMensal: 0.0075, parcelaMensal: 1100000, vencimento: "2028-12-31" },
+        { id: "DIV-010", credor: "FGTS / INSS / Tributos", saldoAtual: 65000000, taxaMensal: 0.0080, parcelaMensal: 950000, vencimento: "2031-12-31" }
+      ],
+      transferbans: [
+        { id: "TB-001", credor: "Santos Laguna (México) — Félix Torres", motivo: "Parcelas em atraso da compra de Félix Torres (FIFA)", valor: 42000000, vencimento: "2026-11-30", status: "Ativo" },
+        { id: "TB-002", credor: "Talleres (Argentina) — Rodrigo Garro", motivo: "Diferença de impostos e parcelas finais (FIFA)", valor: 26500000, vencimento: "2026-12-15", status: "Ativo" },
+        { id: "TB-003", credor: "Matías Rojas (Staff / Jogador — FIFA)", motivo: "Rescisão unilateral e direitos de imagem atrasados", valor: 44000000, vencimento: "2026-12-20", status: "Ativo" },
+        { id: "TB-004", credor: "Shakhtar Donetsk (Ucrânia) — Maycon", motivo: "Taxa de empréstimo e encargos contratuais", valor: 11500000, vencimento: "2026-10-30", status: "Ativo" },
+        { id: "TB-005", credor: "Cuiabá Esporte Clube (CNRD / CBF) — Raniele", motivo: "Parcelas vencidas da aquisição de 60% dos direitos", valor: 18500000, vencimento: "2026-12-10", status: "Ativo" }
+      ],
+      loanContracts: [],
+      payments: [],
+      sponsors: [
+        { id: "REC-001", nome: "Shopee", posicaoCamisa: "Peito / Máster Frontal", ladoCamisa: "frente", valorAnual: 75000000, status: "Ativo", obs: "Patrocínio máster central no manto alvinegro." },
+        { id: "REC-002", nome: "Nike", posicaoCamisa: "Peito Direito (Fornecedor)", ladoCamisa: "frente", valorAnual: 58000000, status: "Ativo", obs: "Fornecimento de material esportivo + royalties." },
+        { id: "REC-003", nome: "BYD", posicaoCamisa: "Omoplata / Clavícula", ladoCamisa: "frente", valorAnual: 24000000, status: "Ativo", obs: "Parte superior frontal dos ombros." },
+        { id: "REC-004", nome: "Frimesa", posicaoCamisa: "Ombro / Topo Manga", ladoCamisa: "frente", valorAnual: 14000000, status: "Ativo", obs: "Faixa superior da manga." },
+        { id: "REC-005", nome: "Zé Delivery", posicaoCamisa: "Barra Frontal Inferior", ladoCamisa: "frente", valorAnual: 12000000, status: "Ativo", obs: "Barra inferior frontal da camisa." },
+        { id: "REC-006", nome: "Broto Legal", posicaoCamisa: "Costas Inferior (Barra)", ladoCamisa: "verso", valorAnual: 11000000, status: "Ativo", obs: "Abaixo do número nas costas." },
+        { id: "REC-007", nome: "Banco BMG", posicaoCamisa: "Mangas (Esquerda/Direita)", ladoCamisa: "frente", valorAnual: 16000000, status: "Ativo", obs: "Estampado nas duas mangas." },
+        { id: "REC-008", nome: "Ezze Seguros", posicaoCamisa: "Costas Superior (Acima Número)", ladoCamisa: "verso", valorAnual: 15000000, status: "Ativo", obs: "Acima do nome e número nas costas." },
+        { id: "REC-009", nome: "The Blacktools", posicaoCamisa: "Calção / Barra Lateral", ladoCamisa: "frente", valorAnual: 9000000, status: "Ativo", obs: "Propriedade lateral / calção." },
+        { id: "REC-010", nome: "PX", posicaoCamisa: "Nuca / Dentro do Número", ladoCamisa: "verso", valorAnual: 8500000, status: "Ativo", obs: "Exposição próxima à gola traseira." },
+        { id: "REC-011", nome: "Direitos de TV + Arena + Fiel Torcedor", posicaoCamisa: "Fora do Uniforme", ladoCamisa: "nenhum", valorAnual: 497000000, status: "Ativo", obs: "Receitas estruturais anuais (TV, Naming Rights, Bilheteria, Clube Social)." }
+      ],
+      players: [
+        { id: "JOG-001", numero: 1, nome: "Hugo Souza", pos: "GOL", idade: 27, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 480000, imagem: 320000, dirEconomicos: 0.60, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-002", numero: 32, nome: "Felipe Longo", pos: "GOL", idade: 21, vinculo: "Base / Sub-20", fimContrato: "2028-12-31", salario: 45000, imagem: 15000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-003", numero: 13, nome: "Gustavo Henrique", pos: "ZAG", idade: 33, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 380000, imagem: 220000, dirEconomicos: 1.00, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-004", numero: 3, nome: "Gabriel Paulista", pos: "ZAG", idade: 36, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 420000, imagem: 280000, dirEconomicos: 1.00, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-005", numero: 5, nome: "André Ramalho", pos: "ZAG", idade: 34, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 450000, imagem: 300000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-006", numero: 47, nome: "João Pedro Tchoca", pos: "ZAG", idade: 22, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 90000, imagem: 30000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-007", numero: 2, nome: "Matheuzinho", pos: "LD", idade: 26, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 320000, imagem: 180000, dirEconomicos: 0.60, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-008", numero: 22, nome: "Pedro Milans", pos: "LD", idade: 24, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 180000, imagem: 120000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-009", numero: 21, nome: "Matheus Bidu", pos: "LE", idade: 27, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 240000, imagem: 110000, dirEconomicos: 0.70, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-010", numero: 26, nome: "Fabrizio Angileri", pos: "LE", idade: 32, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 280000, imagem: 170000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-011", numero: 14, nome: "Raniele", pos: "VOL", idade: 29, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 360000, imagem: 240000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-012", numero: 8, nome: "Charles", pos: "VOL", idade: 30, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 260000, imagem: 140000, dirEconomicos: 1.00, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-013", numero: 29, nome: "Allan", pos: "VOL", idade: 29, vinculo: "Empréstimo (Recebido)", fimContrato: "2026-12-31", salario: 250000, imagem: 150000, dirEconomicos: 0.00, status: "Ativo", interesse: "Emprestar" },
+        { id: "JOG-014", numero: 27, nome: "Breno Bidon", pos: "MC", idade: 21, vinculo: "Definitivo", fimContrato: "2029-12-31", salario: 180000, imagem: 120000, dirEconomicos: 0.90, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-015", numero: 10, nome: "Rodrigo Garro", pos: "MEI", idade: 28, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 550000, imagem: 350000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-016", numero: 18, nome: "Matheus Pereira", pos: "MC", idade: 28, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 420000, imagem: 280000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-017", numero: 19, nome: "André Carrillo", pos: "MC", idade: 35, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 480000, imagem: 320000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-018", numero: 7, nome: "Jesse Lingard", pos: "MEI", idade: 33, vinculo: "Definitivo", fimContrato: "2027-06-30", salario: 520000, imagem: 380000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-019", numero: 15, nome: "Zakaria Labyad", pos: "MEI", idade: 33, vinculo: "Definitivo", fimContrato: "2027-06-30", salario: 320000, imagem: 200000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-020", numero: 94, nome: "Memphis Depay", pos: "ATA", idade: 32, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 1400000, imagem: 1100000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-021", numero: 9, nome: "Yuri Alberto", pos: "ATA", idade: 25, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 950000, imagem: 650000, dirEconomicos: 0.50, status: "Ativo", interesse: "Ficar" },
+        { id: "JOG-022", numero: 20, nome: "Pedro Raul", pos: "ATA", idade: 30, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 420000, imagem: 230000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-023", numero: 11, nome: "Vitinho", pos: "PE", idade: 33, vinculo: "Definitivo", fimContrato: "2027-06-30", salario: 350000, imagem: 200000, dirEconomicos: 1.00, status: "Ativo", interesse: "Vender" },
+        { id: "JOG-024", numero: 17, nome: "Kaio César", pos: "PD", idade: 22, vinculo: "Empréstimo (Recebido)", fimContrato: "2026-12-31", salario: 180000, imagem: 120000, dirEconomicos: 0.00, status: "Ativo", interesse: "Emprestar" },
+        { id: "JOG-025", numero: 36, nome: "Gui Negão", pos: "ATA", idade: 19, vinculo: "Base / Sub-20", fimContrato: "2028-12-31", salario: 60000, imagem: 20000, dirEconomicos: 0.80, status: "Ativo", interesse: "Ficar" }
+      ],
+      watchlist: [
+        { id: "TM-01", nome: "Benjamín Rollheiser", pos: "MEI", idade: 26, clubeAtual: "SL Benfica", valorMercado: 55000000, salarioEst: 420000, tmUrl: "https://www.transfermarkt.com.br/benjamin-rollheiser/profil/spieler/565822" },
+        { id: "TM-02", nome: "Lucas Piton", pos: "LE", idade: 26, clubeAtual: "CR Vasco da Gama", valorMercado: 42000000, salarioEst: 340000, tmUrl: "https://www.transfermarkt.com.br/lucas-piton/profil/spieler/688672" }
+      ],
+      sales: [],
+      purchases: [],
+      games: [
+        { id: "JOG-M01", data: "2027-01-18", competicao: "Paulistão", adversario: "Red Bull Bragantino", golsPro: 2, golsContra: 1, bilheteria: 2450000, premiacao: 0 }
+      ]
     };
-    const fmtPct = (v) => `${((Number(v) || 0) * 100).toFixed(1)}%`;
 
-    // --- INITIAL DATA (DEZEMBRO 2026 BASELINE) ---
-    const INITIAL_PARAMS = {
-      dataBase: "2026-12-31",
-      dividaInicial: 2385000000,
-      metaReducaoDivida: 450000000,
-      taxaJurosMensal: 0.0085,
-      orcamentoTransferencia: 85000000,
-      tetoFolhaMensal: 22000000,
-      receitaBrutaOrcada2027: 920000000,
-      aliquotaEncargosCLT: 0.35,
-      tetoFolhaReceita: 0.65,
-      tetoDividaReceita: 1.80,
-      pctReinvestimentoVendas: 0.50,
-      pctDestinacaoDividaNovosPatrocinios: 0.50,
-      caixaInicial: 48000000,
-      mesAtualSave: 1
-    };
+    let state = loadState();
 
-    const INITIAL_DEBTS = [
-      { id: "DIV-001", credor: "Caixa Econômica Federal (Neo Química Arena)", categoria: "Financiamento Estádio", valorInicial: 710000000, saldoAtual: 710000000, taxaMensal: 0.0075, parcelaMensal: 6800000, vencimento: "2041-12-31", riscoBan: "Baixo", origem: "Real consolidado (Dez/2026)", obs: "Acordo longo prazo Arena + fundo amortização." },
-      { id: "DIV-002", credor: "PGFN / União (Parcelamento Fiscal Federal)", categoria: "Fiscal / Tributário", valorInicial: 520000000, saldoAtual: 520000000, taxaMensal: 0.0080, parcelaMensal: 4500000, vencimento: "2036-12-31", riscoBan: "Médio", origem: "Real consolidado (Dez/2026)", obs: "Transação tributária federal." },
-      { id: "DIV-003", credor: "RCE — Regime Centralizado de Execuções (Cível/Trabalhista)", categoria: "Judicial / RCE", valorInicial: 295000000, saldoAtual: 295000000, taxaMensal: 0.0070, parcelaMensal: 3200000, vencimento: "2034-12-31", riscoBan: "Médio", origem: "Real consolidado (Dez/2026)", obs: "Repasse mensal vinculado às receitas correntes." },
-      { id: "DIV-004", credor: "Clubes Estrangeiros / FIFA (Transferban)", categoria: "Transferências / FIFA", valorInicial: 185000000, saldoAtual: 185000000, taxaMensal: 0.0095, parcelaMensal: 4200000, vencimento: "2028-06-30", riscoBan: "CRÍTICO", origem: "Real consolidado (Dez/2026)", obs: "Prioridade máxima para evitar bloqueio de registros FIFA." },
-      { id: "DIV-005", credor: "CNRD / Clubes Nacionais", categoria: "Transferências / CBF", valorInicial: 140000000, saldoAtual: 140000000, taxaMensal: 0.0090, parcelaMensal: 2600000, vencimento: "2029-12-31", riscoBan: "Alto", origem: "Real consolidado (Dez/2026)", obs: "Parcelamentos na Câmara Nacional de Resolução de Disputas." },
-      { id: "DIV-006", credor: "Ex-Jogadores e Comissões Técnicas (Direitos/Acordos)", categoria: "Trabalhista / Imagem", valorInicial: 165000000, saldoAtual: 165000000, taxaMensal: 0.0085, parcelaMensal: 2800000, vencimento: "2029-06-30", riscoBan: "Alto", origem: "Real consolidado (Dez/2026)", obs: "Acordos de rescisões e direitos de imagem atrasados." },
-      { id: "DIV-007", credor: "Instituições Financeiras / Bancos (Antecipações)", categoria: "Bancário / Curto Prazo", valorInicial: 135000000, saldoAtual: 135000000, taxaMensal: 0.0125, parcelaMensal: 3100000, vencimento: "2028-12-31", riscoBan: "Médio", origem: "Real consolidado (Dez/2026)", obs: "Linhas de crédito e capital de giro com juros elevados." },
-      { id: "DIV-008", credor: "Empresários e Intermediários", categoria: "Agentes / Comissões", valorInicial: 95000000, saldoAtual: 95000000, taxaMensal: 0.0080, parcelaMensal: 1400000, vencimento: "2029-12-31", riscoBan: "Médio", origem: "Real consolidado (Dez/2026)", obs: "Comissões de renovações e intermediações." },
-      { id: "DIV-009", credor: "Fornecedores Operacionais e Serviços", categoria: "Operacional", valorInicial: 75000000, saldoAtual: 75000000, taxaMensal: 0.0075, parcelaMensal: 1100000, vencimento: "2028-12-31", riscoBan: "Baixo", origem: "Real consolidado (Dez/2026)", obs: "Contratos operacionais Neo Química Arena e Parque São Jorge." },
-      { id: "DIV-010", credor: "FGTS / INSS / Tributos Municipais e Estaduais", categoria: "Fiscal / Encargos", valorInicial: 65000000, saldoAtual: 65000000, taxaMensal: 0.0080, parcelaMensal: 950000, vencimento: "2031-12-31", riscoBan: "Médio", origem: "Real consolidado (Dez/2026)", obs: "Parcelamentos regulares de encargos sociais." }
-    ];
-
-    const INITIAL_SPONSORS = [
-      { id: "REC-001", nome: "Shopee", categoria: "Patrocínio da camisa", valorAnual: 75000000, inicio: "2026-10-01", fim: "2028-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Propriedade na camisa (ciclo 2026/2027)." },
-      { id: "REC-002", nome: "Nike", categoria: "Material Esportivo", valorAnual: 58000000, inicio: "2025-01-01", fim: "2029-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Fornecedora oficial + royalties." },
-      { id: "REC-003", nome: "BYD", categoria: "Patrocínio da camisa", valorAnual: 24000000, inicio: "2026-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Propriedade no uniforme." },
-      { id: "REC-004", nome: "Frimesa", categoria: "Patrocínio da camisa", valorAnual: 14000000, inicio: "2025-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Omoplata / uniforme." },
-      { id: "REC-005", nome: "Zé Delivery", categoria: "Patrocínio da camisa", valorAnual: 12000000, inicio: "2025-01-01", fim: "2027-06-30", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Propriedade comercial e ativações." },
-      { id: "REC-006", nome: "Broto Legal", categoria: "Patrocínio da camisa", valorAnual: 11000000, inicio: "2025-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Propriedade no uniforme." },
-      { id: "REC-007", nome: "Banco BMG", categoria: "Patrocínio da camisa", valorAnual: 16000000, inicio: "2024-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Mangas / banco oficial." },
-      { id: "REC-008", nome: "Ezze Seguros", categoria: "Patrocínio da camisa", valorAnual: 15000000, inicio: "2024-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Costas superior." },
-      { id: "REC-009", nome: "The Blacktools", categoria: "Patrocínio da camisa", valorAnual: 9000000, inicio: "2026-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Barra / calção." },
-      { id: "REC-010", nome: "PX", categoria: "Patrocínio da camisa", valorAnual: 8500000, inicio: "2026-01-01", fim: "2027-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Propriedade uniforme." },
-      { id: "REC-011", nome: "Hypera Pharma (Naming Rights Arena)", categoria: "Naming Rights", valorAnual: 22000000, inicio: "2020-09-01", fim: "2040-09-01", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Contrato de 20 anos Neo Química Arena." },
-      { id: "REC-012", nome: "Direitos de Transmissão (LFU / TV)", categoria: "Direitos de TV", valorAnual: 260000000, inicio: "2025-01-01", fim: "2029-12-31", status: "Ativo", origem: "Real confirmado (Dez/2026)", obs: "Brasileirão LFU + Copa do Brasil + Paulistão." },
-      { id: "REC-013", nome: "Fiel Torcedor & Bilheteria Base", categoria: "Matchday / Sócios", valorAnual: 135000000, inicio: "2026-01-01", fim: "2030-12-31", status: "Ativo", origem: "Estimativa", obs: "Planos Fiel Torcedor + renda líquida base." },
-      { id: "REC-014", nome: "Licenciamento & Franquias Poderoso Timão", categoria: "Licenciamento", valorAnual: 38000000, inicio: "2026-01-01", fim: "2030-12-31", status: "Ativo", origem: "Estimativa", obs: "Produtos licenciados e lojas oficiais." },
-      { id: "REC-015", nome: "Clube Social (Parque São Jorge)", categoria: "Clube social", valorAnual: 42000000, inicio: "2026-01-01", fim: "2030-12-31", status: "Ativo", origem: "Estimativa", obs: "Mensalidades e operações da sede social." }
-    ];
-
-    const INITIAL_SIM_SPONSORS = [
-      { id: "SIM-01", propriedade: "Patrocínio Máster (Espaço Principal)", patrocinador: "Novo Máster (Simulação)", categoria: "Patrocínio máster", valorAnual: 120000000, duracaoMeses: 36, ativo: true },
-      { id: "SIM-02", propriedade: "Propriedade Camisa / Omoplata 2027", patrocinador: "Renovação / Novo Parceiro", categoria: "Patrocínio da camisa", valorAnual: 18000000, duracaoMeses: 24, ativo: true },
-      { id: "SIM-03", propriedade: "Propriedade Calção / Mangas 2027", patrocinador: "Novo Parceiro Comercial", categoria: "Patrocínio da camisa", valorAnual: 15000000, duracaoMeses: 24, ativo: false },
-      { id: "SIM-04", propriedade: "Naming Rights CT / Propriedade Digital", patrocinador: "Parceiro Estratégico", categoria: "Marketing", valorAnual: 25000000, duracaoMeses: 36, ativo: false }
-    ];
-
-    const INITIAL_PLAYERS = [
-      { id: "JOG-001", nome: "Hugo Souza", pos: "GOL", idade: 27, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 480000, imagem: 320000, bonusAnual: 600000, luvasAnuais: 0, dirEconomicos: 0.60, valorAquisicao: 4800000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-002", nome: "Felipe Longo", pos: "GOL", idade: 21, vinculo: "Base / Sub-20", fimContrato: "2028-12-31", salario: 45000, imagem: 15000, bonusAnual: 60000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-003", nome: "Kauê", pos: "GOL", idade: 22, vinculo: "Base / Sub-20", fimContrato: "2027-12-31", salario: 35000, imagem: 10000, bonusAnual: 40000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Emprestar" },
-      { id: "JOG-004", nome: "Gustavo Henrique", pos: "ZAG", idade: 33, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 380000, imagem: 220000, bonusAnual: 360000, luvasAnuais: 600000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-005", nome: "Gabriel Paulista", pos: "ZAG", idade: 36, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 420000, imagem: 280000, bonusAnual: 480000, luvasAnuais: 900000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-006", nome: "André Ramalho", pos: "ZAG", idade: 34, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 450000, imagem: 300000, bonusAnual: 480000, luvasAnuais: 1200000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-007", nome: "João Pedro Tchoca", pos: "ZAG", idade: 22, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 90000, imagem: 30000, bonusAnual: 120000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-008", nome: "Renato Santos", pos: "ZAG", idade: 22, vinculo: "Base / Sub-20", fimContrato: "2027-12-31", salario: 40000, imagem: 10000, bonusAnual: 50000, luvasAnuais: 0, dirEconomicos: 0.70, valorAquisicao: 0, status: "Ativo", interesse: "Emprestar" },
-      { id: "JOG-009", nome: "Iago Machado", pos: "ZAG", idade: 17, vinculo: "Base / Sub-20", fimContrato: "2028-12-31", salario: 25000, imagem: 5000, bonusAnual: 30000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-010", nome: "Matheuzinho", pos: "LD", idade: 26, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 320000, imagem: 180000, bonusAnual: 300000, luvasAnuais: 0, dirEconomicos: 0.60, valorAquisicao: 21400000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-011", nome: "Pedro Milans", pos: "LD", idade: 24, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 180000, imagem: 120000, bonusAnual: 180000, luvasAnuais: 300000, dirEconomicos: 0.80, valorAquisicao: 5500000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-012", nome: "Léo Mana", pos: "LD", idade: 22, vinculo: "Base / Sub-20", fimContrato: "2027-12-31", salario: 65000, imagem: 25000, bonusAnual: 80000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Emprestar" },
-      { id: "JOG-013", nome: "Matheus Bidu", pos: "LE", idade: 27, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 240000, imagem: 110000, bonusAnual: 240000, luvasAnuais: 0, dirEconomicos: 0.70, valorAquisicao: 1500000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-014", nome: "Fabrizio Angileri", pos: "LE", idade: 32, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 280000, imagem: 170000, bonusAnual: 240000, luvasAnuais: 400000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-015", nome: "Hugo", pos: "LE", idade: 29, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 190000, imagem: 90000, bonusAnual: 150000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-016", nome: "Raniele", pos: "VOL", idade: 29, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 360000, imagem: 240000, bonusAnual: 360000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 13300000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-017", nome: "Charles", pos: "VOL", idade: 30, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 260000, imagem: 140000, bonusAnual: 240000, luvasAnuais: 0, dirEconomicos: 1.00, valorAquisicao: 9700000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-018", nome: "Allan", pos: "VOL", idade: 29, vinculo: "Empréstimo (Recebido)", fimContrato: "2026-12-31", salario: 250000, imagem: 150000, bonusAnual: 180000, luvasAnuais: 0, dirEconomicos: 0.00, valorAquisicao: 0, status: "Ativo", interesse: "Emprestar" },
-      { id: "JOG-019", nome: "Breno Bidon", pos: "MC", idade: 21, vinculo: "Definitivo", fimContrato: "2029-12-31", salario: 180000, imagem: 120000, bonusAnual: 240000, luvasAnuais: 0, dirEconomicos: 0.90, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-020", nome: "Rodrigo Garro", pos: "MEI", idade: 28, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 550000, imagem: 350000, bonusAnual: 600000, luvasAnuais: 600000, dirEconomicos: 0.80, valorAquisicao: 35000000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-021", nome: "Matheus Pereira", pos: "MC", idade: 28, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 420000, imagem: 280000, bonusAnual: 420000, luvasAnuais: 600000, dirEconomicos: 0.80, valorAquisicao: 18000000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-022", nome: "André Carrillo", pos: "MC", idade: 35, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 480000, imagem: 320000, bonusAnual: 480000, luvasAnuais: 900000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-023", nome: "Alex Santana", pos: "MC", idade: 31, vinculo: "Definitivo", fimContrato: "2027-12-31", salario: 270000, imagem: 130000, bonusAnual: 240000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 12000000, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-024", nome: "Jesse Lingard", pos: "MEI", idade: 33, vinculo: "Definitivo", fimContrato: "2027-06-30", salario: 520000, imagem: 380000, bonusAnual: 480000, luvasAnuais: 900000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-025", nome: "Zakaria Labyad", pos: "MEI", idade: 33, vinculo: "Definitivo", fimContrato: "2027-06-30", salario: 320000, imagem: 200000, bonusAnual: 300000, luvasAnuais: 480000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-026", nome: "Dieguinho", pos: "PD", idade: 19, vinculo: "Base / Sub-20", fimContrato: "2028-12-31", salario: 45000, imagem: 15000, bonusAnual: 60000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-027", nome: "Memphis Depay", pos: "ATA", idade: 32, vinculo: "Definitivo", fimContrato: "2026-12-31", salario: 1400000, imagem: 1100000, bonusAnual: 2400000, luvasAnuais: 3600000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-028", nome: "Yuri Alberto", pos: "ATA", idade: 25, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 950000, imagem: 650000, bonusAnual: 1200000, luvasAnuais: 1200000, dirEconomicos: 0.50, valorAquisicao: 65000000, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-029", nome: "Pedro Raul", pos: "ATA", idade: 30, vinculo: "Definitivo", fimContrato: "2028-12-31", salario: 420000, imagem: 230000, bonusAnual: 300000, luvasAnuais: 600000, dirEconomicos: 1.00, valorAquisicao: 25000000, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-030", nome: "Vitinho", pos: "PE", idade: 33, vinculo: "Definitivo", fimContrato: "2027-06-30", salario: 350000, imagem: 200000, bonusAnual: 300000, luvasAnuais: 480000, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-031", nome: "Kaio César", pos: "PD", idade: 22, vinculo: "Empréstimo (Recebido)", fimContrato: "2026-12-31", salario: 180000, imagem: 120000, bonusAnual: 180000, luvasAnuais: 0, dirEconomicos: 0.00, valorAquisicao: 0, status: "Ativo", interesse: "Emprestar" },
-      { id: "JOG-032", nome: "Kayke", pos: "PD", idade: 22, vinculo: "Base / Sub-20", fimContrato: "2027-12-31", salario: 70000, imagem: 20000, bonusAnual: 90000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Emprestar" },
-      { id: "JOG-033", nome: "Gui Negão", pos: "ATA", idade: 19, vinculo: "Base / Sub-20", fimContrato: "2028-12-31", salario: 60000, imagem: 20000, bonusAnual: 90000, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 0, status: "Ativo", interesse: "Ficar" },
-      { id: "JOG-034", nome: "Félix Torres", pos: "ZAG", idade: 29, vinculo: "Empréstimo (Cedido)", fimContrato: "2027-12-31", salario: 150000, imagem: 100000, bonusAnual: 0, luvasAnuais: 0, dirEconomicos: 0.80, valorAquisicao: 31000000, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-035", nome: "Fagner", pos: "LD", idade: 37, vinculo: "Empréstimo (Cedido)", fimContrato: "2026-12-31", salario: 220000, imagem: 130000, bonusAnual: 0, luvasAnuais: 0, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" },
-      { id: "JOG-036", nome: "Diego Palacios", pos: "LE", idade: 27, vinculo: "Empréstimo (Cedido)", fimContrato: "2027-06-30", salario: 120000, imagem: 80000, bonusAnual: 0, luvasAnuais: 0, dirEconomicos: 1.00, valorAquisicao: 0, status: "Ativo", interesse: "Vender" }
-    ];
-
-    const INITIAL_GAMES = [
-      { id: "JOG-M01", data: "2027-01-18", competicao: "Paulistão", adversario: "Red Bull Bragantino", mando: "Casa", golsPro: 2, golsContra: 1, bilheteria: 2450000, premiacao: 0 },
-      { id: "JOG-M02", data: "2027-01-22", competicao: "Paulistão", adversario: "Santos", mando: "Fora", golsPro: 1, golsContra: 1, bilheteria: 0, premiacao: 0 }
-    ];
-
-    const INITIAL_TARGETS = [
-      { id: "ALV-01", nome: "Lateral-Esquerdo Sub-23 (Oportunidade)", pos: "LE", idade: 22, clube: "Mercado Sul-Americano", valorEstimado: 14000000, salarioEstimado: 180000, prioridade: "Alta" },
-      { id: "ALV-02", nome: "Zagueiro Canhoto (Reposição)", pos: "ZAG", idade: 25, clube: "Série A Brasil", valorEstimado: 18000000, salarioEstimado: 260000, prioridade: "Média" }
-    ];
-
-    // --- ERROR BOUNDARY ---
-    class ErrorBoundary extends React.Component {
-      constructor(props) {
-        super(props);
-        this.state = { hasError: false, errorMsg: "" };
-      }
-      static getDerivedStateFromError(error) {
-        return { hasError: true, errorMsg: error?.message || "Erro inesperado na renderização." };
-      }
-      render() {
-        if (this.state.hasError) {
-          return (
-            <div className="min-h-screen bg-neutral-950 text-white flex items-center justify-center p-6">
-              <div className="max-w-md w-full bg-neutral-900 border border-red-600 rounded-xl p-6 space-y-4">
-                <h2 className="text-xl font-bold text-red-500">projeto1910 — Recuperação de Erro</h2>
-                <p className="text-sm text-neutral-300">Ocorreu uma falha ao exibir esta tela: <span className="font-mono text-xs text-red-300">{this.state.errorMsg}</span></p>
-                <button
-                  onClick={() => { localStorage.removeItem("projeto1910_state_v1"); window.location.reload(); }}
-                  className="w-full py-2.5 bg-red-600 hover:bg-red-700 rounded-lg font-semibold text-sm"
-                >
-                  Restaurar Base Padrão (Dez/2026)
-                </button>
-              </div>
-            </div>
-          );
-        }
-        return this.props.children;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
-    // --- MAIN APPLICATION ---
-    function Projeto1910App() {
-      const STORAGE_KEY = "projeto1910_state_v1";
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
-      const loadSaved = () => {
+    // --- METRICS ENGINE ---
+    function getMetrics() {
+      const p = state.params;
+      const dividaAtual = state.debts.reduce((s, d) => s + (Number(d.saldoAtual) || 0), 0);
+      const totalPagoDivida = state.payments.reduce((s, x) => s + (Number(x.valor) || 0), 0);
+      const reducaoLiquida = Math.max(0, p.dividaInicial - dividaAtual);
+      const pctMetaDivida = p.metaReducaoDivida > 0 ? Math.min(1, reducaoLiquida / p.metaReducaoDivida) : 0;
+      const jurosProximoMes = dividaAtual * (Number(p.taxaJurosMensal) || 0.0085);
+
+      const activePlayers = state.players.filter(j => j.status === "Ativo");
+      const calcCost = (j) => (Number(j.salario) || 0) * (1 + (Number(p.aliquotaEncargosCLT) || 0.35)) + (Number(j.imagem) || 0);
+      const folhaMensalAtual = activePlayers.reduce((s, j) => s + calcCost(j), 0);
+      const excessoMetaFolha = folhaMensalAtual - (Number(p.tetoFolhaMensal) || 0);
+      const alivioMensalSaidas = activePlayers.reduce((s, j) => (j.interesse !== "Ficar" ? s + calcCost(j) : s), 0);
+      const folhaMensalPosSaidas = Math.max(0, folhaMensalAtual - alivioMensalSaidas);
+
+      const totalArrecadadoVendas = state.sales.reduce((s, x) => s + (Number(x.valorLiquido) || 0), 0);
+      const totalGastoCompras = state.purchases.reduce((s, x) => s + (Number(x.entradaPaga) || 0), 0);
+      const totalEmprestimos = state.loanContracts.reduce((s, x) => s + (Number(x.valorPrincipal) || 0), 0);
+      const totalJogos = state.games.reduce((s, x) => s + (Number(x.bilheteria) || 0) + (Number(x.premiacao) || 0), 0);
+
+      const caixaAtual = (Number(p.caixaInicial) || 0) + totalEmprestimos + totalArrecadadoVendas + totalJogos - totalGastoCompras - totalPagoDivida;
+      const pctSal = Number(p.pctOrcamentoSalario) || 65;
+      const orcamentoSalario = Math.max(0, caixaAtual) * (pctSal / 100);
+      const orcamentoTransferencia = Math.max(0, caixaAtual) * ((100 - pctSal) / 100);
+
+      const refDate = new Date(p.dataBase + "T00:00:00");
+      const bansAtivos = state.transferbans.filter(t => t.status !== "Pago");
+      const bansVencidos = bansAtivos.filter(t => new Date(t.vencimento + "T00:00:00") <= refDate);
+      const totalValorBans = bansAtivos.reduce((s, t) => s + (Number(t.valor) || 0), 0);
+
+      const receitaAnual = state.sponsors.filter(s => s.status === "Ativo").reduce((s, x) => s + (Number(x.valorAnual) || 0), 0);
+
+      return {
+        dividaAtual, totalPagoDivida, reducaoLiquida, pctMetaDivida, jurosProximoMes,
+        activePlayers, calcCost, folhaMensalAtual, excessoMetaFolha, alivioMensalSaidas, folhaMensalPosSaidas,
+        totalArrecadadoVendas, caixaAtual, orcamentoSalario, orcamentoTransferencia,
+        bansAtivos, bansVencidos, totalValorBans, receitaAnual
+      };
+    }
+
+    // --- GLOBAL ACTIONS ---
+    function setTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      render();
+    }
+
+    function advanceMonth() {
+      const r = Number(state.params.taxaJurosMensal) || 0.0085;
+      state.debts.forEach(d => {
+        d.saldoAtual = Math.round((Number(d.saldoAtual) || 0) * (1 + (Number(d.taxaMensal) || r)));
+      });
+      const d = new Date(state.params.dataBase + "T00:00:00");
+      d.setMonth(d.getMonth() + 1);
+      state.params.dataBase = d.toISOString().slice(0, 10);
+      state.params.mesAtualSave = (state.params.mesAtualSave || 1) + 1;
+      saveState();
+      render();
+      const m = getMetrics();
+      showToast(`Mês avançado (${state.params.dataBase})! Transferbans ativos: ${m.bansVencidos.length}`);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `projeto1910_pes2027_mes${state.params.mesAtualSave}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON exportado!");
+    }
+
+    function importJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
-          return JSON.parse(raw);
-        } catch (e) {
-          return null;
+          const parsed = JSON.parse(ev.target.result);
+          state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          saveState();
+          render();
+          showToast("Backup restaurado com sucesso!");
+        } catch (err) {
+          showToast("Arquivo JSON inválido.");
         }
       };
+      reader.readAsText(file);
+    }
 
-      const saved = useMemo(() => loadSaved(), []);
+    function resetAll() {
+      if (!confirm("Resetar o save para a base inicial de Dezembro/2026 (PES 2027 Gogozs Patch)?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      render();
+      showToast("Base inicial restaurada!");
+    }
 
-      const [activeTab, setActiveTab] = useState("painel");
-      const [params, setParams] = useState(saved?.params || INITIAL_PARAMS);
-      const [debts, setDebts] = useState(saved?.debts || INITIAL_DEBTS);
-      const [payments, setPayments] = useState(saved?.payments || []);
-      const [sponsors, setSponsors] = useState(saved?.sponsors || INITIAL_SPONSORS);
-      const [simSponsors, setSimSponsors] = useState(saved?.simSponsors || INITIAL_SIM_SPONSORS);
-      const [players, setPlayers] = useState(saved?.players || INITIAL_PLAYERS);
-      const [sales, setSales] = useState(saved?.sales || []);
-      const [targets, setTargets] = useState(saved?.targets || INITIAL_TARGETS);
-      const [games, setGames] = useState(saved?.games || INITIAL_GAMES);
-      const [extraLedger, setExtraLedger] = useState(saved?.extraLedger || []);
-      const [toast, setToast] = useState("");
-      const fileInputRef = useRef(null);
-
-      const showToast = (msg) => {
-        setToast(msg);
-        setTimeout(() => setToast(""), 3200);
-      };
-
-      useEffect(() => {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            params, debts, payments, sponsors, simSponsors, players, sales, targets, games, extraLedger
-          }));
-        } catch (e) {}
-      }, [params, debts, payments, sponsors, simSponsors, players, sales, targets, games, extraLedger]);
-
-      // --- CALCULATIONS ---
-      const calcPlayerMonthlyCost = (p) => {
-        if (!p || p.status !== "Ativo") return 0;
-        const encargos = (Number(p.salario) || 0) * (Number(params.aliquotaEncargosCLT) || 0.35);
-        return (Number(p.salario) || 0) + (Number(p.imagem) || 0) + encargos + ((Number(p.bonusAnual) || 0) / 12) + ((Number(p.luvasAnuais) || 0) / 12);
-      };
-
-      const getPlayerContractStatus = (fimContrato) => {
-        if (!fimContrato) return "VIGENTE";
-        const ref = new Date(params.dataBase + "T00:00:00");
-        const end = new Date(fimContrato + "T00:00:00");
-        const diffDays = Math.round((end - ref) / (1000 * 60 * 60 * 24));
-        if (diffDays <= 0) return "VENCIDO";
-        if (diffDays <= 180) return "RENOVAR URGENTE";
-        return "VIGENTE";
-      };
-
-      const getPlayerAutoRec = (p, totalMonthlyPayroll) => {
-        if (p.status !== "Ativo") return "Inativo no elenco";
-        const cost = calcPlayerMonthlyCost(p);
-        const cStatus = getPlayerContractStatus(p.fimContrato);
-        if (cost >= 1000000 || (p.idade >= 32 && cost >= 650000) || (cStatus === "VENCIDO" && cost >= 300000)) {
-          return "RECOMENDA VENDER (ALTO CUSTO)";
-        }
-        if (p.idade <= 22 && cost < 200000) {
-          return "RECOMENDA MANTER (BASE)";
-        }
-        if (cost >= 600000 && totalMonthlyPayroll > params.tetoFolhaMensal) {
-          return "AVALIAR VENDA (FOLHA ACIMA TETO)";
-        }
-        return "MANTER / MONITORAR";
-      };
-
-      const metrics = useMemo(() => {
-        const dividaAtual = debts.reduce((acc, d) => acc + (Number(d.saldoAtual) || 0), 0);
-        const dividaInicial = Number(params.dividaInicial) || 2385000000;
-        const totalPagoDivida = payments.reduce((acc, p) => acc + (Number(p.valor) || 0), 0);
-        const reducaoLiquida = Math.max(0, dividaInicial - dividaAtual);
-        const pctMetaDivida = params.metaReducaoDivida > 0 ? Math.min(1, reducaoLiquida / params.metaReducaoDivida) : 0;
-        const parcelaMensalDividas = debts.reduce((acc, d) => acc + (Number(d.parcelaMensal) || 0), 0);
-        const jurosProximoMes = dividaAtual * (Number(params.taxaJurosMensal) || 0.0085);
-
-        const folhaMensalAtual = players.reduce((acc, p) => acc + calcPlayerMonthlyCost(p), 0);
-        const excessoMetaFolha = folhaMensalAtual - (Number(params.tetoFolhaMensal) || 0);
-        const alivioMensalSaidas = players.reduce((acc, p) => {
-          if (p.status === "Ativo" && (p.interesse === "Vender" || p.interesse === "Emprestar" || p.interesse === "Dispensar")) {
-            return acc + calcPlayerMonthlyCost(p);
-          }
-          return acc;
-        }, 0);
-        const folhaMensalPosSaidas = Math.max(0, folhaMensalAtual - alivioMensalSaidas);
-        const alivioAnualDespesas = alivioMensalSaidas * 12;
-        const alivioMensalExtraDivida = alivioMensalSaidas * (Number(params.pctDestinacaoDividaNovosPatrocinios) || 0.5);
-        const alivioAnualExtraDivida = alivioMensalExtraDivida * 12;
-
-        const receitaAnualVigente = sponsors.filter(s => s.status === "Ativo").reduce((acc, s) => acc + (Number(s.valorAnual) || 0), 0);
-        const receitaMensalVigente = receitaAnualVigente / 12;
-
-        const simReceitaAnual = simSponsors.filter(s => s.ativo).reduce((acc, s) => acc + (Number(s.valorAnual) || 0), 0);
-        const simReceitaMensal = simReceitaAnual / 12;
-        const simAbatimentoMensalDivida = simReceitaMensal * (Number(params.pctDestinacaoDividaNovosPatrocinios) || 0.5);
-        const simAbatimentoTotalCiclo = simSponsors.filter(s => s.ativo).reduce((acc, s) => {
-          const mensal = (Number(s.valorAnual) || 0) / 12;
-          return acc + (mensal * (Number(s.duracaoMeses) || 12) * (Number(params.pctDestinacaoDividaNovosPatrocinios) || 0.5));
-        }, 0);
-
-        // NPER estimation (months to pay off total debt with monthly payment capacity)
-        const calcMonthsPayoff = (pv, pmt, rate) => {
-          if (pv <= 0) return 0;
-          if (pmt <= pv * rate) return 999;
-          return Math.ceil(Math.log(pmt / (pmt - pv * rate)) / Math.log(1 + rate));
-        };
-        const rMensal = Number(params.taxaJurosMensal) || 0.0085;
-        const mesesSemSim = calcMonthsPayoff(dividaAtual, parcelaMensalDividas, rMensal);
-        const mesesComSim = calcMonthsPayoff(dividaAtual, parcelaMensalDividas + simAbatimentoMensalDivida, rMensal);
-        const economiaMeses = Math.max(0, mesesSemSim - mesesComSim);
-
-        const totalArrecadadoVendas = sales.reduce((acc, s) => acc + (Number(s.valorLiquidoCorinthians) || 0), 0);
-        const totalBilheteria = games.reduce((acc, g) => acc + (Number(g.bilheteria) || 0), 0);
-        const totalPremiacoesJogos = games.reduce((acc, g) => acc + (Number(g.premiacao) || 0), 0);
-        const totalPremiacoesExtras = extraLedger.filter(e => e.tipo === "Entrada" && e.categoria === "Premiações").reduce((acc, e) => acc + (Number(e.valor) || 0), 0);
-        const totalVendasMaisPremios = totalArrecadadoVendas + totalPremiacoesJogos + totalPremiacoesExtras;
-
-        const outrasEntradas = extraLedger.filter(e => e.tipo === "Entrada").reduce((acc, e) => acc + (Number(e.valor) || 0), 0);
-        const outrasSaidas = extraLedger.filter(e => e.tipo === "Saída").reduce((acc, e) => acc + (Number(e.valor) || 0), 0);
-
-        const caixaAtual = (Number(params.caixaInicial) || 0) + totalArrecadadoVendas + totalBilheteria + totalPremiacoesJogos + outrasEntradas - outrasSaidas - totalPagoDivida;
-
-        const indiceFolhaReceita = receitaAnualVigente > 0 ? (folhaMensalAtual * 12) / receitaAnualVigente : 0;
-        const indiceDividaReceita = receitaAnualVigente > 0 ? dividaAtual / receitaAnualVigente : 0;
-
-        return {
-          dividaAtual, dividaInicial, totalPagoDivida, reducaoLiquida, pctMetaDivida,
-          parcelaMensalDividas, jurosProximoMes,
-          folhaMensalAtual, excessoMetaFolha, alivioMensalSaidas, folhaMensalPosSaidas,
-          alivioAnualDespesas, alivioMensalExtraDivida, alivioAnualExtraDivida,
-          receitaAnualVigente, receitaMensalVigente,
-          simReceitaAnual, simReceitaMensal, simAbatimentoMensalDivida, simAbatimentoTotalCiclo,
-          mesesSemSim, mesesComSim, economiaMeses,
-          totalArrecadadoVendas, totalBilheteria, totalPremiacoesJogos, totalPremiacoesExtras, totalVendasMaisPremios,
-          caixaAtual, indiceFolhaReceita, indiceDividaReceita
-        };
-      }, [debts, payments, params, players, sponsors, simSponsors, sales, games, extraLedger]);
-
-      // --- ACTIONS ---
-      const advanceMonth = () => {
-        const r = Number(params.taxaJurosMensal) || 0.0085;
-        setDebts(prev => prev.map(d => {
-          const saldo = Number(d.saldoAtual) || 0;
-          const taxa = Number(d.taxaMensal) || r;
-          return { ...d, saldoAtual: Math.round(saldo * (1 + taxa)) };
-        }));
-        const dObj = new Date(params.dataBase + "T00:00:00");
-        dObj.setMonth(dObj.getMonth() + 1);
-        const nextDate = dObj.toISOString().slice(0, 10);
-        setParams(prev => ({ ...prev, mesAtualSave: (prev.mesAtualSave || 1) + 1, dataBase: nextDate }));
-        showToast(`Mês avançado (${nextDate})! Juros mensais aplicados às dívidas ativas.`);
-      };
-
-      const exportJSON = () => {
-        const blob = new Blob([JSON.stringify({ params, debts, payments, sponsors, simSponsors, players, sales, targets, games, extraLedger }, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `projeto1910_backup_mes${params.mesAtualSave || 1}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Backup JSON exportado com sucesso!");
-      };
-
-      const importJSON = (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            if (parsed.params) setParams(parsed.params);
-            if (parsed.debts) setDebts(parsed.debts);
-            if (parsed.payments) setPayments(parsed.payments);
-            if (parsed.sponsors) setSponsors(parsed.sponsors);
-            if (parsed.simSponsors) setSimSponsors(parsed.simSponsors);
-            if (parsed.players) setPlayers(parsed.players);
-            if (parsed.sales) setSales(parsed.sales);
-            if (parsed.targets) setTargets(parsed.targets);
-            if (parsed.games) setGames(parsed.games);
-            if (parsed.extraLedger) setExtraLedger(parsed.extraLedger);
-            showToast("Save restaurado do backup JSON!");
-          } catch (err) {
-            showToast("Arquivo JSON inválido.");
-          }
-        };
-        reader.readAsText(file);
-      };
-
-      const resetAll = () => {
-        if (!window.confirm("Tem certeza que deseja resetar todo o projeto1910 para a base inicial de Dezembro/2026?")) return;
-        localStorage.removeItem(STORAGE_KEY);
-        setParams(INITIAL_PARAMS);
-        setDebts(INITIAL_DEBTS);
-        setPayments([]);
-        setSponsors(INITIAL_SPONSORS);
-        setSimSponsors(INITIAL_SIM_SPONSORS);
-        setPlayers(INITIAL_PLAYERS);
-        setSales([]);
-        setTargets(INITIAL_TARGETS);
-        setGames(INITIAL_GAMES);
-        setExtraLedger([]);
-        showToast("Base de Dezembro/2026 restaurada!");
-      };
-
-      // --- ALERTS LIST ---
-      const alertsList = useMemo(() => {
-        const list = [];
-        if (metrics.folhaMensalAtual > params.tetoFolhaMensal) {
-          list.push({ level: "CRÍTICO", title: "Folha Salarial Acima da Meta", desc: `Custo mensal atual (${fmtBRL(metrics.folhaMensalAtual)}) excede o teto de ${fmtBRL(params.tetoFolhaMensal)} em ${fmtBRL(metrics.excessoMetaFolha)}.` });
-        }
-        const transferban = debts.find(d => d.id === "DIV-004" && d.saldoAtual > 0);
-        if (transferban) {
-          list.push({ level: "CRÍTICO", title: "Risco FIFA / Transferban Ativo", desc: `Saldo de ${fmtBRL(transferban.saldoAtual)} em clubes estrangeiros. Priorize pagamentos na aba Dívidas.` });
-        }
-        const vencidos = players.filter(p => p.status === "Ativo" && getPlayerContractStatus(p.fimContrato) === "VENCIDO");
-        if (vencidos.length > 0) {
-          list.push({ level: "ATENÇÃO", title: `${vencidos.length} Contrato(s) Vencido(s) no Elenco`, desc: `Atletas com vínculo vencido na data-base (${params.dataBase}): ${vencidos.slice(0, 5).map(v => v.nome).join(", ")}${vencidos.length > 5 ? "..." : ""}.` });
-        }
-        if (metrics.indiceDividaReceita > params.tetoDividaReceita) {
-          list.push({ level: "ATENÇÃO", title: "Alavancagem Dívida / Receita Elevada", desc: `Índice atual em ${metrics.indiceDividaReceita.toFixed(2)}x (teto interno: ${params.tetoDividaReceita.toFixed(2)}x). Novos patrocínios aceleram a queda.` });
-        }
-        if (metrics.caixaAtual < 15000000) {
-          list.push({ level: "CRÍTICO", title: "Caixa Operacional Baixo", desc: `Saldo em caixa de ${fmtBRL(metrics.caixaAtual)}. Evite compras à vista antes de gerar receitas.` });
-        }
-        if (list.length === 0) {
-          list.push({ level: "OK", title: "Governança Financeira Estável", desc: "Todos os indicadores operacionais dentro das metas configuradas." });
-        }
-        return list;
-      }, [metrics, params, debts, players]);
-
-      // --- NAVIGATION TABS ---
-      const TABS = [
+    // --- RENDER FUNCTIONS ---
+    function renderNav(m) {
+      const tabs = [
         { id: "painel", label: "Painel Geral" },
-        { id: "dividas", label: "Dívidas" },
-        { id: "elenco", label: "Elenco & Folha" },
-        { id: "patrocinios", label: "Patrocínios" },
-        { id: "mercado", label: "Mercado" },
-        { id: "jogos", label: "Jogos & Caixa" },
-        { id: "regras", label: "Alertas & Regras" }
+        { id: "gestao", label: "Gestão do Clube", badge: m.bansVencidos.length },
+        { id: "elenco", label: "Elenco 2027" },
+        { id: "transferencias", label: "Transferências" },
+        { id: "patrocinios", label: "Patrocinadores" },
+        { id: "clube", label: "Informações do Clube" },
+        { id: "jogos", label: "Jogos & Regras" }
       ];
+      document.getElementById("header-subtitle").textContent =
+        `Sport Club Corinthians Paulista • Mês ${state.params.mesAtualSave} (${state.params.dataBase})`;
 
-      return (
-        <div className="min-h-screen flex flex-col bg-neutral-950 text-neutral-100">
-          {/* TOP HEADER */}
-          <header className="sticky top-0 z-30 bg-black/95 backdrop-blur border-b-2 border-red-600 shadow-lg">
-            <div className="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-lg bg-white text-black font-black flex items-center justify-center text-sm tracking-tighter border-2 border-red-600 shadow">
-                  1910
+      document.getElementById("main-nav").innerHTML = tabs.map(t => `
+        <button class="tab-btn ${state.activeTab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">
+          ${t.label}${t.badge > 0 ? `<span class="tab-pill">${t.badge}</span>` : ""}
+        </button>
+      `).join("");
+    }
+
+    function renderPainel(m) {
+      return `
+        <div class="section-stack">
+          <div class="grid-4">
+            <div class="card card-kpi">
+              <div class="kpi-label">Dívida Consolidada Atual</div>
+              <div class="kpi-value">${fmtBRL(m.dividaAtual)}</div>
+              <div class="kpi-sub">Base Dez/2026: ${fmtBRL(state.params.dividaInicial)}</div>
+            </div>
+            <div class="card card-kpi">
+              <div class="kpi-label">Caixa Total do Clube</div>
+              <div class="kpi-value">${fmtBRL(m.caixaAtual)}</div>
+              <div class="kpi-sub">Salários: ${fmtBRL(m.orcamentoSalario)} | Transf.: ${fmtBRL(m.orcamentoTransferencia)}</div>
+            </div>
+            <div class="card card-kpi">
+              <div class="kpi-label">Folha Mensal vs. Meta</div>
+              <div class="kpi-value">${fmtBRL(m.folhaMensalAtual)}</div>
+              <div class="kpi-sub">${m.excessoMetaFolha > 0 ? "Excede meta em " + fmtBRL(m.excessoMetaFolha) : "Dentro da meta (" + fmtBRL(Math.abs(m.excessoMetaFolha)) + " livre)"}</div>
+            </div>
+            <div class="card card-kpi">
+              <div class="kpi-label">Transferbans Recebidos</div>
+              <div class="kpi-value">${m.bansVencidos.length} Ban(s) Ativo(s)</div>
+              <div class="kpi-sub">Pendências ativas: ${fmtBRL(m.totalValorBans)}</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div class="card-title" style="margin:0;">Meta de Redução da Dívida</div>
+                <span class="badge-white">${(m.pctMetaDivida * 100).toFixed(1)}%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${(m.pctMetaDivida * 100).toFixed(1)}%"></div></div>
+              <div class="grid-2" style="margin:12px 0;">
+                <div style="background:#000;padding:10px;border-radius:8px;border:1px solid var(--border);">
+                  <div class="kpi-label">Dívida Paga no Save</div>
+                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${fmtBRL(m.totalPagoDivida)}</div>
+                </div>
+                <div style="background:#000;padding:10px;border-radius:8px;border:1px solid var(--border);">
+                  <div class="kpi-label">Juros Est. Próx. Mês</div>
+                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${fmtBRL(m.jurosProximoMes)}</div>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="setTab('gestao')">Abrir Gestão do Clube, Empréstimos & Transferbans →</button>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Acesso Rápido (PES 2027 • Gogozs Patch)</div>
+              <div class="grid-2" style="margin-top:10px;">
+                <button class="btn" style="text-align:left;padding:12px;" onclick="setTab('elenco')">
+                  <div style="font-weight:900;">Elenco 2027 (${m.activePlayers.length} atletas)</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">Numeração, salários e saídas</div>
+                </button>
+                <button class="btn" style="text-align:left;padding:12px;" onclick="setTab('transferencias')">
+                  <div style="font-weight:900;">Transferências & Transfermarkt</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">Lista de alvos, compras e vendas</div>
+                </button>
+                <button class="btn" style="text-align:left;padding:12px;" onclick="setTab('patrocinios')">
+                  <div style="font-weight:900;">Camisa & Patrocinadores</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">Animação frente e verso do manto</div>
+                </button>
+                <button class="btn" style="text-align:left;padding:12px;" onclick="setTab('clube')">
+                  <div style="font-weight:900;">Informações do Clube</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">História, títulos e ficha Transfermarkt</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- GESTÃO DO CLUBE ---
+    function calcCaixaLoan(amt, months) {
+      amt = Math.min(1000000000, Math.max(10000000, Number(amt) || 100000000));
+      months = Math.min(120, Math.max(12, Number(months) || 36));
+      const monthlyRate = 0.0072 + (amt / 1000000000) * 0.0035 + (months / 120) * 0.0025;
+      const pmt = (amt * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+      const totalPayable = pmt * months;
+      return { amt, months, monthlyRate, pmt, totalPayable, totalInterest: totalPayable - amt };
+    }
+
+    function updateBudgetSlider(val) {
+      state.params.pctOrcamentoSalario = Number(val);
+      saveState();
+      render();
+    }
+
+    function setGestaoSub(sub) {
+      state.gestaoSubTab = sub;
+      saveState();
+      render();
+    }
+
+    function toggleBanPaid(id) {
+      const tb = state.transferbans.find(x => x.id === id);
+      if (!tb) return;
+      const willPay = tb.status !== "Pago";
+      tb.status = willPay ? "Pago" : "Ativo";
+      if (willPay) {
+        state.payments.unshift({
+          id: "PAG-TB-" + (state.payments.length + 1),
+          data: state.params.dataBase,
+          credor: "Quitação Transferban: " + tb.credor,
+          valor: tb.valor
+        });
+        showToast(`Pendência "${tb.credor}" marcada como PAGA!`);
+      } else {
+        showToast(`Pendência "${tb.credor}" reaberta.`);
+      }
+      saveState();
+      render();
+    }
+
+    function updateLoanSim(field, val) {
+      if (field === "amt") state.loanSimAmount = Number(val);
+      if (field === "months") state.loanSimMonths = Number(val);
+      render();
+    }
+
+    function signCaixaLoan() {
+      const calc = calcCaixaLoan(state.loanSimAmount, state.loanSimMonths);
+      const id = "CEF-" + String(state.loanContracts.length + 1).padStart(3, "0");
+      const start = state.params.dataBase;
+      const cronograma = [];
+      for (let i = 1; i <= calc.months; i++) {
+        const d = new Date(start + "T00:00:00");
+        d.setMonth(d.getMonth() + i);
+        cronograma.push({ parcela: i, dataVencimento: d.toISOString().slice(0, 10), valor: Math.round(calc.pmt) });
+      }
+      state.loanContracts.unshift({
+        id,
+        banco: "Caixa Econômica Federal",
+        dataAssinatura: start,
+        valorPrincipal: calc.amt,
+        prazoMeses: calc.months,
+        taxaMensal: calc.monthlyRate,
+        parcelaMensal: Math.round(calc.pmt),
+        totalContrato: Math.round(calc.totalPayable),
+        cronograma
+      });
+      state.debts.unshift({
+        id: "DIV-" + String(state.debts.length + 1).padStart(3, "0"),
+        credor: `Caixa Econômica Federal — Contrato ${id}`,
+        saldoAtual: Math.round(calc.totalPayable),
+        taxaMensal: calc.monthlyRate,
+        parcelaMensal: Math.round(calc.pmt),
+        vencimento: cronograma[cronograma.length - 1].dataVencimento
+      });
+      state.gestaoSubTab = "contratos";
+      saveState();
+      render();
+      showToast(`Contrato ${id} assinado! ${fmtBRL(calc.amt)} adicionados ao caixa do clube.`);
+    }
+
+    function amortizeDebt(e) {
+      e.preventDefault();
+      const debtId = document.getElementById("debt-select").value;
+      const val = Number(document.getElementById("debt-pay-val").value);
+      if (!val || val <= 0) return showToast("Informe um valor válido.");
+      const d = state.debts.find(x => x.id === debtId);
+      if (!d) return;
+      const paid = Math.min(val, d.saldoAtual);
+      d.saldoAtual = Math.max(0, d.saldoAtual - paid);
+      state.payments.unshift({ id: "PAG-" + (state.payments.length + 1), data: state.params.dataBase, credor: d.credor, valor: paid });
+      saveState();
+      render();
+      showToast(`Abatido ${fmtBRL(paid)} em ${d.credor}!`);
+    }
+
+    function renderGestao(m) {
+      const pctSal = state.params.pctOrcamentoSalario;
+      const calc = calcCaixaLoan(state.loanSimAmount, state.loanSimMonths);
+
+      let subContent = "";
+      if (state.gestaoSubTab === "bans") {
+        subContent = `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <div class="card-title">Transferbans FIFA / CNRD & Parcelas de Contratações</div>
+                <div class="card-desc" style="margin:0;">Assinale quando a dívida for paga. Contratações parceladas entram automaticamente aqui; se vencerem sem pagamento, somam nos Transferbans recebidos.</div>
+              </div>
+              <div class="text-right">
+                <div class="kpi-label">Total Pendente</div>
+                <div style="font-size:18px;font-weight:900;">${fmtBRL(m.totalValorBans)}</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${state.transferbans.map(tb => {
+                const isPaid = tb.status === "Pago";
+                const isOverdue = !isPaid && new Date(tb.vencimento + "T00:00:00") <= new Date(state.params.dataBase + "T00:00:00");
+                return `
+                  <div style="background:#000;border:1px solid ${isOverdue ? "#fff" : "var(--border)"};border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;opacity:${isPaid ? "0.55" : "1"};">
+                    <div style="display:flex;gap:12px;align-items:flex-start;">
+                      <input type="checkbox" ${isPaid ? "checked" : ""} onchange="toggleBanPaid('${tb.id}')" style="width:18px;height:18px;margin-top:2px;accent-color:#fff;cursor:pointer;" />
+                      <div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <span style="font-family:monospace;font-size:11px;color:var(--muted);">${esc(tb.id)}</span>
+                          <strong style="font-size:13px;">${esc(tb.credor)}</strong>
+                          <span class="${isOverdue ? "badge-white" : "badge-dark"}">
+                            ${isPaid ? "PAGO" : isOverdue ? "TRANSFERBAN RECEBIDO (VENCIDO)" : "PARCELA A VENCER"}
+                          </span>
+                        </div>
+                        <div style="font-size:12px;color:#d4d4d4;margin-top:4px;">${esc(tb.motivo)}</div>
+                        <div style="font-size:11px;color:var(--muted);margin-top:2px;">Vencimento: <strong>${esc(tb.vencimento)}</strong></div>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div style="font-size:16px;font-weight:900;">${fmtBRL(tb.valor)}</div>
+                      <button class="btn ${isPaid ? "" : "btn-primary"}" style="margin-top:6px;padding:4px 10px;font-size:11px;" onclick="toggleBanPaid('${tb.id}')">
+                        ${isPaid ? "Desmarcar" : "Assinalar Pago"}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (state.gestaoSubTab === "emprestimos") {
+        subContent = `
+          <div class="card">
+            <span class="badge-white">Linha Institucional</span>
+            <div class="card-title" style="margin-top:8px;">Empréstimos — Caixa Econômica Federal (Teto até R$ 1 Bilhão)</div>
+            <div class="card-desc">A taxa de juros é calculada automaticamente conforme o valor solicitado e o prazo escolhido.</div>
+            <div class="grid-2">
+              <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:16px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                    <span>Valor do Empréstimo (até R$ 1 Bi)</span>
+                    <strong>${fmtBRL(calc.amt)}</strong>
+                  </div>
+                  <input type="range" min="10000000" max="1000000000" step="10000000" value="${calc.amt}" oninput="updateLoanSim('amt', this.value)" />
+                  <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
+                    <span>R$ 10 Mi</span><span>R$ 500 Mi</span><span>R$ 1,00 Bi</span>
+                  </div>
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-lg sm:text-xl font-black tracking-tight text-white">projeto1910</h1>
-                    <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-red-600 text-white">Master Liga FC 27</span>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                    <span>Prazo de Pagamento</span>
+                    <strong>${calc.months} meses (${(calc.months / 12).toFixed(1)} anos)</strong>
                   </div>
-                  <p className="text-[11px] text-neutral-400">Base: Dez/2026 • Mês {params.mesAtualSave} ({params.dataBase})</p>
+                  <input type="range" min="12" max="120" step="6" value="${calc.months}" oninput="updateLoanSim('months', this.value)" />
+                  <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
+                    <span>12 meses</span><span>60 meses</span><span>120 meses</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <button
-                  onClick={advanceMonth}
-                  className="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow"
-                  title="Avança 1 mês no save e aplica juros mensais sobre as dívidas"
-                >
-                  +1 Mês
-                </button>
-                <button
-                  onClick={exportJSON}
-                  className="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-xs font-semibold text-neutral-200"
-                >
-                  Exportar
-                </button>
-                <button
-                  onClick={() => fileInputRef.current?.click()}
-                  className="px-2.5 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 text-xs font-semibold text-neutral-200"
-                >
-                  Importar
-                </button>
-                <input ref={fileInputRef} type="file" accept=".json" onChange={importJSON} className="hidden" />
-              </div>
-            </div>
-
-            {/* SCROLLABLE NAV BAR (MOBILE FRIENDLY) */}
-            <nav className="max-w-7xl mx-auto px-2 sm:px-6 flex overflow-x-auto no-scrollbar border-t border-neutral-900">
-              {TABS.map(t => (
-                <button
-                  key={t.id}
-                  onClick={() => setActiveTab(t.id)}
-                  className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 transition ${
-                    activeTab === t.id
-                      ? "border-red-600 text-white bg-neutral-900/80"
-                      : "border-transparent text-neutral-400 hover:text-white"
-                  }`}
-                >
-                  {t.label}
-                  {t.id === "regras" && alertsList.some(a => a.level === "CRÍTICO") && (
-                    <span className="ml-1.5 inline-block w-2 h-2 rounded-full bg-red-500"></span>
-                  )}
-                </button>
-              ))}
-            </nav>
-          </header>
-
-          {/* TOAST NOTIFICATION */}
-          {toast && (
-            <div className="fixed bottom-4 right-4 z-50 bg-neutral-900 border-l-4 border-red-600 text-white px-4 py-3 rounded-lg shadow-2xl text-xs sm:text-sm font-medium max-w-sm">
-              {toast}
-            </div>
-          )}
-
-          {/* MAIN CONTENT */}
-          <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
-            {activeTab === "painel" && (
-              <PainelGeralTab
-                metrics={metrics}
-                params={params}
-                payments={payments}
-                alertsList={alertsList}
-                setActiveTab={setActiveTab}
-              />
-            )}
-            {activeTab === "dividas" && (
-              <DividasTab
-                debts={debts}
-                setDebts={setDebts}
-                payments={payments}
-                setPayments={setPayments}
-                metrics={metrics}
-                params={params}
-                showToast={showToast}
-              />
-            )}
-            {activeTab === "elenco" && (
-              <ElencoTab
-                players={players}
-                setPlayers={setPlayers}
-                metrics={metrics}
-                params={params}
-                calcPlayerMonthlyCost={calcPlayerMonthlyCost}
-                getPlayerContractStatus={getPlayerContractStatus}
-                getPlayerAutoRec={getPlayerAutoRec}
-                showToast={showToast}
-              />
-            )}
-            {activeTab === "patrocinios" && (
-              <PatrociniosTab
-                sponsors={sponsors}
-                setSponsors={setSponsors}
-                simSponsors={simSponsors}
-                setSimSponsors={setSimSponsors}
-                metrics={metrics}
-                params={params}
-                showToast={showToast}
-              />
-            )}
-            {activeTab === "mercado" && (
-              <MercadoTab
-                players={players}
-                setPlayers={setPlayers}
-                sales={sales}
-                setSales={setSales}
-                targets={targets}
-                setTargets={setTargets}
-                metrics={metrics}
-                params={params}
-                showToast={showToast}
-              />
-            )}
-            {activeTab === "jogos" && (
-              <JogosCaixaTab
-                games={games}
-                setGames={setGames}
-                extraLedger={extraLedger}
-                setExtraLedger={setExtraLedger}
-                metrics={metrics}
-                showToast={showToast}
-              />
-            )}
-            {activeTab === "regras" && (
-              <AlertasRegrasTab
-                alertsList={alertsList}
-                params={params}
-                setParams={setParams}
-                resetAll={resetAll}
-                showToast={showToast}
-              />
-            )}
-          </main>
-
-          <footer className="border-t border-neutral-900 bg-black py-4 px-4 text-center text-[11px] text-neutral-500">
-            projeto1910 • Sistema de Gestão Financeira e Esportiva • Dados salvos automaticamente no dispositivo
-          </footer>
-        </div>
-      );
-    }
-
-    // --- TAB 1: PAINEL GERAL ---
-    function PainelGeralTab({ metrics, params, payments = [], alertsList, setActiveTab }) {
-      return (
-        <div className="space-y-6">
-          {/* KPI GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="bg-neutral-900 border border-neutral-800 border-l-4 border-l-red-600 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Dívida Consolidada Atual</div>
-              <div className="text-xl sm:text-2xl font-black text-white mt-1">{fmtBRL(metrics.dividaAtual)}</div>
-              <div className="text-xs text-neutral-400 mt-1">Inicial Dez/2026: {fmtBRL(metrics.dividaInicial)}</div>
-            </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 border-l-4 border-l-white rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Dívida Já Paga no Save</div>
-              <div className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">{fmtBRL(metrics.totalPagoDivida)}</div>
-              <div className="text-xs text-neutral-400 mt-1">{payments.length} amortização(ões) registrada(s)</div>
-            </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 border-l-4 border-l-red-600 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Folha Mensal Atual vs. Meta</div>
-              <div className="text-xl sm:text-2xl font-black text-white mt-1">{fmtBRL(metrics.folhaMensalAtual)}</div>
-              <div className={`text-xs font-semibold mt-1 ${metrics.excessoMetaFolha > 0 ? "text-red-400" : "text-emerald-400"}`}>
-                {metrics.excessoMetaFolha > 0
-                  ? `Excede meta em ${fmtBRL(metrics.excessoMetaFolha)}`
-                  : `Abaixo da meta em ${fmtBRL(Math.abs(metrics.excessoMetaFolha))}`}
-              </div>
-            </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 border-l-4 border-l-white rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Caixa Disponível</div>
-              <div className={`text-xl sm:text-2xl font-black mt-1 ${metrics.caixaAtual >= 0 ? "text-white" : "text-red-500"}`}>{fmtBRL(metrics.caixaAtual)}</div>
-              <div className="text-xs text-neutral-400 mt-1">Vendas + Prêmios: {fmtBRL(metrics.totalVendasMaisPremios)}</div>
-            </div>
-          </div>
-
-          {/* PROGRESS & IMPACT CARDS */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-sm uppercase tracking-wide text-white">Meta de Redução da Dívida</h3>
-                <span className="text-xs font-bold px-2 py-0.5 rounded bg-neutral-800 text-neutral-200">
-                  {fmtPct(metrics.pctMetaDivida)} concluído
-                </span>
-              </div>
-              <div className="w-full h-3 bg-neutral-800 rounded-full overflow-hidden">
-                <div className="h-full bg-red-600 transition-all" style={{ width: `${Math.min(100, metrics.pctMetaDivida * 100)}%` }}></div>
-              </div>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                  <span className="text-neutral-400 block">Meta de Corte</span>
-                  <span className="font-bold text-white text-sm">{fmtBRL(params.metaReducaoDivida)}</span>
+              <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                <div class="grid-2" style="gap:10px;">
+                  <div style="background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--border);">
+                    <div class="kpi-label">Taxa de Juros</div>
+                    <div style="font-size:16px;font-weight:900;">${fmtPct(calc.monthlyRate)} a.m.</div>
+                  </div>
+                  <div style="background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--border);">
+                    <div class="kpi-label">Parcela Mensal</div>
+                    <div style="font-size:16px;font-weight:900;">${fmtBRL(calc.pmt)}</div>
+                  </div>
+                  <div style="background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--border);">
+                    <div class="kpi-label">Total de Juros</div>
+                    <div style="font-size:14px;font-weight:800;">${fmtBRL(calc.totalInterest)}</div>
+                  </div>
+                  <div style="background:var(--card);padding:10px;border-radius:8px;border:1px solid var(--border);">
+                    <div class="kpi-label">Total do Contrato</div>
+                    <div style="font-size:14px;font-weight:900;">${fmtBRL(calc.totalPayable)}</div>
+                  </div>
                 </div>
-                <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                  <span className="text-neutral-400 block">Juros Est. Próx. Mês</span>
-                  <span className="font-bold text-red-400 text-sm">{fmtBRL(metrics.jurosProximoMes)}</span>
-                </div>
-              </div>
-              <button onClick={() => setActiveTab("dividas")} className="text-xs font-bold text-red-400 hover:text-red-300">
-                Gerenciar amortizações e ver cronograma →
-              </button>
-            </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-sm uppercase tracking-wide text-white">Impacto Comercial & Projeção de Elenco</h3>
-                <span className="text-xs font-bold px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-600/40">
-                  Simulador Integrado
-                </span>
-              </div>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                  <span className="text-neutral-400 block">Alívio Mensal c/ Saídas</span>
-                  <span className="font-bold text-emerald-400 text-sm">{fmtBRL(metrics.alivioMensalSaidas)}</span>
-                  <span className="text-[11px] text-neutral-500 block mt-0.5">Pós-saídas: {fmtBRL(metrics.folhaMensalPosSaidas)}/mês</span>
-                </div>
-                <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                  <span className="text-neutral-400 block">Novos Patrocínios (Sim.)</span>
-                  <span className="font-bold text-emerald-400 text-sm">+{fmtBRL(metrics.simReceitaMensal)}/mês</span>
-                  <span className="text-[11px] text-neutral-500 block mt-0.5">Abate {metrics.economiaMeses} meses na dívida</span>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3">
-                <button onClick={() => setActiveTab("elenco")} className="text-xs font-bold text-white bg-neutral-800 hover:bg-neutral-700 px-3 py-1.5 rounded-lg">
-                  Ajustar Projeção Elenco
-                </button>
-                <button onClick={() => setActiveTab("patrocinios")} className="text-xs font-bold text-white bg-neutral-800 hover:bg-neutral-700 px-3 py-1.5 rounded-lg">
-                  Simular Patrocínios
-                </button>
+                <button class="btn btn-primary btn-full" onclick="signCaixaLoan()">Assinar Contrato com a Caixa Econômica Federal</button>
               </div>
             </div>
           </div>
-
-          {/* ALERTS PREVIEW */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-            <h3 className="font-bold text-sm uppercase tracking-wide text-white">Radar de Governança & Alertas</h3>
-            <div className="space-y-2">
-              {alertsList.map((a, idx) => (
-                <div key={idx} className="flex items-start gap-3 bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                  <span className={`text-[10px] font-black px-2 py-0.5 rounded uppercase mt-0.5 ${
-                    a.level === "CRÍTICO" ? "bg-red-600 text-white" : a.level === "ATENÇÃO" ? "bg-amber-500 text-black" : "bg-emerald-600 text-white"
-                  }`}>
-                    {a.level}
-                  </span>
+        `;
+      } else if (state.gestaoSubTab === "contratos") {
+        subContent = state.loanContracts.length === 0
+          ? `<div class="card text-center" style="padding:36px;"><strong>Nenhum contrato assinado ainda.</strong><div class="kpi-sub">Vá na aba "Empréstimos (Caixa Econômica)" para simular e assinar um contrato.</div></div>`
+          : `<div class="section-stack">${state.loanContracts.map(c => `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;">
                   <div>
-                    <div className="text-xs sm:text-sm font-bold text-white">{a.title}</div>
-                    <div className="text-xs text-neutral-400">{a.desc}</div>
+                    <span class="badge-white">${esc(c.id)}</span>
+                    <div style="font-size:16px;font-weight:900;margin-top:4px;">${esc(c.banco)} — ${fmtBRL(c.valorPrincipal)}</div>
+                    <div class="kpi-sub">Assinado em ${esc(c.dataAssinatura)} • ${c.prazoMeses}x de ${fmtBRL(c.parcelaMensal)} (${fmtPct(c.taxaMensal)} a.m.)</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="kpi-label">Montante Total</div>
+                    <div style="font-size:16px;font-weight:900;">${fmtBRL(c.totalContrato)}</div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    // --- TAB 2: DÍVIDAS & PAGAMENTOS ---
-    function DividasTab({ debts, setDebts, payments, setPayments, metrics, params, showToast }) {
-      const [selectedDebtId, setSelectedDebtId] = useState(debts[0]?.id || "DIV-001");
-      const [payAmount, setPayAmount] = useState("");
-      const [paySource, setPaySource] = useState("Receita Comercial / Caixa");
-      const [newCredor, setNewCredor] = useState("");
-      const [newValor, setNewValor] = useState("");
-
-      const handlePay = (e) => {
-        e.preventDefault();
-        const val = Number(payAmount);
-        if (!val || val <= 0) return showToast("Informe um valor válido para amortização.");
-        const target = debts.find(d => d.id === selectedDebtId);
-        if (!target) return;
-        const actualPaid = Math.min(val, target.saldoAtual);
-        setDebts(prev => prev.map(d => d.id === selectedDebtId ? { ...d, saldoAtual: Math.max(0, d.saldoAtual - actualPaid) } : d));
-        setPayments(prev => [{
-          id: `PAG-${String(prev.length + 1).padStart(3, "0")}`,
-          data: params.dataBase,
-          debtId: target.id,
-          credor: target.credor,
-          valor: actualPaid,
-          fonte: paySource
-        }, ...prev]);
-        setPayAmount("");
-        showToast(`Amortização de ${fmtBRL(actualPaid)} registrada em ${target.credor}!`);
-      };
-
-      const handleAddDebt = (e) => {
-        e.preventDefault();
-        const val = Number(newValor);
-        if (!newCredor.trim() || !val || val <= 0) return;
-        const newId = `DIV-${String(debts.length + 1).padStart(3, "0")}`;
-        setDebts(prev => [...prev, {
-          id: newId,
-          credor: newCredor.trim(),
-          categoria: "Nova Obrigação / Save",
-          valorInicial: val,
-          saldoAtual: val,
-          taxaMensal: params.taxaJurosMensal,
-          parcelaMensal: Math.round(val / 24),
-          vencimento: "2028-12-31",
-          riscoBan: "Médio",
-          origem: "Simulado pelo usuário",
-          obs: "Passivo adicionado durante a carreira."
-        }]);
-        setNewCredor("");
-        setNewValor("");
-        showToast("Nova dívida adicionada ao passivo.");
-      };
-
-      const calcPMT = (years) => {
-        const r = Number(params.taxaJurosMensal) || 0.0085;
-        const n = years * 12;
-        const pv = metrics.dividaAtual;
-        return (pv * r) / (1 - Math.pow(1 + r, -n));
-      };
-
-      return (
-        <div className="space-y-6">
-          {/* PAYOFF SIMULATOR & PAYMENT FORM */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <form onSubmit={handlePay} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-sm uppercase text-white">Registrar Pagamento / Amortização de Dívida</h3>
-              <div className="space-y-2">
-                <label className="text-xs text-neutral-400 block">Bloco de Dívida</label>
-                <select
-                  value={selectedDebtId}
-                  onChange={e => setSelectedDebtId(e.target.value)}
-                  className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-white"
-                >
-                  {debts.map(d => (
-                    <option key={d.id} value={d.id}>{d.id} — {d.credor} ({fmtBRL(d.saldoAtual)})</option>
-                  ))}
+                <div style="font-size:12px;font-weight:800;margin-bottom:8px;">Datas de Pagamento das Dívidas (Cronograma):</div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(120px, 1fr));gap:8px;">
+                  ${c.cronograma.slice(0, 12).map(p => `
+                    <div style="background:#000;border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;">
+                      <div style="font-size:10px;color:var(--muted);">Parcela ${p.parcela}/${c.prazoMeses}</div>
+                      <div style="font-size:12px;font-weight:900;margin:2px 0;">${esc(p.dataVencimento)}</div>
+                      <div style="font-size:11px;color:#d4d4d4;">${fmtBRL(p.valor)}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}</div>`;
+      } else {
+        subContent = `
+          <div class="section-stack">
+            <form class="card" onsubmit="amortizeDebt(event)" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+              <div class="field" style="flex:1;min-width:220px;">
+                <label>Amortizar Bloco de Dívida</label>
+                <select id="debt-select">
+                  ${state.debts.map(d => `<option value="${d.id}">${d.id} — ${esc(d.credor)} (${fmtBRL(d.saldoAtual)})</option>`).join("")}
                 </select>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-neutral-400 block mb-1">Valor a Pagar (R$)</label>
-                  <input
-                    type="number"
-                    value={payAmount}
-                    onChange={e => setPayAmount(e.target.value)}
-                    placeholder="Ex: 5000000"
-                    className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-white"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs text-neutral-400 block mb-1">Origem do Recurso</label>
-                  <select
-                    value={paySource}
-                    onChange={e => setPaySource(e.target.value)}
-                    className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs sm:text-sm text-white"
-                  >
-                    <option>Receita Comercial / Caixa</option>
-                    <option>Venda de Jogadores</option>
-                    <option>Premiações de Torneios</option>
-                    <option>Novo Patrocínio</option>
-                  </select>
-                </div>
+              <div class="field" style="width:180px;">
+                <label>Valor (R$)</label>
+                <input type="number" id="debt-pay-val" placeholder="Ex: 10000000" />
               </div>
-              <button type="submit" className="w-full py-2.5 bg-red-600 hover:bg-red-700 rounded-lg font-bold text-xs sm:text-sm text-white transition">
-                Abater Saldo Devedor
-              </button>
+              <button type="submit" class="btn btn-primary">Abater Dívida</button>
             </form>
 
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-sm uppercase text-white">Simulador de Prazo de Quitação (PMT)</h3>
-              <p className="text-xs text-neutral-400">Parcela mensal necessária para zerar os {fmtBRL(metrics.dividaAtual)} atuais (juros {fmtPct(params.taxaJurosMensal)}/mês):</p>
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                  <div className="text-[11px] text-neutral-400">2 Anos (24m)</div>
-                  <div className="text-xs sm:text-sm font-black text-white mt-1">{fmtBRL(calcPMT(2))}</div>
-                </div>
-                <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                  <div className="text-[11px] text-neutral-400">5 Anos (60m)</div>
-                  <div className="text-xs sm:text-sm font-black text-white mt-1">{fmtBRL(calcPMT(5))}</div>
-                </div>
-                <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                  <div className="text-[11px] text-neutral-400">10 Anos (120m)</div>
-                  <div className="text-xs sm:text-sm font-black text-emerald-400 mt-1">{fmtBRL(calcPMT(10))}</div>
-                </div>
-              </div>
-              <form onSubmit={handleAddDebt} className="pt-2 border-t border-neutral-800 flex flex-col sm:flex-row gap-2">
-                <input
-                  type="text"
-                  value={newCredor}
-                  onChange={e => setNewCredor(e.target.value)}
-                  placeholder="Nova dívida (credor)"
-                  className="flex-1 bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white"
-                />
-                <input
-                  type="number"
-                  value={newValor}
-                  onChange={e => setNewValor(e.target.value)}
-                  placeholder="Valor (R$)"
-                  className="w-full sm:w-32 bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white"
-                />
-                <button type="submit" className="px-3 py-1.5 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-xs font-bold text-white">
-                  + Passivo
-                </button>
-              </form>
-            </div>
-          </div>
-
-          {/* DEBTS TABLE */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-neutral-800 flex items-center justify-between">
-              <h3 className="font-bold text-sm uppercase text-white">Passivo Consolidado ({debts.length} Blocos)</h3>
-              <span className="text-xs font-bold text-red-400">Total: {fmtBRL(metrics.dividaAtual)}</span>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+            <div class="table-wrap">
+              <table>
                 <thead>
-                  <tr className="bg-black text-neutral-400 border-b border-neutral-800">
-                    <th className="p-3">ID</th>
-                    <th className="p-3">Credor / Bloco</th>
-                    <th className="p-3">Risco</th>
-                    <th className="p-3 text-right">Saldo Atual</th>
-                    <th className="p-3 text-right">Parcela Est.</th>
-                    <th className="p-3">Origem</th>
-                  </tr>
+                  <tr><th>ID</th><th>Credor</th><th class="text-right">Saldo Atual</th><th class="text-right">Parcela Mensal</th><th>Vencimento</th></tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800">
-                  {debts.map(d => (
-                    <tr key={d.id} className="hover:bg-neutral-800/50">
-                      <td className="p-3 font-mono font-bold text-neutral-300">{d.id}</td>
-                      <td className="p-3">
-                        <div className="font-bold text-white">{d.credor}</div>
-                        <div className="text-[11px] text-neutral-400">{d.obs}</div>
-                      </td>
-                      <td className="p-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                          d.riscoBan === "CRÍTICO" ? "bg-red-600 text-white" : d.riscoBan === "Alto" ? "bg-amber-600 text-white" : "bg-neutral-800 text-neutral-300"
-                        }`}>
-                          {d.riscoBan}
-                        </span>
-                      </td>
-                      <td className="p-3 text-right font-bold text-white">{fmtBRL(d.saldoAtual)}</td>
-                      <td className="p-3 text-right text-neutral-300">{fmtBRL(d.parcelaMensal)}</td>
-                      <td className="p-3 text-neutral-400">{d.origem}</td>
+                <tbody>
+                  ${state.debts.map(d => `
+                    <tr>
+                      <td style="font-family:monospace;color:var(--muted);">${esc(d.id)}</td>
+                      <td><strong>${esc(d.credor)}</strong></td>
+                      <td class="text-right"><strong>${fmtBRL(d.saldoAtual)}</strong></td>
+                      <td class="text-right">${fmtBRL(d.parcelaMensal)}</td>
+                      <td style="color:var(--muted);">${esc(d.vencimento)}</td>
                     </tr>
-                  ))}
+                  `).join("")}
                 </tbody>
               </table>
             </div>
           </div>
+        `;
+      }
 
-          {/* PAYMENT HISTORY */}
-          {payments.length > 0 && (
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 space-y-2">
-              <h4 className="text-xs font-bold uppercase text-neutral-400">Histórico de Amortizações no Save</h4>
-              <div className="space-y-1.5">
-                {payments.map(p => (
-                  <div key={p.id} className="flex justify-between items-center text-xs bg-neutral-950 p-2.5 rounded-lg border border-neutral-800">
-                    <span><strong className="text-white">{p.id}</strong> • {p.credor} <span className="text-neutral-500">({p.fonte})</span></span>
-                    <span className="font-bold text-emerald-400">-{fmtBRL(p.valor)}</span>
-                  </div>
-                ))}
+      return `
+        <div class="section-stack">
+          <div class="card card-highlight">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+              <div>
+                <span class="badge-white">Tesouraria do Clube</span>
+                <div style="font-size:24px;font-weight:900;margin-top:6px;">Caixa Total: ${fmtBRL(m.caixaAtual)}</div>
+              </div>
+              <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:10px 14px;">
+                <div class="kpi-label">Transferbans Recebidos (Vencidos)</div>
+                <div style="font-size:18px;font-weight:900;">${m.bansVencidos.length} bloqueio(s) ativo(s)</div>
               </div>
             </div>
-          )}
+
+            <div style="background:#000;border:1px solid var(--border);border-radius:12px;padding:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+                <strong>Barrinha de Realocação do Orçamento (Salários × Transferências)</strong>
+                <span style="font-family:monospace;">${pctSal}% Salários / ${100 - pctSal}% Transferências</span>
+              </div>
+              <input type="range" min="0" max="100" step="5" value="${pctSal}" onchange="updateBudgetSlider(this.value)" />
+              <div class="grid-2" style="margin-top:12px;">
+                <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;">
+                  <div class="kpi-label">Orçamento para Salários (${pctSal}%)</div>
+                  <div style="font-size:17px;font-weight:900;margin-top:2px;">${fmtBRL(m.orcamentoSalario)}</div>
+                </div>
+                <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;">
+                  <div class="kpi-label">Orçamento para Transferências (${100 - pctSal}%)</div>
+                  <div style="font-size:17px;font-weight:900;margin-top:2px;">${fmtBRL(m.orcamentoTransferencia)}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtabs">
+            <button class="btn ${state.gestaoSubTab === "bans" ? "btn-primary" : ""}" onclick="setGestaoSub('bans')">
+              Transferbans & Pendências (${m.bansAtivos.length})
+            </button>
+            <button class="btn ${state.gestaoSubTab === "emprestimos" ? "btn-primary" : ""}" onclick="setGestaoSub('emprestimos')">
+              Empréstimos (Caixa Econômica)
+            </button>
+            <button class="btn ${state.gestaoSubTab === "contratos" ? "btn-primary" : ""}" onclick="setGestaoSub('contratos')">
+              Meus Contratos (${state.loanContracts.length})
+            </button>
+            <button class="btn ${state.gestaoSubTab === "dividas" ? "btn-primary" : ""}" onclick="setGestaoSub('dividas')">
+              Passivo Consolidado (10 Blocos)
+            </button>
+          </div>
+
+          ${subContent}
         </div>
-      );
+      `;
     }
 
-    // --- TAB 3: ELENCO 2027 & FOLHA ---
-    function ElencoTab({ players, setPlayers, metrics, params, calcPlayerMonthlyCost, getPlayerContractStatus, getPlayerAutoRec, showToast }) {
-      const [filterPos, setFilterPos] = useState("TODOS");
-      const [filterInteresse, setFilterInteresse] = useState("TODOS");
-      const [search, setSearch] = useState("");
-      const [newNome, setNewNome] = useState("");
-      const [newPos, setNewPos] = useState("ATA");
-      const [newIdade, setNewIdade] = useState("23");
-      const [newSalario, setNewSalario] = useState("");
-      const [newImagem, setNewImagem] = useState("");
+    // --- ELENCO 2027 ---
+    function updatePlayer(id, field, val) {
+      const p = state.players.find(x => x.id === id);
+      if (!p) return;
+      p[field] = (field === "numero" || field === "salario") ? (Number(val) || 0) : val;
+      saveState();
+      render();
+    }
 
-      const updatePlayerField = (id, field, value) => {
-        setPlayers(prev => prev.map(p => p.id === id ? { ...p, [field]: value } : p));
-      };
+    function setElencoFilter(type, val) {
+      if (type === "pos") state.elencoFilterPos = val;
+      if (type === "int") state.elencoFilterInt = val;
+      if (type === "search") state.elencoSearch = val;
+      render();
+    }
 
-      const handleAddPlayer = (e) => {
-        e.preventDefault();
-        if (!newNome.trim()) return;
-        const nextNum = players.length + 1;
-        const newP = {
-          id: `JOG-${String(nextNum).padStart(3, "0")}`,
-          nome: newNome.trim(),
-          pos: newPos,
-          idade: Number(newIdade) || 22,
-          vinculo: "Definitivo",
-          fimContrato: "2029-12-31",
-          salario: Number(newSalario) || 150000,
-          imagem: Number(newImagem) || 50000,
-          bonusAnual: 120000,
-          luvasAnuais: 0,
-          dirEconomicos: 0.80,
-          valorAquisicao: 0,
-          status: "Ativo",
-          interesse: "Ficar"
-        };
-        setPlayers(prev => [...prev, newP]);
-        setNewNome("");
-        setNewSalario("");
-        setNewImagem("");
-        showToast(`${newP.nome} adicionado ao elenco!`);
-      };
-
-      const filteredPlayers = players.filter(p => {
-        if (filterPos !== "TODOS" && p.pos !== filterPos) return false;
-        if (filterInteresse !== "TODOS" && p.interesse !== filterInteresse) return false;
-        if (search && !p.nome.toLowerCase().includes(search.toLowerCase())) return false;
+    function renderElenco(m) {
+      const filtered = m.activePlayers.filter(p => {
+        if (state.elencoFilterPos !== "TODOS" && p.pos !== state.elencoFilterPos) return false;
+        if (state.elencoFilterInt !== "TODOS" && p.interesse !== state.elencoFilterInt) return false;
+        if (state.elencoSearch) {
+          const q = state.elencoSearch.toLowerCase().trim();
+          if (!p.nome.toLowerCase().includes(q) && String(p.numero) !== q) return false;
+        }
         return true;
       });
 
-      return (
-        <div className="space-y-6">
-          {/* PAYROLL TARGET & RELIEF SUMMARY */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Meta da Folha Mensal</div>
-              <div className="text-lg sm:text-xl font-black text-white mt-1">{fmtBRL(params.tetoFolhaMensal)}</div>
-              <div className="text-xs text-neutral-400 mt-1">Atual: {fmtBRL(metrics.folhaMensalAtual)}</div>
+      return `
+        <div class="section-stack">
+          <div class="grid-4">
+            <div class="card card-kpi">
+              <div class="kpi-label">Meta Folha Mensal</div>
+              <div class="kpi-value">${fmtBRL(state.params.tetoFolhaMensal)}</div>
+              <div class="kpi-sub">Atual: ${fmtBRL(m.folhaMensalAtual)}</div>
             </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Quanto Falta p/ Meta</div>
-              <div className={`text-lg sm:text-xl font-black mt-1 ${metrics.excessoMetaFolha > 0 ? "text-red-500" : "text-emerald-400"}`}>
-                {metrics.excessoMetaFolha > 0 ? `Cortar ${fmtBRL(metrics.excessoMetaFolha)}` : `Folga ${fmtBRL(Math.abs(metrics.excessoMetaFolha))}`}
-              </div>
-              <div className="text-xs text-neutral-400 mt-1">
-                Pós-saídas projetadas: {fmtBRL(metrics.folhaMensalPosSaidas)}/mês
-              </div>
+            <div class="card card-kpi">
+              <div class="kpi-label">Saldo vs. Meta</div>
+              <div class="kpi-value">${m.excessoMetaFolha > 0 ? "Cortar " + fmtBRL(m.excessoMetaFolha) : "Livre " + fmtBRL(Math.abs(m.excessoMetaFolha))}</div>
+              <div class="kpi-sub">Pós-saídas: ${fmtBRL(m.folhaMensalPosSaidas)}/mês</div>
             </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Alívio Despesas (Vender/Emp.)</div>
-              <div className="text-lg sm:text-xl font-black text-emerald-400 mt-1">{fmtBRL(metrics.alivioMensalSaidas)}/mês</div>
-              <div className="text-xs text-neutral-400 mt-1">Economia anual: {fmtBRL(metrics.alivioAnualDespesas)}</div>
+            <div class="card card-kpi">
+              <div class="kpi-label">Alívio Saídas</div>
+              <div class="kpi-value">${fmtBRL(m.alivioMensalSaidas)}/mês</div>
+              <div class="kpi-sub">Anual: ${fmtBRL(m.alivioMensalSaidas * 12)}</div>
             </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Alívio Extra p/ Dívida</div>
-              <div className="text-lg sm:text-xl font-black text-white mt-1">{fmtBRL(metrics.alivioMensalExtraDivida)}/mês</div>
-              <div className="text-xs text-neutral-400 mt-1">Anual p/ dívida: {fmtBRL(metrics.alivioAnualExtraDivida)}</div>
+            <div class="card card-kpi">
+              <div class="kpi-label">Plantel Ativo</div>
+              <div class="kpi-value">${m.activePlayers.length} jogadores</div>
+              <div class="kpi-sub">Vendidos somem automaticamente</div>
             </div>
           </div>
 
-          {/* FILTERS & ADD PLAYER */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 space-y-3">
-            <div className="flex flex-wrap gap-2 items-center justify-between">
-              <div className="flex flex-wrap gap-2">
-                <input
-                  type="text"
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  placeholder="Buscar atleta..."
-                  className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-1.5 text-xs text-white"
-                />
-                <select value={filterPos} onChange={e => setFilterPos(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                  <option value="TODOS">Todas Posições</option>
-                  <option value="GOL">GOL</option>
-                  <option value="ZAG">ZAG</option>
-                  <option value="LD">LD</option>
-                  <option value="LE">LE</option>
-                  <option value="VOL">VOL</option>
-                  <option value="MC">MC</option>
-                  <option value="MEI">MEI</option>
-                  <option value="PD">PD</option>
-                  <option value="PE">PE</option>
-                  <option value="ATA">ATA</option>
-                </select>
-                <select value={filterInteresse} onChange={e => setFilterInteresse(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-                  <option value="TODOS">Todas Projeções</option>
-                  <option value="Ficar">Ficar</option>
-                  <option value="Vender">Vender</option>
-                  <option value="Emprestar">Emprestar</option>
-                  <option value="Dispensar">Dispensar</option>
-                </select>
-              </div>
-              <span className="text-xs text-neutral-400">Exibindo {filteredPlayers.length} de {players.length} atletas</span>
-            </div>
-
-            <form onSubmit={handleAddPlayer} className="pt-2 border-t border-neutral-800 grid grid-cols-2 sm:grid-cols-6 gap-2">
-              <input type="text" value={newNome} onChange={e => setNewNome(e.target.value)} placeholder="Novo jogador" className="col-span-2 bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-              <select value={newPos} onChange={e => setNewPos(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-2 py-1.5 text-xs text-white">
-                <option>GOL</option><option>ZAG</option><option>LD</option><option>LE</option><option>VOL</option><option>MC</option><option>MEI</option><option>PD</option><option>PE</option><option>ATA</option>
+          <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <input type="text" value="${esc(state.elencoSearch)}" oninput="setElencoFilter('search', this.value)" placeholder="Buscar nome ou nº..." style="width:180px;" />
+              <select onchange="setElencoFilter('pos', this.value)" style="width:140px;">
+                ${["TODOS","GOL","ZAG","LD","LE","VOL","MC","MEI","PD","PE","ATA"].map(pos => `<option value="${pos}" ${state.elencoFilterPos === pos ? "selected" : ""}>${pos === "TODOS" ? "Todas Posições" : pos}</option>`).join("")}
               </select>
-              <input type="number" value={newSalario} onChange={e => setNewSalario(e.target.value)} placeholder="Salário CLT" className="bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-              <input type="number" value={newImagem} onChange={e => setNewImagem(e.target.value)} placeholder="Dir. Imagem" className="bg-neutral-950 border border-neutral-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-              <button type="submit" className="bg-red-600 hover:bg-red-700 rounded-lg text-xs font-bold text-white py-1.5">+ Contratar</button>
-            </form>
+              <select onchange="setElencoFilter('int', this.value)" style="width:150px;">
+                ${["TODOS","Ficar","Vender","Emprestar","Dispensar"].map(i => `<option value="${i}" ${state.elencoFilterInt === i ? "selected" : ""}>${i === "TODOS" ? "Todas Projeções" : i}</option>`).join("")}
+              </select>
+            </div>
+            <span class="kpi-sub">Edite o número da camisa diretamente na coluna <strong>Nº</strong>.</span>
           </div>
 
-          {/* PLAYERS TABLE */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="text-center">Nº</th>
+                  <th>Atleta</th>
+                  <th>Pos / Idade</th>
+                  <th>Fim Contrato</th>
+                  <th class="text-right">Salário CLT</th>
+                  <th class="text-right">Custo Mensal Total</th>
+                  <th>Projeção</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(p => {
+                  const cost = m.calcCost(p);
+                  return `
+                    <tr>
+                      <td class="text-center">
+                        <input type="number" class="num-input" min="1" max="99" value="${p.numero}" onchange="updatePlayer('${p.id}', 'numero', this.value)" />
+                      </td>
+                      <td>
+                        <strong>${esc(p.nome)}</strong>
+                        <div style="font-size:10px;color:var(--muted);">${esc(p.vinculo)}</div>
+                      </td>
+                      <td><strong>${esc(p.pos)}</strong> (${p.idade}a)</td>
+                      <td style="color:var(--muted);">${esc(p.fimContrato)}</td>
+                      <td class="text-right">
+                        <input type="number" value="${p.salario}" onchange="updatePlayer('${p.id}', 'salario', this.value)" style="width:105px;text-align:right;font-family:monospace;" />
+                      </td>
+                      <td class="text-right"><strong>${fmtBRL(cost)}</strong></td>
+                      <td>
+                        <select onchange="updatePlayer('${p.id}', 'interesse', this.value)" style="width:120px;${p.interesse !== 'Ficar' ? 'background:#fff;color:#000;font-weight:900;' : ''}">
+                          ${["Ficar","Vender","Emprestar","Dispensar"].map(opt => `<option value="${opt}" ${p.interesse === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                        </select>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- TRANSFERÊNCIAS ---
+    function autoParseTM(url) {
+      const match = url.match(/transfermarkt\.[^/]+\/([^/]+)\//i);
+      if (match && match[1]) {
+        const formatted = match[1].split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+        const nameInput = document.getElementById("tm-nome");
+        if (nameInput && !nameInput.value) nameInput.value = formatted;
+      }
+    }
+
+    function addWatchlist(e) {
+      e.preventDefault();
+      const url = document.getElementById("tm-url").value.trim();
+      const nome = document.getElementById("tm-nome").value.trim();
+      if (!nome) return showToast("Informe o nome do jogador ou cole o link do Transfermarkt.");
+      state.watchlist.unshift({
+        id: "TM-" + (state.watchlist.length + 1),
+        nome,
+        pos: document.getElementById("tm-pos").value,
+        idade: Number(document.getElementById("tm-idade").value) || 24,
+        clubeAtual: document.getElementById("tm-clube").value.trim() || "Clube Exterior",
+        valorMercado: Number(document.getElementById("tm-valor").value) || 15000000,
+        salarioEst: Number(document.getElementById("tm-sal").value) || 250000,
+        tmUrl: url || `https://www.transfermarkt.com.br/schnellsuche/ergebnis/schnellsuche?query=${encodeURIComponent(nome)}`
+      });
+      saveState();
+      render();
+      showToast(`${nome} adicionado à lista Transfermarkt!`);
+    }
+
+    function prefillBuy(id) {
+      const w = state.watchlist.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById("buy-nome").value = w.nome;
+      document.getElementById("buy-pos").value = w.pos;
+      document.getElementById("buy-idade").value = w.idade;
+      document.getElementById("buy-valor").value = w.valorMercado;
+      document.getElementById("buy-sal").value = w.salarioEst;
+      document.getElementById("buy-img").value = Math.round(w.salarioEst * 0.4);
+      showToast(`Dados de ${w.nome} preenchidos abaixo!`);
+    }
+
+    function removeWatchlist(id) {
+      state.watchlist = state.watchlist.filter(x => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function registerBuy(e) {
+      e.preventDefault();
+      const nome = document.getElementById("buy-nome").value.trim();
+      if (!nome) return showToast("Informe o nome do reforço.");
+      const numero = Number(document.getElementById("buy-num").value) || 99;
+      const pos = document.getElementById("buy-pos").value;
+      const idade = Number(document.getElementById("buy-idade").value) || 24;
+      const tipo = document.getElementById("buy-tipo").value;
+      const valorTotal = Number(document.getElementById("buy-valor").value) || 0;
+      const parcelas = Math.max(1, Number(document.getElementById("buy-parcelas").value) || 1);
+      const salario = Number(document.getElementById("buy-sal").value) || 200000;
+      const imagem = Number(document.getElementById("buy-img").value) || 80000;
+
+      const valorParcela = Math.round(valorTotal / parcelas);
+
+      state.players.unshift({
+        id: "JOG-" + String(state.players.length + 1).padStart(3, "0"),
+        numero, nome, pos, idade,
+        vinculo: tipo === "Empréstimo Recebido" ? "Empréstimo (Recebido)" : "Definitivo",
+        fimContrato: "2029-12-31",
+        salario, imagem,
+        dirEconomicos: tipo === "Empréstimo Recebido" ? 0 : 0.85,
+        status: "Ativo",
+        interesse: "Ficar"
+      });
+
+      state.purchases.unshift({
+        id: "CMP-" + (state.purchases.length + 1),
+        data: state.params.dataBase,
+        jogador: nome,
+        tipo,
+        valorTotal,
+        entradaPaga: valorParcela
+      });
+
+      if (parcelas > 1 && valorTotal > 0) {
+        for (let i = 2; i <= parcelas; i++) {
+          const due = new Date(state.params.dataBase + "T00:00:00");
+          due.setMonth(due.getMonth() + (i - 1) * 3);
+          state.transferbans.unshift({
+            id: "TB-CMP-" + (state.transferbans.length + 1),
+            credor: `Parcela ${i}/${parcelas} — Contratação ${nome}`,
+            motivo: `${tipo} parcelado em ${parcelas}x`,
+            valor: valorParcela,
+            vencimento: due.toISOString().slice(0, 10),
+            status: "Ativo"
+          });
+        }
+      }
+
+      saveState();
+      render();
+      showToast(`${nome} (#${numero}) contratado e adicionado ao Elenco 2027!`);
+    }
+
+    function registerSell(e) {
+      e.preventDefault();
+      const playerId = document.getElementById("sell-player").value;
+      const bruto = Number(document.getElementById("sell-bruto").value);
+      const comPct = (Number(document.getElementById("sell-com").value) || 0) / 100;
+      const comprador = document.getElementById("sell-club").value.trim() || "Clube Exterior";
+      const athlete = state.players.find(p => p.id === playerId);
+      if (!athlete || !bruto || bruto <= 0) return showToast("Selecione o atleta e o valor da venda.");
+
+      const liquido = Math.round(bruto * (Number(athlete.dirEconomicos) || 1) * (1 - comPct));
+      state.sales.unshift({
+        id: "VND-" + (state.sales.length + 1),
+        data: state.params.dataBase,
+        jogador: athlete.nome,
+        comprador,
+        valorLiquido: liquido
+      });
+      athlete.status = "Vendido";
+      saveState();
+      render();
+      showToast(`${athlete.nome} vendido! Removido do Elenco 2027 e ${fmtBRL(liquido)} no caixa.`);
+    }
+
+    function renderTransferencias(m) {
+      return `
+        <div class="section-stack">
+          <!-- TRANSFERMARKT WATCHLIST -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div>
+                <span class="badge-white">Integração Transfermarkt</span>
+                <div class="card-title" style="margin-top:6px;">Lista de Jogadores Interessados</div>
+                <div class="card-desc" style="margin:0;">Cole o link do perfil do Transfermarkt para puxar o nome automaticamente, registre clube, idade e valores, e importe direto para contratação.</div>
+              </div>
+              <div class="text-right">
+                <div class="kpi-label">Orçamento Transf. Disponível</div>
+                <div style="font-size:18px;font-weight:900;">${fmtBRL(m.orcamentoTransferencia)}</div>
+              </div>
+            </div>
+
+            <form onsubmit="addWatchlist(event)" class="form-grid" style="background:#000;padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;">
+              <input type="url" id="tm-url" oninput="autoParseTM(this.value)" placeholder="Cole o link do Transfermarkt..." style="grid-column:span 2;" />
+              <input type="text" id="tm-nome" placeholder="Nome do Jogador" />
+              <select id="tm-pos">
+                ${["GOL","ZAG","LD","LE","VOL","MC","MEI","PD","PE","ATA"].map(p => `<option>${p}</option>`).join("")}
+              </select>
+              <input type="number" id="tm-idade" placeholder="Idade" value="24" />
+              <input type="text" id="tm-clube" placeholder="Clube Atual" />
+              <input type="number" id="tm-valor" placeholder="Valor de Mercado (R$)" />
+              <input type="number" id="tm-sal" placeholder="Salário Est. Mensal (R$)" />
+              <button type="submit" class="btn btn-primary">+ Adicionar à Lista TM</button>
+            </form>
+
+            <div class="table-wrap">
+              <table>
                 <thead>
-                  <tr className="bg-black text-neutral-400 border-b border-neutral-800">
-                    <th className="p-3">Atleta</th>
-                    <th className="p-3">Pos / Idade</th>
-                    <th className="p-3">Contrato</th>
-                    <th className="p-3 text-right">Salário CLT</th>
-                    <th className="p-3 text-right">Custo Mensal Total</th>
-                    <th className="p-3">Projeção Interesse</th>
-                    <th className="p-3">Recomendação IA</th>
-                    <th className="p-3 text-right">Alívio c/ Saída</th>
-                  </tr>
+                  <tr><th>Jogador</th><th>Pos / Idade</th><th>Clube Atual</th><th class="text-right">Valor Mercado</th><th class="text-right">Salário Est.</th><th class="text-center">Link</th><th class="text-right">Ações</th></tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-800">
-                  {filteredPlayers.map(p => {
-                    const cost = calcPlayerMonthlyCost(p);
-                    const cStatus = getPlayerContractStatus(p.fimContrato);
-                    const rec = getPlayerAutoRec(p, metrics.folhaMensalAtual);
-                    const isOut = p.status === "Ativo" && (p.interesse === "Vender" || p.interesse === "Emprestar" || p.interesse === "Dispensar");
-                    return (
-                      <tr key={p.id} className={p.status !== "Ativo" ? "opacity-45 bg-neutral-950" : "hover:bg-neutral-800/40"}>
-                        <td className="p-3">
-                          <div className="font-bold text-white">{p.nome}</div>
-                          <div className="text-[10px] text-neutral-400">{p.id} • {p.vinculo} • {p.status}</div>
-                        </td>
-                        <td className="p-3 whitespace-nowrap">
-                          <span className="font-bold text-neutral-200">{p.pos}</span> <span className="text-neutral-400">({p.idade}a)</span>
-                        </td>
-                        <td className="p-3 whitespace-nowrap">
-                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                            cStatus === "VENCIDO" ? "bg-red-600/30 text-red-300" : cStatus === "RENOVAR URGENTE" ? "bg-amber-500/20 text-amber-300" : "bg-neutral-800 text-neutral-300"
-                          }`}>
-                            {cStatus}
-                          </span>
-                          <div className="text-[10px] text-neutral-500 mt-0.5">{p.fimContrato}</div>
-                        </td>
-                        <td className="p-3 text-right">
-                          <input
-                            type="number"
-                            value={p.salario}
-                            onChange={e => updatePlayerField(p.id, "salario", Number(e.target.value) || 0)}
-                            className="w-24 bg-neutral-950 border border-neutral-800 rounded px-2 py-1 text-right text-blue-300 font-mono"
-                          />
-                        </td>
-                        <td className="p-3 text-right font-bold text-white whitespace-nowrap">{fmtBRL(cost)}</td>
-                        <td className="p-3">
-                          <select
-                            value={p.interesse}
-                            onChange={e => updatePlayerField(p.id, "interesse", e.target.value)}
-                            className={`rounded px-2 py-1 text-xs font-bold border ${
-                              p.interesse === "Vender"
-                                ? "bg-red-950 border-red-600 text-red-200"
-                                : p.interesse === "Emprestar"
-                                ? "bg-amber-950 border-amber-600 text-amber-200"
-                                : p.interesse === "Dispensar"
-                                ? "bg-neutral-800 border-neutral-600 text-neutral-300"
-                                : "bg-neutral-950 border-neutral-700 text-emerald-300"
-                            }`}
-                          >
-                            <option value="Ficar">Ficar</option>
-                            <option value="Vender">Vender</option>
-                            <option value="Emprestar">Emprestar</option>
-                            <option value="Dispensar">Dispensar</option>
-                          </select>
-                        </td>
-                        <td className="p-3">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded inline-block ${
-                            rec.includes("VENDER") ? "bg-red-600/20 text-red-300 border border-red-600/40" : rec.includes("BASE") ? "bg-emerald-600/20 text-emerald-300" : "bg-neutral-800 text-neutral-300"
-                          }`}>
-                            {rec}
-                          </span>
-                        </td>
-                        <td className="p-3 text-right font-bold text-emerald-400 whitespace-nowrap">
-                          {isOut ? fmtBRL(cost) : "-"}
-                        </td>
-                      </tr>
-                    );
-                  })}
+                <tbody>
+                  ${state.watchlist.map(w => `
+                    <tr>
+                      <td><strong>${esc(w.nome)}</strong></td>
+                      <td>${esc(w.pos)} • ${w.idade}a</td>
+                      <td>${esc(w.clubeAtual)}</td>
+                      <td class="text-right"><strong>${fmtBRL(w.valorMercado)}</strong></td>
+                      <td class="text-right">${fmtBRL(w.salarioEst)}/mês</td>
+                      <td class="text-center"><a href="${esc(w.tmUrl)}" target="_blank" style="color:#fff;font-weight:800;text-decoration:underline;">Transfermarkt ↗</a></td>
+                      <td class="text-right">
+                        <button class="btn btn-primary" style="padding:4px 8px;font-size:11px;" onclick="prefillBuy('${w.id}')">Contratar</button>
+                        <button class="btn" style="padding:4px 8px;font-size:11px;" onclick="removeWatchlist('${w.id}')">×</button>
+                      </td>
+                    </tr>
+                  `).join("")}
                 </tbody>
               </table>
+            </div>
+          </div>
+
+          <!-- BUY & SELL -->
+          <div class="grid-2">
+            <form class="card" onsubmit="registerBuy(event)">
+              <div class="card-title">Registrar Compra / Empréstimo (Entra no Elenco 2027)</div>
+              <div class="card-desc">Adiciona o jogador direto na aba Elenco 2027 com o número escolhido. Se parcelar, gera pendências na aba Gestão do Clube.</div>
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field" style="grid-column:span 2;"><label>Nome do Jogador</label><input type="text" id="buy-nome" placeholder="Nome" /></div>
+                <div class="field"><label>Nº Camisa</label><input type="number" id="buy-num" value="99" /></div>
+              </div>
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field"><label>Posição</label><select id="buy-pos">${["GOL","ZAG","LD","LE","VOL","MC","MEI","PD","PE","ATA"].map(p => `<option>${p}</option>`).join("")}</select></div>
+                <div class="field"><label>Idade</label><input type="number" id="buy-idade" value="24" /></div>
+                <div class="field"><label>Modalidade</label><select id="buy-tipo"><option>Compra Definitiva</option><option>Empréstimo Recebido</option><option>Passe Livre</option></select></div>
+              </div>
+              <div class="form-grid" style="margin-bottom:10px;">
+                <div class="field"><label>Valor Total (R$)</label><input type="number" id="buy-valor" placeholder="20000000" /></div>
+                <div class="field"><label>Pagamento</label>
+                  <select id="buy-parcelas">
+                    <option value="1">À Vista (1x)</option>
+                    <option value="2">Parcelado 2x</option>
+                    <option value="3">Parcelado 3x</option>
+                    <option value="4">Parcelado 4x</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="field"><label>Salário CLT Mensal (R$)</label><input type="number" id="buy-sal" placeholder="250000" /></div>
+                <div class="field"><label>Dir. Imagem Mensal (R$)</label><input type="number" id="buy-img" placeholder="100000" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Confirmar Contratação & Adicionar ao Elenco</button>
+            </form>
+
+            <form class="card" onsubmit="registerSell(event)">
+              <div class="card-title">Registrar Venda (Desaparece do Elenco 2027)</div>
+              <div class="card-desc">Remove o jogador do elenco ativo e credita o valor líquido no caixa do clube.</div>
+              <div class="field" style="margin-bottom:10px;">
+                <label>Atleta do Elenco</label>
+                <select id="sell-player">
+                  ${m.activePlayers.map(p => `<option value="${p.id}">#${p.numero} ${esc(p.nome)} (${p.pos}) — ${(p.dirEconomicos*100).toFixed(0)}% Timão</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-grid" style="margin-bottom:14px;">
+                <div class="field"><label>Valor Bruto (R$)</label><input type="number" id="sell-bruto" placeholder="40000000" /></div>
+                <div class="field"><label>Comissão (%)</label><input type="number" id="sell-com" value="10" /></div>
+                <div class="field"><label>Comprador</label><input type="text" id="sell-club" placeholder="Clube" /></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">Confirmar Venda & Remover do Elenco</button>
+
+              <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:10px;">
+                <div class="kpi-label" style="margin-bottom:6px;">Vendas Concluídas (${state.sales.length}) — Total: ${fmtBRL(m.totalArrecadadoVendas)}</div>
+                ${state.sales.slice(0, 4).map(s => `
+                  <div style="display:flex;justify-content:space-between;background:#000;padding:8px;border-radius:6px;border:1px solid var(--border);font-size:12px;margin-bottom:4px;">
+                    <span><strong>${esc(s.jogador)}</strong> → ${esc(s.comprador)}</span>
+                    <strong>+${fmtBRL(s.valorLiquido)}</strong>
+                  </div>
+                `).join("")}
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- PATROCINADORES (CAMISA FRENTE E VERSO ANIMADA) ---
+    function setJerseySide(side) {
+      state.jerseySide = side;
+      render();
+    }
+
+    function selectSponsorSpot(id, side) {
+      state.selectedSponsorId = id;
+      if (side === "frente" || side === "verso") state.jerseySide = side;
+      render();
+    }
+
+    function addSponsor(e) {
+      e.preventDefault();
+      const nome = document.getElementById("sp-nome").value.trim();
+      const pos = document.getElementById("sp-pos").value.trim() || "Propriedade Camisa";
+      const lado = document.getElementById("sp-lado").value;
+      const val = Number(document.getElementById("sp-val").value);
+      if (!nome || !val || val <= 0) return showToast("Informe o nome e o valor anual.");
+      state.sponsors.push({
+        id: "REC-" + String(state.sponsors.length + 1).padStart(3, "0"),
+        nome, posicaoCamisa: pos, ladoCamisa: lado, valorAnual: val, status: "Ativo", obs: "Novo patrocínio fechado no save."
+      });
+      saveState();
+      render();
+      showToast(`${nome} adicionado aos patrocinadores!`);
+    }
+
+    function renderPatrocinios(m) {
+      const sel = state.sponsors.find(s => s.id === state.selectedSponsorId) || state.sponsors[0];
+      const getName = (id, fb) => {
+        const f = state.sponsors.find(x => x.id === id);
+        return f ? esc(f.nome.toUpperCase()) : fb;
+      };
+
+      const jerseySVG = state.jerseySide === "frente" ? `
+        <svg viewBox="0 0 320 350" class="jersey-svg">
+          <path d="M95 35 L130 22 Q160 40 190 22 L225 35 L295 85 L270 135 L230 112 L230 325 L90 325 L90 112 L50 135 L25 85 Z" fill="#FFFFFF" stroke="#333333" stroke-width="3" />
+          <path d="M95 35 L25 85 L50 135 L90 112 Z" fill="#111111" />
+          <path d="M225 35 L295 85 L270 135 L230 112 Z" fill="#111111" />
+          <path d="M126 23 Q160 46 194 23 L188 34 Q160 54 132 34 Z" fill="#000000" />
+          <!-- BYD Omoplata -->
+          <g onclick="selectSponsorSpot('REC-003','frente')" style="cursor:pointer">
+            <rect x="102" y="48" width="44" height="16" rx="3" fill="${sel.id==='REC-003'?'#000':'#F3F3F3'}" stroke="#000" />
+            <text x="124" y="59" text-anchor="middle" font-size="8" font-weight="900" fill="${sel.id==='REC-003'?'#FFF':'#000'}">${getName('REC-003','BYD')}</text>
+            <rect x="174" y="48" width="44" height="16" rx="3" fill="${sel.id==='REC-003'?'#000':'#F3F3F3'}" stroke="#000" />
+            <text x="196" y="59" text-anchor="middle" font-size="8" font-weight="900" fill="${sel.id==='REC-003'?'#FFF':'#000'}">${getName('REC-003','BYD')}</text>
+          </g>
+          <!-- NIKE -->
+          <g onclick="selectSponsorSpot('REC-002','frente')" style="cursor:pointer">
+            <rect x="104" y="75" width="42" height="22" rx="3" fill="${sel.id==='REC-002'?'#000':'transparent'}" />
+            <text x="125" y="90" text-anchor="middle" font-size="10" font-weight="900" fill="${sel.id==='REC-002'?'#FFF':'#000'}">NIKE ✓</text>
+          </g>
+          <!-- ESCUDO -->
+          <circle cx="195" cy="86" r="15" fill="#000" stroke="#FFF" stroke-width="1.5" />
+          <text x="195" y="90" text-anchor="middle" font-size="10" font-weight="900" fill="#FFF">CP</text>
+          <!-- BMG MANGAS -->
+          <g onclick="selectSponsorSpot('REC-007','frente')" style="cursor:pointer">
+            <rect x="44" y="84" width="36" height="16" rx="3" fill="${sel.id==='REC-007'?'#FFF':'#222'}" stroke="#FFF" />
+            <text x="62" y="95" text-anchor="middle" font-size="8" font-weight="900" fill="${sel.id==='REC-007'?'#000':'#FFF'}">BMG</text>
+            <rect x="240" y="84" width="36" height="16" rx="3" fill="${sel.id==='REC-007'?'#FFF':'#222'}" stroke="#FFF" />
+            <text x="258" y="95" text-anchor="middle" font-size="8" font-weight="900" fill="${sel.id==='REC-007'?'#000':'#FFF'}">BMG</text>
+          </g>
+          <!-- SHOPEE MASTER -->
+          <g onclick="selectSponsorSpot('REC-001','frente')" style="cursor:pointer">
+            <rect x="104" y="132" width="112" height="44" rx="6" fill="${sel.id==='REC-001'?'#000':'#F5F5F5'}" stroke="#000" stroke-width="2" />
+            <text x="160" y="159" text-anchor="middle" font-size="17" font-weight="900" fill="${sel.id==='REC-001'?'#FFF':'#000'}">${getName('REC-001','SHOPEE')}</text>
+          </g>
+          <!-- ZE DELIVERY -->
+          <g onclick="selectSponsorSpot('REC-005','frente')" style="cursor:pointer">
+            <rect x="112" y="275" width="96" height="24" rx="4" fill="${sel.id==='REC-005'?'#000':'#F0F0F0'}" stroke="#000" />
+            <text x="160" y="290" text-anchor="middle" font-size="9.5" font-weight="900" fill="${sel.id==='REC-005'?'#FFF':'#000'}">ZÉ DELIVERY</text>
+          </g>
+        </svg>
+      ` : `
+        <svg viewBox="0 0 320 350" class="jersey-svg">
+          <path d="M95 35 L130 26 Q160 32 190 26 L225 35 L295 85 L270 135 L230 112 L230 325 L90 325 L90 112 L50 135 L25 85 Z" fill="#FFFFFF" stroke="#333333" stroke-width="3" />
+          <path d="M95 35 L25 85 L50 135 L90 112 Z" fill="#111111" />
+          <path d="M225 35 L295 85 L270 135 L230 112 Z" fill="#111111" />
+          <!-- PX NUCA -->
+          <g onclick="selectSponsorSpot('REC-010','verso')" style="cursor:pointer">
+            <rect x="142" y="34" width="36" height="15" rx="3" fill="${sel.id==='REC-010'?'#000':'#EFEFEF'}" stroke="#000" />
+            <text x="160" y="44" text-anchor="middle" font-size="8" font-weight="900" fill="${sel.id==='REC-010'?'#FFF':'#000'}">PX</text>
+          </g>
+          <!-- EZZE SEGUROS -->
+          <g onclick="selectSponsorSpot('REC-008','verso')" style="cursor:pointer">
+            <rect x="108" y="56" width="104" height="26" rx="4" fill="${sel.id==='REC-008'?'#000':'#F5F5F5'}" stroke="#000" stroke-width="1.5" />
+            <text x="160" y="73" text-anchor="middle" font-size="11" font-weight="900" fill="${sel.id==='REC-008'?'#FFF':'#000'}">EZZE SEGUROS</text>
+          </g>
+          <!-- NUMERO 10 -->
+          <text x="160" y="210" text-anchor="middle" font-size="110" font-weight="900" fill="#000000" font-family="Impact, sans-serif">10</text>
+          <!-- BROTO LEGAL -->
+          <g onclick="selectSponsorSpot('REC-006','verso')" style="cursor:pointer">
+            <rect x="108" y="268" width="104" height="28" rx="4" fill="${sel.id==='REC-006'?'#000':'#F5F5F5'}" stroke="#000" stroke-width="1.5" />
+            <text x="160" y="286" text-anchor="middle" font-size="10.5" font-weight="900" fill="${sel.id==='REC-006'?'#FFF':'#000'}">BROTO LEGAL</text>
+          </g>
+        </svg>
+      `;
+
+      return `
+        <div class="section-stack">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px;">
+              <div>
+                <span class="badge-white">Manto Alvinegro Interativo</span>
+                <div class="card-title" style="margin-top:6px;">Demonstração da Camisa — Frente e Verso</div>
+                <div class="card-desc" style="margin:0;">Alterne entre Frente e Verso ou clique nos patrocinadores para ver onde cada marca fica estampada e quanto rende ao clube.</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn ${state.jerseySide === "frente" ? "btn-primary" : ""}" onclick="setJerseySide('frente')">Frente da Camisa</button>
+                <button class="btn ${state.jerseySide === "verso" ? "btn-primary" : ""}" onclick="setJerseySide('verso')">Verso (Costas)</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="jersey-box">
+                <div style="font-size:10px;font-weight:800;color:var(--muted);margin-bottom:10px;letter-spacing:1px;">
+                  ${state.jerseySide === "frente" ? "FRENTE DO UNIFORME I" : "VERSO (COSTAS) DO UNIFORME I"}
+                </div>
+                ${jerseySVG}
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div style="background:#000;border:2px solid #fff;border-radius:12px;padding:16px;">
+                  <span class="badge-white">Propriedade Selecionada</span>
+                  <div style="font-size:20px;font-weight:900;margin-top:6px;">${esc(sel.nome)}</div>
+                  <div style="font-size:12px;color:#d4d4d4;margin-top:2px;">Local na Camisa: <strong>${esc(sel.posicaoCamisa)}</strong></div>
+                  <div class="grid-2" style="margin-top:10px;">
+                    <div style="background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--border);">
+                      <div class="kpi-label">Valor Anual</div>
+                      <div style="font-size:15px;font-weight:900;">${fmtBRL(sel.valorAnual)}</div>
+                    </div>
+                    <div style="background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--border);">
+                      <div class="kpi-label">Valor Mensal</div>
+                      <div style="font-size:15px;font-weight:900;">${fmtBRL(sel.valorAnual / 12)}</div>
+                    </div>
+                  </div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:8px;">${esc(sel.obs)}</div>
+                </div>
+
+                <div>
+                  <div class="kpi-label" style="margin-bottom:6px;">Clique para destacar na camisa:</div>
+                  <div style="max-height:230px;overflow-y:auto;">
+                    ${state.sponsors.filter(s => s.ladoCamisa !== "nenhum").map(s => `
+                      <button class="spot-item ${sel.id === s.id ? "selected" : ""}" onclick="selectSponsorSpot('${s.id}', '${s.ladoCamisa}')">
+                        <span>${esc(s.nome)} <small style="opacity:0.75;">(${esc(s.posicaoCamisa)})</small></span>
+                        <span>${fmtBRL(s.valorAnual)}/ano</span>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="card" onsubmit="addSponsor(event)">
+            <div class="card-title">Adicionar Novo Patrocinador (Receita Total Vigente: ${fmtBRL(m.receitaAnual)}/ano)</div>
+            <div class="form-grid" style="margin-top:10px;">
+              <input type="text" id="sp-nome" placeholder="Nome do Patrocinador" />
+              <input type="text" id="sp-pos" placeholder="Local na Camisa (ex: Manga)" />
+              <select id="sp-lado">
+                <option value="frente">Lado: Frente</option>
+                <option value="verso">Lado: Verso (Costas)</option>
+                <option value="nenhum">Fora da Camisa</option>
+              </select>
+              <input type="number" id="sp-val" placeholder="Valor Anual (R$)" />
+              <button type="submit" class="btn btn-primary">+ Fechar Contrato</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    // --- INFORMAÇÕES DO CLUBE ---
+    function renderClube(m) {
+      const avgAge = m.activePlayers.length > 0
+        ? (m.activePlayers.reduce((s, p) => s + (Number(p.idade) || 0), 0) / m.activePlayers.length).toFixed(1)
+        : "0.0";
+
+      return `
+        <div class="section-stack">
+          <div class="card card-highlight" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+            <div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+                <span class="badge-white">Série A • Brasil</span>
+                <span class="badge-dark">PES 2027 • Gogozs Patch</span>
+              </div>
+              <div style="font-size:24px;font-weight:900;">Sport Club Corinthians Paulista</div>
+              <div class="kpi-sub">Fundação: 1º de Setembro de 1910 • Bairro do Bom Retiro, São Paulo - SP</div>
+            </div>
+            <div class="grid-3" style="min-width:300px;">
+              <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="kpi-label">Plantel Ativo</div>
+                <div style="font-size:17px;font-weight:900;">${m.activePlayers.length} atletas</div>
+              </div>
+              <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="kpi-label">Média de Idade</div>
+                <div style="font-size:17px;font-weight:900;">${avgAge} anos</div>
+              </div>
+              <div style="background:#000;border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="kpi-label">Estádio</div>
+                <div style="font-size:14px;font-weight:900;">Neo Química Arena</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Ficha Institucional (Perfil Transfermarkt)</div>
+              <div style="margin-top:10px;font-size:12px;">
+                ${[
+                  ["Nome Oficial", "Sport Club Corinthians Paulista"],
+                  ["Alcunhas", "Timão, Coringão, Todo Poderoso"],
+                  ["Cores Oficiais", "Preto e Branco (Alvinegro)"],
+                  ["Sede Social", "Parque São Jorge (Tatuapé, SP)"],
+                  ["Estádio", "Neo Química Arena (48.905 lugares)"],
+                  ["CT Profissional", "CT Dr. Joaquim Grava"],
+                  ["Torcida Estimada", "+35 milhões (Fiel Torcida)"],
+                  ["Material Esportivo", "Nike (desde 2003)"]
+                ].map(([k, v]) => `
+                  <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.08);">
+                    <span style="color:var(--muted);">${k}:</span>
+                    <strong>${v}</strong>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="section-stack">
+              <div class="card">
+                <div class="card-title">Galeria de Títulos Principais</div>
+                <div class="grid-4" style="margin-top:10px;text-align:center;">
+                  ${[
+                    ["2×", "Mundial FIFA", "2000, 2012"],
+                    ["1×", "Libertadores", "2012 (Invicto)"],
+                    ["7×", "Brasileirão", "90, 98, 99, 05, 11, 15, 17"],
+                    ["3×", "Copa do Brasil", "1995, 2002, 2009"],
+                    ["1×", "Recopa Sul-Am.", "2013"],
+                    ["1×", "Supercopa", "1991"],
+                    ["5×", "Rio-São Paulo", "50, 53, 54, 66, 02"],
+                    ["30+", "Paulistão", "Maior campeão SP"]
+                  ].map(([q, t, y]) => `
+                    <div style="background:#000;border:1px solid var(--border);border-radius:8px;padding:10px;">
+                      <div style="font-size:18px;font-weight:900;">${q}</div>
+                      <div style="font-size:11px;font-weight:800;margin-top:2px;">${t}</div>
+                      <div style="font-size:10px;color:var(--muted);">${y}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="card" style="font-size:12px;color:#d4d4d4;line-height:1.6;">
+                <div class="card-title">História do Sport Club Corinthians Paulista</div>
+                <p style="margin-bottom:8px;">
+                  Fundado em <strong>1º de setembro de 1910</strong> por um grupo de operários do bairro do Bom Retiro, em São Paulo (Joaquim Ambrósio, Antônio Pereira, Rafael Perrone, Anselmo Corrêa e Carlos Silva), sob a luz de um lampião na Rua José Paulino, o Corinthians nasceu como o time do povo, inspirando seu nome no Corinthian Football Club de Londres.
+                </p>
+                <p>
+                  Ao longo de sua história, protagonizou marcos como o fim do jejum em <strong>1977</strong>, a <strong>Democracia Corinthiana</strong> nos anos 1980 liderada por Sócrates, Casagrande e Wladimir, o primeiro Mundial de Clubes da FIFA em <strong>2000</strong> e a conquista invicta da Libertadores seguida do bicampeonato Mundial em <strong>2012</strong>.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-      );
+      `;
     }
 
-    // --- TAB 4: PATROCÍNIOS & RECEITAS ---
-    function PatrociniosTab({ sponsors, setSponsors, simSponsors, setSimSponsors, metrics, params, showToast }) {
-      const [nome, setNome] = useState("");
-      const [categoria, setCategoria] = useState("Patrocínio da camisa");
-      const [valorAnual, setValorAnual] = useState("");
-      const [fim, setFim] = useState("2028-12-31");
+    // --- JOGOS & REGRAS ---
+    function addGame(e) {
+      e.preventDefault();
+      const adv = document.getElementById("gm-adv").value.trim();
+      if (!adv) return showToast("Informe o adversário.");
+      state.games.unshift({
+        id: "JOG-M" + (state.games.length + 1),
+        data: state.params.dataBase,
+        competicao: document.getElementById("gm-comp").value,
+        adversario: adv,
+        golsPro: Number(document.getElementById("gm-gp").value) || 0,
+        golsContra: Number(document.getElementById("gm-gc").value) || 0,
+        bilheteria: Number(document.getElementById("gm-bil").value) || 0,
+        premiacao: Number(document.getElementById("gm-pre").value) || 0
+      });
+      saveState();
+      render();
+      showToast("Partida e receitas registradas!");
+    }
 
-      const handleAddSponsor = (e) => {
-        e.preventDefault();
-        const val = Number(valorAnual);
-        if (!nome.trim() || !val || val <= 0) return showToast("Informe o nome e o valor anual do patrocínio.");
-        const nextId = `REC-${String(sponsors.length + 1).padStart(3, "0")}`;
-        setSponsors(prev => [...prev, {
-          id: nextId,
-          nome: nome.trim(),
-          categoria,
-          valorAnual: val,
-          inicio: params.dataBase,
-          fim,
-          status: "Ativo",
-          origem: "Simulado pelo usuário",
-          obs: "Novo contrato adicionado no save."
-        }]);
-        setNome("");
-        setValorAnual("");
-        showToast(`Patrocínio ${nome} ativado nas receitas do clube!`);
-      };
+    function updateParam(field, val) {
+      state.params[field] = Number(val) || 0;
+      saveState();
+      render();
+    }
 
-      const toggleSim = (id) => {
-        setSimSponsors(prev => prev.map(s => s.id === id ? { ...s, ativo: !s.ativo } : s));
-      };
-
-      const updateSimField = (id, field, value) => {
-        setSimSponsors(prev => prev.map(s => s.id === id ? { ...s, [field]: value } : s));
-      };
-
-      return (
-        <div className="space-y-6">
-          {/* SIMULATOR IMPACT ON DEBT */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 className="font-bold text-sm uppercase text-white">Simulador de Novos Patrocínios & Impacto na Dívida</h3>
-                <p className="text-xs text-neutral-400">Ative propostas abaixo para simular quanto a nova receita comercial acelera a quitação da dívida ({fmtPct(params.pctDestinacaoDividaNovosPatrocinios)} direcionado ao passivo).</p>
-              </div>
-              <div className="text-right">
-                <div className="text-xs text-neutral-400">Receita Comercial Atual</div>
-                <div className="text-base font-black text-white">{fmtBRL(metrics.receitaAnualVigente)}/ano</div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                <div className="text-[11px] text-neutral-400">Receita Extra Simulada</div>
-                <div className="text-base font-black text-emerald-400">+{fmtBRL(metrics.simReceitaMensal)}/mês</div>
-                <div className="text-[11px] text-neutral-500">+{fmtBRL(metrics.simReceitaAnual)}/ano</div>
-              </div>
-              <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                <div className="text-[11px] text-neutral-400">Abatimento Extra Dívida</div>
-                <div className="text-base font-black text-white">+{fmtBRL(metrics.simAbatimentoMensalDivida)}/mês</div>
-                <div className="text-[11px] text-neutral-500">No ciclo: {fmtBRL(metrics.simAbatimentoTotalCiclo)}</div>
-              </div>
-              <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                <div className="text-[11px] text-neutral-400">Prazo Quitação (Sem / Com)</div>
-                <div className="text-base font-black text-white">{metrics.mesesSemSim}m → {metrics.mesesComSim}m</div>
-                <div className="text-[11px] text-emerald-400">Reduz {metrics.economiaMeses} meses ({(metrics.economiaMeses / 12).toFixed(1)} anos)</div>
-              </div>
-              <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                <div className="text-[11px] text-neutral-400">Novo Índice Dívida / Receita</div>
-                <div className="text-base font-black text-white">
-                  {metrics.indiceDividaReceita.toFixed(2)}x → {(metrics.dividaAtual / Math.max(1, metrics.receitaAnualVigente + metrics.simReceitaAnual)).toFixed(2)}x
-                </div>
-                <div className="text-[11px] text-neutral-500">Melhora na alavancagem</div>
-              </div>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="bg-black text-neutral-400 border-b border-neutral-800">
-                    <th className="p-2.5">Simular</th>
-                    <th className="p-2.5">Propriedade</th>
-                    <th className="p-2.5">Parceiro</th>
-                    <th className="p-2.5 text-right">Valor Anual (R$)</th>
-                    <th className="p-2.5 text-center">Meses</th>
-                    <th className="p-2.5 text-right">Abate Dívida / Mês</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-800">
-                  {simSponsors.map(s => {
-                    const mensal = (Number(s.valorAnual) || 0) / 12;
-                    const abateMes = s.ativo ? mensal * params.pctDestinacaoDividaNovosPatrocinios : 0;
-                    return (
-                      <tr key={s.id} className={s.ativo ? "bg-neutral-950" : "opacity-60"}>
-                        <td className="p-2.5">
-                          <input type="checkbox" checked={s.ativo} onChange={() => toggleSim(s.id)} className="w-4 h-4 accent-red-600" />
-                        </td>
-                        <td className="p-2.5 font-bold text-white">{s.propriedade}</td>
-                        <td className="p-2.5">
-                          <input
-                            type="text"
-                            value={s.patrocinador}
-                            onChange={e => updateSimField(s.id, "patrocinador", e.target.value)}
-                            className="bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-xs text-blue-300"
-                          />
-                        </td>
-                        <td className="p-2.5 text-right">
-                          <input
-                            type="number"
-                            value={s.valorAnual}
-                            onChange={e => updateSimField(s.id, "valorAnual", Number(e.target.value) || 0)}
-                            className="w-28 bg-neutral-900 border border-neutral-700 rounded px-2 py-1 text-right text-blue-300 font-mono"
-                          />
-                        </td>
-                        <td className="p-2.5 text-center">{s.duracaoMeses}m</td>
-                        <td className="p-2.5 text-right font-bold text-emerald-400">{fmtBRL(abateMes)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* ADD EFFECTIVE SPONSOR FORM */}
-          <form onSubmit={handleAddSponsor} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-            <h3 className="font-bold text-sm uppercase text-white">Fechar Novo Contrato de Patrocínio / Receita (Efetivo no Save)</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-              <input
-                type="text"
-                value={nome}
-                onChange={e => setNome(e.target.value)}
-                placeholder="Nome do Patrocinador"
-                className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white"
-              />
-              <select value={categoria} onChange={e => setCategoria(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white">
-                <option>Patrocínio máster</option>
-                <option>Patrocínio da camisa</option>
-                <option>Naming Rights</option>
-                <option>Direitos de TV</option>
-                <option>Licenciamento</option>
-                <option>Marketing</option>
+    function renderJogos() {
+      return `
+        <div class="grid-2">
+          <form class="card" onsubmit="addGame(event)">
+            <div class="card-title">Registrar Partida & Bilheteria (PES 2027)</div>
+            <div class="form-grid" style="margin:10px 0;">
+              <input type="text" id="gm-adv" placeholder="Adversário" />
+              <select id="gm-comp">
+                <option>Brasileirão</option><option>Copa do Brasil</option><option>Libertadores</option><option>Sul-Americana</option><option>Paulistão</option>
               </select>
-              <input
-                type="number"
-                value={valorAnual}
-                onChange={e => setValorAnual(e.target.value)}
-                placeholder="Valor Anual (R$)"
-                className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white"
-              />
-              <button type="submit" className="bg-red-600 hover:bg-red-700 rounded-lg font-bold text-xs text-white py-2">
-                + Efetivar Contrato
-              </button>
+            </div>
+            <div class="form-grid" style="margin-bottom:12px;">
+              <input type="number" id="gm-gp" placeholder="Gols Pró" value="1" />
+              <input type="number" id="gm-gc" placeholder="Gols Contra" value="0" />
+              <input type="number" id="gm-bil" placeholder="Bilheteria R$" />
+              <input type="number" id="gm-pre" placeholder="Prêmio R$" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">+ Salvar Partida</button>
+
+            <div style="margin-top:14px;">
+              ${state.games.slice(0, 5).map(g => `
+                <div style="display:flex;justify-content:space-between;background:#000;padding:8px;border-radius:6px;border:1px solid var(--border);font-size:12px;margin-bottom:5px;">
+                  <span>Corinthians <strong>${g.golsPro}×${g.golsContra}</strong> ${esc(g.adversario)} (${esc(g.competicao)})</span>
+                  <strong>+${fmtBRL(g.bilheteria + g.premiacao)}</strong>
+                </div>
+              `).join("")}
             </div>
           </form>
 
-          {/* ACTIVE SPONSORS TABLE */}
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-3 border-b border-neutral-800 flex justify-between items-center">
-              <h3 className="font-bold text-sm uppercase text-white">Contratos Vigentes ({sponsors.length})</h3>
-              <span className="text-xs font-bold text-emerald-400">Mensal: {fmtBRL(metrics.receitaMensalVigente)}</span>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div class="card-title" style="margin:0;">Parâmetros do Save</div>
+              <button class="btn btn-primary" onclick="resetAll()">Resetar Save</button>
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="bg-black text-neutral-400 border-b border-neutral-800">
-                    <th className="p-3">ID</th>
-                    <th className="p-3">Patrocinador / Propriedade</th>
-                    <th className="p-3">Categoria</th>
-                    <th className="p-3 text-right">Valor Anual</th>
-                    <th className="p-3 text-right">Valor Mensal</th>
-                    <th className="p-3">Término</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-800">
-                  {sponsors.map(s => (
-                    <tr key={s.id} className="hover:bg-neutral-800/40">
-                      <td className="p-3 font-mono font-bold text-neutral-400">{s.id}</td>
-                      <td className="p-3">
-                        <div className="font-bold text-white">{s.nome}</div>
-                        <div className="text-[11px] text-neutral-500">{s.obs}</div>
-                      </td>
-                      <td className="p-3 text-neutral-300">{s.categoria}</td>
-                      <td className="p-3 text-right font-bold text-white">{fmtBRL(s.valorAnual)}</td>
-                      <td className="p-3 text-right text-emerald-400">{fmtBRL(s.valorAnual / 12)}</td>
-                      <td className="p-3 text-neutral-400">{s.fim}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div class="form-grid">
+              <div class="field"><label>Meta Folha Mensal (R$)</label><input type="number" value="${state.params.tetoFolhaMensal}" onchange="updateParam('tetoFolhaMensal', this.value)" /></div>
+              <div class="field"><label>Meta Redução Dívida (R$)</label><input type="number" value="${state.params.metaReducaoDivida}" onchange="updateParam('metaReducaoDivida', this.value)" /></div>
+              <div class="field"><label>Taxa Juros Mensal</label><input type="number" step="0.0005" value="${state.params.taxaJurosMensal}" onchange="updateParam('taxaJurosMensal', this.value)" /></div>
+              <div class="field"><label>Encargos CLT</label><input type="number" step="0.01" value="${state.params.aliquotaEncargosCLT}" onchange="updateParam('aliquotaEncargosCLT', this.value)" /></div>
             </div>
           </div>
         </div>
-      );
+      `;
     }
 
-    // --- TAB 5: MERCADO & VENDAS ---
-    function MercadoTab({ players, setPlayers, sales, setSales, targets, setTargets, metrics, params, showToast }) {
-      const activePlayers = players.filter(p => p.status === "Ativo");
-      const [sellPlayerId, setSellPlayerId] = useState(activePlayers[0]?.id || "");
-      const [valorBruto, setValorBruto] = useState("");
-      const [comprador, setComprador] = useState("");
-      const [comissaoPct, setComissaoPct] = useState("10");
-
-      const handleSell = (e) => {
-        e.preventDefault();
-        const bruto = Number(valorBruto);
-        const athlete = players.find(p => p.id === sellPlayerId);
-        if (!athlete || !bruto || bruto <= 0) return showToast("Selecione o atleta e informe o valor da venda.");
-        const dirPct = Number(athlete.dirEconomicos) || 1;
-        const comPct = (Number(comissaoPct) || 0) / 100;
-        const liquido = Math.round(bruto * dirPct * (1 - comPct));
-
-        setSales(prev => [{
-          id: `VND-${String(prev.length + 1).padStart(3, "0")}`,
-          data: params.dataBase,
-          jogador: athlete.nome,
-          comprador: comprador.trim() || "Clube Exterior",
-          valorBruto: bruto,
-          pctCorinthians: dirPct,
-          valorLiquidoCorinthians: liquido
-        }, ...prev]);
-
-        setPlayers(prev => prev.map(p => p.id === athlete.id ? { ...p, status: "Vendido" } : p));
-        setValorBruto("");
-        setComprador("");
-        showToast(`Venda de ${athlete.nome} concluída! ${fmtBRL(liquido)} líquidos creditados no caixa.`);
-      };
-
-      return (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <form onSubmit={handleSell} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-sm uppercase text-white">Registrar Venda de Jogador</h3>
-              <p className="text-xs text-neutral-400">Desconta automaticamente a fatia de terceiros (% direitos econômicos do atleta) e comissões.</p>
-              <div>
-                <label className="text-xs text-neutral-400 block mb-1">Atleta a Vender</label>
-                <select value={sellPlayerId} onChange={e => setSellPlayerId(e.target.value)} className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white">
-                  {activePlayers.map(p => (
-                    <option key={p.id} value={p.id}>{p.nome} ({p.pos}) — Dir. Timão: {fmtPct(p.dirEconomicos)}</option>
-                  ))}
-                </select>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div>
-                  <label className="text-xs text-neutral-400 block mb-1">Valor Bruto (R$)</label>
-                  <input type="number" value={valorBruto} onChange={e => setValorBruto(e.target.value)} placeholder="Ex: 45000000" className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
-                </div>
-                <div>
-                  <label className="text-xs text-neutral-400 block mb-1">Comissão (%)</label>
-                  <input type="number" value={comissaoPct} onChange={e => setComissaoPct(e.target.value)} className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
-                </div>
-                <div>
-                  <label className="text-xs text-neutral-400 block mb-1">Comprador</label>
-                  <input type="text" value={comprador} onChange={e => setComprador(e.target.value)} placeholder="Clube" className="w-full bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
-                </div>
-              </div>
-              <button type="submit" className="w-full py-2.5 bg-red-600 hover:bg-red-700 rounded-lg font-bold text-xs text-white">
-                Confirmar Venda & Creditar Caixa
-              </button>
-            </form>
-
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-sm uppercase text-white">Resumo de Transferências no Save</h3>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                  <div className="text-xs text-neutral-400">Líquido Arrecadado Vendas</div>
-                  <div className="text-lg font-black text-emerald-400 mt-1">{fmtBRL(metrics.totalArrecadadoVendas)}</div>
-                </div>
-                <div className="bg-neutral-950 border border-neutral-800 rounded-lg p-3">
-                  <div className="text-xs text-neutral-400">Orçamento Mercado Base</div>
-                  <div className="text-lg font-black text-white mt-1">{fmtBRL(params.orcamentoTransferencia)}</div>
-                </div>
-              </div>
-              <div className="space-y-1.5 pt-2">
-                <div className="text-xs font-bold text-neutral-400">Vendas Concluídas ({sales.length})</div>
-                {sales.length === 0 ? (
-                  <p className="text-xs text-neutral-500">Nenhuma venda registrada ainda nesta temporada.</p>
-                ) : (
-                  sales.map(s => (
-                    <div key={s.id} className="flex justify-between text-xs bg-neutral-950 p-2 rounded border border-neutral-800">
-                      <span><strong className="text-white">{s.jogador}</strong> → {s.comprador}</span>
-                      <span className="font-bold text-emerald-400">+{fmtBRL(s.valorLiquidoCorinthians)}</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      );
+    // --- MAIN RENDER ---
+    function render() {
+      const m = getMetrics();
+      renderNav(m);
+      const root = document.getElementById("app-root");
+      if (state.activeTab === "painel") root.innerHTML = renderPainel(m);
+      else if (state.activeTab === "gestao") root.innerHTML = renderGestao(m);
+      else if (state.activeTab === "elenco") root.innerHTML = renderElenco(m);
+      else if (state.activeTab === "transferencias") root.innerHTML = renderTransferencias(m);
+      else if (state.activeTab === "patrocinios") root.innerHTML = renderPatrocinios(m);
+      else if (state.activeTab === "clube") root.innerHTML = renderClube(m);
+      else if (state.activeTab === "jogos") root.innerHTML = renderJogos();
     }
 
-    // --- TAB 6: JOGOS, PRÊMIOS & CAIXA ---
-    function JogosCaixaTab({ games, setGames, extraLedger, setExtraLedger, metrics, showToast }) {
-      const [adversario, setAdversario] = useState("");
-      const [competicao, setCompeticao] = useState("Brasileirão");
-      const [golsPro, setGolsPro] = useState("1");
-      const [golsContra, setGolsContra] = useState("0");
-      const [bilheteria, setBilheteria] = useState("");
-      const [premiacao, setPremiacao] = useState("");
-
-      const [lancTipo, setLancTipo] = useState("Entrada");
-      const [lancCat, setLancCat] = useState("Premiações");
-      const [lancDesc, setLancDesc] = useState("");
-      const [lancValor, setLancValor] = useState("");
-
-      const handleAddGame = (e) => {
-        e.preventDefault();
-        if (!adversario.trim()) return;
-        setGames(prev => [{
-          id: `JOG-M${String(prev.length + 1).padStart(2, "0")}`,
-          data: new Date().toISOString().slice(0, 10),
-          competicao,
-          adversario: adversario.trim(),
-          mando: "Casa",
-          golsPro: Number(golsPro) || 0,
-          golsContra: Number(golsContra) || 0,
-          bilheteria: Number(bilheteria) || 0,
-          premiacao: Number(premiacao) || 0
-        }, ...prev]);
-        setAdversario("");
-        setBilheteria("");
-        setPremiacao("");
-        showToast("Partida e receitas de jogo registradas!");
-      };
-
-      const handleAddExtra = (e) => {
-        e.preventDefault();
-        const val = Number(lancValor);
-        if (!lancDesc.trim() || !val || val <= 0) return;
-        setExtraLedger(prev => [{
-          id: `LNC-${String(prev.length + 1).padStart(3, "0")}`,
-          tipo: lancTipo,
-          categoria: lancCat,
-          descricao: lancDesc.trim(),
-          valor: val
-        }, ...prev]);
-        setLancDesc("");
-        setLancValor("");
-        showToast("Lançamento financeiro registrado no caixa!");
-      };
-
-      return (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Total Ganho (Vendas + Prêmios)</div>
-              <div className="text-xl font-black text-emerald-400 mt-1">{fmtBRL(metrics.totalVendasMaisPremios)}</div>
-            </div>
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Bilheteria Acumulada</div>
-              <div className="text-xl font-black text-white mt-1">{fmtBRL(metrics.totalBilheteria)}</div>
-            </div>
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div className="text-[11px] font-bold uppercase text-neutral-400">Premiações Acumuladas</div>
-              <div className="text-xl font-black text-white mt-1">{fmtBRL(metrics.totalPremiacoesJogos + metrics.totalPremiacoesExtras)}</div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <form onSubmit={handleAddGame} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-sm uppercase text-white">Registrar Partida, Bilheteria & Premiação</h3>
-              <div className="grid grid-cols-2 gap-2.5">
-                <input type="text" value={adversario} onChange={e => setAdversario(e.target.value)} placeholder="Adversário" className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
-                <select value={competicao} onChange={e => setCompeticao(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white">
-                  <option>Brasileirão</option><option>Copa do Brasil</option><option>Libertadores</option><option>Sul-Americana</option><option>Paulistão</option>
-                </select>
-              </div>
-              <div className="grid grid-cols-4 gap-2">
-                <input type="number" value={golsPro} onChange={e => setGolsPro(e.target.value)} placeholder="Gols Pró" className="bg-neutral-950 border border-neutral-700 rounded-lg px-2 py-2 text-xs text-white" />
-                <input type="number" value={golsContra} onChange={e => setGolsContra(e.target.value)} placeholder="Gols Contra" className="bg-neutral-950 border border-neutral-700 rounded-lg px-2 py-2 text-xs text-white" />
-                <input type="number" value={bilheteria} onChange={e => setBilheteria(e.target.value)} placeholder="Bilheteria R$" className="bg-neutral-950 border border-neutral-700 rounded-lg px-2 py-2 text-xs text-white" />
-                <input type="number" value={premiacao} onChange={e => setPremiacao(e.target.value)} placeholder="Prêmio R$" className="bg-neutral-950 border border-neutral-700 rounded-lg px-2 py-2 text-xs text-white" />
-              </div>
-              <button type="submit" className="w-full py-2 bg-red-600 hover:bg-red-700 rounded-lg font-bold text-xs text-white">+ Salvar Jogo</button>
-            </form>
-
-            <form onSubmit={handleAddExtra} className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-3">
-              <h3 className="font-bold text-sm uppercase text-white">Lançamento Extra (Prêmios de Título / Despesas)</h3>
-              <div className="grid grid-cols-2 gap-2.5">
-                <select value={lancTipo} onChange={e => setLancTipo(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white">
-                  <option value="Entrada">Entrada (+)</option>
-                  <option value="Saída">Saída (-)</option>
-                </select>
-                <select value={lancCat} onChange={e => setLancCat(e.target.value)} className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white">
-                  <option>Premiações</option>
-                  <option>Bônus / Metas</option>
-                  <option>Manutenção CT / Arena</option>
-                  <option>Outros</option>
-                </select>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <input type="text" value={lancDesc} onChange={e => setLancDesc(e.target.value)} placeholder="Descrição" className="col-span-2 bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
-                <input type="number" value={lancValor} onChange={e => setLancValor(e.target.value)} placeholder="Valor R$" className="bg-neutral-950 border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white" />
-              </div>
-              <button type="submit" className="w-full py-2 bg-neutral-800 hover:bg-neutral-700 rounded-lg font-bold text-xs text-white">+ Registrar no Caixa</button>
-            </form>
-          </div>
-        </div>
-      );
-    }
-
-    // --- TAB 7: ALERTAS & REGRAS ---
-    function AlertasRegrasTab({ alertsList, params, setParams, resetAll, showToast }) {
-      const handleParamChange = (key, val) => {
-        setParams(prev => ({ ...prev, [key]: val }));
-      };
-
-      return (
-        <div className="space-y-6">
-          <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm uppercase text-white">Parâmetros de Governança & Fair Play Interno</h3>
-              <button onClick={resetAll} className="px-3 py-1.5 rounded-lg bg-red-950 hover:bg-red-900 border border-red-700 text-xs font-bold text-red-200">
-                Resetar Save (Dez/2026)
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                <label className="text-neutral-400 block mb-1">Meta de Folha Mensal (R$)</label>
-                <input type="number" value={params.tetoFolhaMensal} onChange={e => handleParamChange("tetoFolhaMensal", Number(e.target.value) || 0)} className="w-full bg-neutral-900 border border-neutral-700 rounded px-2.5 py-1.5 text-blue-300 font-mono" />
-              </div>
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                <label className="text-neutral-400 block mb-1">Meta de Redução da Dívida (R$)</label>
-                <input type="number" value={params.metaReducaoDivida} onChange={e => handleParamChange("metaReducaoDivida", Number(e.target.value) || 0)} className="w-full bg-neutral-900 border border-neutral-700 rounded px-2.5 py-1.5 text-blue-300 font-mono" />
-              </div>
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                <label className="text-neutral-400 block mb-1">% Destinado à Dívida (Patrocínios/Saídas)</label>
-                <input type="number" step="0.05" value={params.pctDestinacaoDividaNovosPatrocinios} onChange={e => handleParamChange("pctDestinacaoDividaNovosPatrocinios", Number(e.target.value) || 0)} className="w-full bg-neutral-900 border border-neutral-700 rounded px-2.5 py-1.5 text-blue-300 font-mono" />
-              </div>
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                <label className="text-neutral-400 block mb-1">Taxa Média Juros Mensal (ex: 0.0085 = 0.85%)</label>
-                <input type="number" step="0.0005" value={params.taxaJurosMensal} onChange={e => handleParamChange("taxaJurosMensal", Number(e.target.value) || 0)} className="w-full bg-neutral-900 border border-neutral-700 rounded px-2.5 py-1.5 text-blue-300 font-mono" />
-              </div>
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                <label className="text-neutral-400 block mb-1">Alíquota Encargos CLT (ex: 0.35 = 35%)</label>
-                <input type="number" step="0.01" value={params.aliquotaEncargosCLT} onChange={e => handleParamChange("aliquotaEncargosCLT", Number(e.target.value) || 0)} className="w-full bg-neutral-900 border border-neutral-700 rounded px-2.5 py-1.5 text-blue-300 font-mono" />
-              </div>
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-800">
-                <label className="text-neutral-400 block mb-1">Orçamento Base Transferências (R$)</label>
-                <input type="number" value={params.orcamentoTransferencia} onChange={e => handleParamChange("orcamentoTransferencia", Number(e.target.value) || 0)} className="w-full bg-neutral-900 border border-neutral-700 rounded px-2.5 py-1.5 text-blue-300 font-mono" />
-              </div>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(
-      <ErrorBoundary>
-        <Projeto1910App />
-      </ErrorBoundary>
-    );
+    render();
   </script>
 </body>
 </html>
