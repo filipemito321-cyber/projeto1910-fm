@@ -218,6 +218,41 @@
       padding: 9px 12px; font-size: 12px;
     }
 
+    
+    /* NEGOTIATION CHAT & ALERTS */
+    .alert-banner {
+      background: linear-gradient(90deg, rgba(239,68,68,0.16) 0%, rgba(234,179,8,0.12) 100%);
+      border: 1px solid rgba(234,179,8,0.45);
+      border-radius: 12px; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .alert-banner-red {
+      background: rgba(239,68,68,0.14);
+      border: 1px solid rgba(239,68,68,0.5);
+    }
+    .chat-box {
+      background: #09090b; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; max-height: 260px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .chat-msg {
+      padding: 9px 12px; border-radius: 10px; font-size: 12px; max-width: 88%; line-height: 1.45;
+    }
+    .chat-msg.rep {
+      align-self: flex-start; background: #18181c; border: 1px solid var(--border); color: #f4f4f5;
+    }
+    .chat-msg.club {
+      align-self: flex-end; background: rgba(234,179,8,0.16); border: 1px solid rgba(234,179,8,0.45); color: #fef08a;
+    }
+    .chat-msg.sys {
+      align-self: center; background: rgba(255,255,255,0.05); border: 1px dashed var(--border);
+      color: var(--muted); font-size: 11px; text-align: center; max-width: 96%;
+    }
+    .tol-track {
+      width: 100%; height: 10px; background: #18181b; border-radius: 99px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .tol-fill { height: 100%; transition: width 0.3s, background 0.3s; }
+
     /* TOAST */
     #toast {
       position: fixed; bottom: 18px; right: 18px; z-index: 99;
@@ -318,6 +353,10 @@
       activeTab: "painel",
       gestaoSubTab: "bans",
       businessSubTab: "propostas",
+      activeNegotiationId: "PROP-01",
+      elencoFilterVencendo: false,
+      playerRenegModalId: null,
+      sponsorRenegModalId: null,
       compSubTab: "todas",
       baseFilterCat: "TODOS",
       jerseySide: "frente",
@@ -369,14 +408,108 @@
         { id: "REC-008", nome: "Ezze Seguros", posicaoCamisa: "Costas Superior (Acima Número)", ladoCamisa: "verso", valorAnual: 15000000, vencimento: "2027-12-31", status: "Ativo", obs: "Acima do nome e número nas costas." },
         { id: "REC-009", nome: "The Blacktools", posicaoCamisa: "Calção / Barra Lateral", ladoCamisa: "frente", valorAnual: 9000000, vencimento: "2027-09-30", status: "Ativo", obs: "Propriedade lateral / calção." },
         { id: "REC-010", nome: "PX", posicaoCamisa: "Nuca / Dentro do Número", ladoCamisa: "verso", valorAnual: 8500000, vencimento: "2027-12-31", status: "Ativo", obs: "Exposição próxima à gola traseira." },
-        { id: "REC-011", nome: "Direitos de TV + Arena + Fiel Torcedor", posicaoCamisa: "Fora do Uniforme", ladoCamisa: "nenhum", valorAnual: 497000000, vencimento: "2029-12-31", status: "Ativo", obs: "Receitas estruturais anuais (TV, Naming Rights, Bilheteria, Clube Social)." }
+        { id: "REC-011", nome: "Hypera Pharma (Neo Química)", posicaoCamisa: "Naming Rights da Arena", ladoCamisa: "arena", valorAnual: 15000000, vencimento: "2027-09-30", status: "Ativo", obs: "Naming Rights da Neo Química Arena (passível de renegociação na nova gestão)." },
+        { id: "REC-012", nome: "Direitos de TV + Bilheteria + Fiel Torcedor", posicaoCamisa: "Fora do Uniforme", ladoCamisa: "nenhum", valorAnual: 482000000, vencimento: "2029-12-31", status: "Ativo", obs: "Receitas estruturais anuais (TV, Bilheteria, Programa Fiel Torcedor, Clube Social)." }
       ],
       businessProposals: [
-        { id: "PROP-01", empresa: "Esportes da Sorte", setor: "Apostas Esportivas", posicaoCamisa: "Peito / Máster Frontal", ladoCamisa: "frente", valorOfertadoAnual: 103000000, contraProposta: 115000000, duracaoAnos: 3, exigencia: "Exclusividade no segmento de apostas e ativações na Neo Química Arena.", status: "Em Negociação" },
-        { id: "PROP-02", empresa: "Mercado Livre", setor: "E-commerce & Fintech", posicaoCamisa: "Peito / Máster Frontal", ladoCamisa: "frente", valorOfertadoAnual: 92000000, contraProposta: 105000000, duracaoAnos: 2, exigencia: "Substituir atual patrocinador máster e integrar programa Fiel Torcedor.", status: "Nova Proposta" },
-        { id: "PROP-03", empresa: "Nubank", setor: "Banco Digital", posicaoCamisa: "Mangas (Esquerda/Direita)", ladoCamisa: "frente", valorOfertadoAnual: 28000000, contraProposta: 34000000, duracaoAnos: 2, exigencia: "Ocupar espaço das mangas atualmente com Banco BMG.", status: "Nova Proposta" },
-        { id: "PROP-04", empresa: "iFood", setor: "Delivery & Tecnologia", posicaoCamisa: "Barra Frontal Inferior", ladoCamisa: "frente", valorOfertadoAnual: 19000000, contraProposta: 23000000, duracaoAnos: 2, exigencia: "Cupons exclusivos em dias de jogos na Neo Química Arena.", status: "Nova Proposta" },
-        { id: "PROP-05", empresa: "Qatar Airways", setor: "Aviação Internacional", posicaoCamisa: "Omoplata / Clavícula", ladoCamisa: "frente", valorOfertadoAnual: 35000000, contraProposta: 42000000, duracaoAnos: 3, exigencia: "Visibilidade internacional em competições CONMEBOL.", status: "Nova Proposta" }
+        {
+          id: "PROP-01",
+          empresa: "Esportes da Sorte",
+          representante: "Darwin Filho (CEO)",
+          setor: "Apostas Esportivas",
+          janelaTemporada: "Início de Temporada",
+          posicaoCamisa: "Peito / Máster Frontal",
+          ladoCamisa: "frente",
+          valorOfertadoAnual: 103000000,
+          contraProposta: 112000000,
+          duracaoAnos: 3,
+          exigencia: "Exclusividade no segmento de apostas e ativações na Neo Química Arena.",
+          metaEsportiva: "Top 4 no Brasileirão + Semifinal da Copa do Brasil",
+          dificuldade: 3,
+          tolerancia: 80,
+          rodadas: 1,
+          status: "Em Negociação",
+          chat: [
+            { sender: "rep", name: "Darwin Filho (Esportes da Sorte)", text: "Presidente, chegamos no início da temporada com R$ 103 Mi/ano pelo Máster. Queremos exclusividade no setor e o Timão brigando no Top 4 do Brasileiro." }
+          ]
+        },
+        {
+          id: "PROP-02",
+          empresa: "Mercado Livre",
+          representante: "Fernando Yunes (VP Sênior)",
+          setor: "E-commerce & Fintech",
+          janelaTemporada: "Início de Temporada",
+          posicaoCamisa: "Peito / Máster Frontal",
+          ladoCamisa: "frente",
+          valorOfertadoAnual: 94000000,
+          contraProposta: 104000000,
+          duracaoAnos: 2,
+          exigencia: "Substituir atual patrocinador máster e integrar logística/cupons no Fiel Torcedor.",
+          metaEsportiva: "Título do Paulistão ou Final da Copa Sul-Americana",
+          dificuldade: 3,
+          tolerancia: 85,
+          rodadas: 1,
+          status: "Nova Proposta",
+          chat: [
+            { sender: "rep", name: "Fernando Yunes (Mercado Livre)", text: "Buscamos exposição nacional imediata no peito do Corinthians. Nossa oferta inicial é R$ 94 Mi/ano, mas exigimos protagonismo em pelo menos uma final nesta temporada." }
+          ]
+        },
+        {
+          id: "PROP-03",
+          empresa: "Nubank",
+          representante: "Livia Chanes (CEO Brasil)",
+          setor: "Banco Digital",
+          janelaTemporada: "Início de Temporada",
+          posicaoCamisa: "Mangas (Esquerda/Direita)",
+          ladoCamisa: "frente",
+          valorOfertadoAnual: 28000000,
+          contraProposta: 33000000,
+          duracaoAnos: 2,
+          exigencia: "Ocupar espaço das mangas atualmente com Banco BMG e lançar cartão co-branded.",
+          metaEsportiva: "Vaga na Libertadores 2028 (G4 ou Título de Copa)",
+          dificuldade: 2,
+          tolerancia: 90,
+          rodadas: 1,
+          status: "Nova Proposta",
+          chat: [
+            { sender: "rep", name: "Livia Chanes (Nubank)", text: "Queremos estampar as duas mangas do manto alvinegro por R$ 28 Mi/ano. Precisamos de garantia de presença continental em 2028." }
+          ]
+        },
+        {
+          id: "PROP-04",
+          empresa: "Emirates",
+          representante: "Boutros Boutros (VP Comunicação)",
+          setor: "Aviação Internacional",
+          janelaTemporada: "Início de Temporada",
+          posicaoCamisa: "Naming Rights da Arena",
+          ladoCamisa: "arena",
+          valorOfertadoAnual: 48000000,
+          contraProposta: 55000000,
+          duracaoAnos: 5,
+          exigencia: "Rebatizar o estádio para 'Emirates Neo Química Arena' ou 'Emirates Arena Corinthians' e camarote VIP.",
+          metaEsportiva: "Classificação para a Copa Libertadores + Equilíbrio Fiscal",
+          dificuldade: 4,
+          tolerancia: 70,
+          rodadas: 1,
+          status: "Nova Proposta",
+          chat: [
+            { sender: "rep", name: "Boutros Boutros (Emirates)", text: "Temos interesse histórico em adquirir os Naming Rights da Arena em Itaquera por R$ 48 Mi/ano em contrato de 5 anos. Nossa diretoria em Dubai é rígida com metas internacionais." }
+          ]
+        }
+      ],
+      sponsorResearchHistory: [
+        {
+          id: "PESQ-01",
+          empresa: "BYD Brasil (Expansão)",
+          setor: "Automotivo / Mobilidade Elétrica",
+          propriedade: "Costas Superior (Acima Número)",
+          ladoCamisa: "verso",
+          valorSugerido: 26000000,
+          exigenciaFinanceira: "Contrato mínimo de 2 anos com pagamento semestral e gatilho de +15% por título.",
+          exigenciaEsportiva: "Classificação direta para a fase de grupos da Libertadores + média de público acima de 40 mil.",
+          dificuldade: 2,
+          representante: "Alexandre Baldy (VP Comercial BYD)"
+        }
       ],
       // ELENCO PROFISSIONAL COMPLETO 2026 (32 ATLETAS REAIS)
       players: [
@@ -567,13 +700,34 @@
       const sulaCount = saveTrophies.filter(t => t.competicao === "Sul-Americana").length;
       const recopaCount = 1 + saveTrophies.filter(t => t.competicao === "Recopa").length;
 
+      // Fase da temporada com base no mês do ano (1-4 Início, 5-8 Meio, 9-12 Fim)
+      const mesCalendario = refDate.getMonth() + 1;
+      const faseTemporada = mesCalendario <= 4 ? "Início de Temporada" : mesCalendario <= 8 ? "Meio de Temporada" : "Fim de Temporada";
+
+      // Contratos de jogadores vencendo em até 12 meses (ou já vencidos)
+      const limitDate = new Date(refDate);
+      limitDate.setMonth(limitDate.getMonth() + 12);
+      const expiringPlayers = activePlayers.filter(j => {
+        if (!j.fimContrato) return false;
+        const fc = new Date(j.fimContrato + "T00:00:00");
+        return fc <= limitDate;
+      }).sort((a, b) => a.fimContrato.localeCompare(b.fimContrato));
+
+      // Contratos de patrocínio vencendo em até 12 meses (excluindo receitas estruturais)
+      const expiringSponsors = state.sponsors.filter(s => {
+        if (s.status !== "Ativo" || s.ladoCamisa === "nenhum" || !s.vencimento) return false;
+        const vc = new Date(s.vencimento + "T00:00:00");
+        return vc <= limitDate;
+      }).sort((a, b) => a.vencimento.localeCompare(b.vencimento));
+
       return {
         dividaAtual, totalPagoDivida, reducaoLiquida, pctMetaDivida, jurosProximoMes,
         activePlayers, calcCost, folhaMensalAtual, excessoMetaFolha, alivioMensalSaidas, folhaMensalPosSaidas,
         totalArrecadadoVendas, caixaAtual, orcamentoSalario, orcamentoTransferencia,
         bansAtivos, bansVencidos, totalValorBans, receitaAnual,
         saveTrophies, paulistaCount, brasileiroCount, copaBrasilCount, libertadoresCount,
-        mundialCount, supercopaCount, sulaCount, recopaCount
+        mundialCount, supercopaCount, sulaCount, recopaCount,
+        faseTemporada, mesCalendario, expiringPlayers, expiringSponsors
       };
     }
 
@@ -603,6 +757,57 @@
       render();
     }
 
+    const SEASON_PROPOSAL_POOL = {
+      "Início de Temporada": [
+        { empresa: "Itaú Unibanco", representante: "Eduardo Tracanella (CMO)", setor: "Banco & Finanças", posicaoCamisa: "Omoplata / Clavícula", ladoCamisa: "frente", valorOfertadoAnual: 32000000, duracaoAnos: 2, exigencia: "Ativação digital nas redes do clube e camarote corporativo.", metaEsportiva: "Semifinal do Paulistão e Top 6 no Brasileirão", dificuldade: 3 },
+        { empresa: "Heineken Brasil", representante: "Beatrice Jordão (Dir. Marketing)", setor: "Bebidas", posicaoCamisa: "Barra Frontal Inferior", ladoCamisa: "frente", valorOfertadoAnual: 21000000, duracaoAnos: 2, exigencia: "Experiências pré-jogo na esplanada da Arena (consumo responsável).", metaEsportiva: "Média de 38 mil pagantes na Neo Química Arena", dificuldade: 2 }
+      ],
+      "Meio de Temporada": [
+        { empresa: "Amazon Prime", representante: "Camila Nunes (Head Sports BR)", setor: "Streaming & Tech", posicaoCamisa: "Peito / Máster Frontal", ladoCamisa: "frente", valorOfertadoAnual: 112000000, duracaoAnos: 3, exigencia: "Série documental exclusiva de bastidores do Corinthians na temporada.", metaEsportiva: "Avançar às Quartas da Copa do Brasil e Sul-Americana", dificuldade: 4 },
+        { empresa: "Shell Brasil", representante: "Ricardo Berni (Dir. Marca)", setor: "Energia & Combustíveis", posicaoCamisa: "Costas Superior (Acima Número)", ladoCamisa: "verso", valorOfertadoAnual: 24000000, duracaoAnos: 2, exigencia: "Desconto no Shell Box para sócios Fiel Torcedor.", metaEsportiva: "Terminar o 1º turno do Brasileirão no G6", dificuldade: 3 }
+      ],
+      "Fim de Temporada": [
+        { empresa: "Betano", representante: "Guilherme Figueiredo (Country Manager)", setor: "Apostas Esportivas", posicaoCamisa: "Peito / Máster Frontal", ladoCamisa: "frente", valorOfertadoAnual: 125000000, duracaoAnos: 3, exigencia: "Pacote completo máster + placas de LED + naming de conteúdos.", metaEsportiva: "Disputar Libertadores ou Sul-Americana na próxima temporada", dificuldade: 4 },
+        { empresa: "Qatar Airways", representante: "Salam Al-Shawa (VP Marketing)", setor: "Aviação Internacional", posicaoCamisa: "Naming Rights da Arena", ladoCamisa: "arena", valorOfertadoAnual: 54000000, duracaoAnos: 5, exigencia: "Naming Rights da Arena + voos oficiais internacionais da delegação.", metaEsportiva: "Vaga garantida na Copa Libertadores do próximo ano", dificuldade: 5 }
+      ]
+    };
+
+    function triggerSeasonProposals(fase, silent) {
+      const pool = SEASON_PROPOSAL_POOL[fase] || [];
+      let added = 0;
+      pool.forEach(item => {
+        const exists = state.businessProposals.some(p => p.empresa === item.empresa && p.janelaTemporada === fase && p.status !== "Recusada");
+        if (!exists) {
+          state.businessProposals.unshift({
+            id: "PROP-" + Date.now() + "-" + Math.floor(Math.random()*999),
+            empresa: item.empresa,
+            representante: item.representante,
+            setor: item.setor,
+            janelaTemporada: fase,
+            posicaoCamisa: item.posicaoCamisa,
+            ladoCamisa: item.ladoCamisa,
+            valorOfertadoAnual: item.valorOfertadoAnual,
+            contraProposta: Math.round(item.valorOfertadoAnual * 1.10),
+            duracaoAnos: item.duracaoAnos,
+            exigencia: item.exigencia,
+            metaEsportiva: item.metaEsportiva,
+            dificuldade: item.dificuldade,
+            tolerancia: 85,
+            rodadas: 1,
+            status: "Nova Proposta",
+            chat: [
+              { sender: "rep", name: `${item.representante} (${item.empresa})`, text: `Olá, Presidente! Na janela de ${fase}, formalizamos proposta de ${fmtBRL(item.valorOfertadoAnual)}/ano para ${item.posicaoCamisa}. Nossa meta esportiva exigida é: ${item.metaEsportiva}.` }
+            ]
+          });
+          added++;
+        }
+      });
+      if (added > 0 && !silent) {
+        pushAutoNews("@ge", "ge", `MERCADO COMERCIAL (${fase.toUpperCase()}): ${added} nova(s) empresa(s) enviaram propostas oficiais de patrocínio ao Corinthians!`, "Fiel de olho! Queremos contratos transparentes e valorizando o manto alvinegro!");
+      }
+      return added;
+    }
+
     function advanceMonth() {
       const r = Number(state.params.taxaJurosMensal) || 0.0085;
       state.debts.forEach(d => {
@@ -612,10 +817,18 @@
       d.setMonth(d.getMonth() + 1);
       state.params.dataBase = d.toISOString().slice(0, 10);
       state.params.mesAtualSave = (state.params.mesAtualSave || 1) + 1;
+
+      const mes = d.getMonth() + 1;
+      let novasProps = 0;
+      if (mes === 1) novasProps = triggerSeasonProposals("Início de Temporada", false);
+      else if (mes === 6) novasProps = triggerSeasonProposals("Meio de Temporada", false);
+      else if (mes === 11) novasProps = triggerSeasonProposals("Fim de Temporada", false);
+
       saveState();
       render();
       const m = getMetrics();
-      showToast(`Mês avançado (${state.params.dataBase})! Transferbans ativos: ${m.bansVencidos.length}`);
+      const extraMsg = novasProps > 0 ? ` | +${novasProps} proposta(s) comercial(is) de ${m.faseTemporada}!` : "";
+      showToast(`Mês avançado (${state.params.dataBase} • ${m.faseTemporada})! Contratos vencendo: ${m.expiringPlayers.length} atletas, ${m.expiringSponsors.length} patrocínios${extraMsg}`);
     }
 
     function exportJSON() {
@@ -658,13 +871,14 @@
 
     // --- NAVIGATION ---
     function renderNav(m) {
+      const openPropsCount = state.businessProposals.filter(p => p.status !== "Assinado" && p.status !== "Recusada").length;
       const tabs = [
         { id: "painel", label: "Painel Geral" },
         { id: "gestao", label: "Gestão do Clube", badge: m.bansVencidos.length },
-        { id: "elenco", label: "Elenco 2027" },
+        { id: "elenco", label: "Elenco 2027", badge: m.expiringPlayers.length },
         { id: "base", label: "Base (Sub-20/17)" },
         { id: "transferencias", label: "Transferências" },
-        { id: "business", label: "Business & Diretoria" },
+        { id: "business", label: "Business & Patrocínios", badge: openPropsCount + m.expiringSponsors.length },
         { id: "patrocinios", label: "Camisa" },
         { id: "competicoes", label: "Competições" },
         { id: "trofeus", label: "Sala de Troféus", badge: m.saveTrophies.length },
@@ -687,6 +901,25 @@
     function renderPainel(m) {
       return `
         <div class="section-stack">
+          ${(m.expiringPlayers.length > 0 || m.expiringSponsors.length > 0) ? `
+            <div class="alert-banner">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="badge-red">Alerta de Contratos • ${esc(m.faseTemporada)}</span>
+                  <strong style="font-size:13px;">Atenção da Nova Diretoria:</strong>
+                </div>
+                <div style="font-size:12px;color:#e4e4e7;margin-top:4px;">
+                  • <strong>${m.expiringPlayers.length} jogador(es)</strong> com contrato vencendo em até 12 meses (ex: ${m.expiringPlayers.slice(0,3).map(p => esc(p.nome)).join(", ")}${m.expiringPlayers.length > 3 ? "..." : ""}).<br/>
+                  • <strong>${m.expiringSponsors.length} patrocínio(s)</strong> próximos do vencimento (ex: ${m.expiringSponsors.slice(0,3).map(s => esc(s.nome)).join(", ")}${m.expiringSponsors.length > 3 ? "..." : ""}).
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="state.elencoFilterVencendo=true;setTab('elenco')">Ver Contratos de Atletas →</button>
+                <button class="btn btn-gold" onclick="state.businessSubTab='vigentes';setTab('business')">Renegociar Patrocínios →</button>
+              </div>
+            </div>
+          ` : ""}
+
           <div class="grid-4">
             <div class="card card-kpi">
               <div class="kpi-label">Dívida Consolidada Atual</div>
@@ -731,19 +964,19 @@
             </div>
 
             <div class="card">
-              <div class="card-title">Atalhos Executivos — Temporada 2027</div>
+              <div class="card-title">Atalhos Executivos — ${esc(m.faseTemporada)} (2027)</div>
               <div class="grid-2" style="margin-top:10px;">
                 <button class="btn" style="text-align:left;padding:11px;" onclick="setTab('elenco')">
-                  <div style="font-weight:900;">Elenco Completo (${m.activePlayers.length} atletas)</div>
-                  <div style="font-size:11px;color:var(--muted);">Salários CLT, imagem e contratos</div>
+                  <div style="font-weight:900;">Elenco (${m.activePlayers.length} atletas • ${m.expiringPlayers.length} vencendo)</div>
+                  <div style="font-size:11px;color:var(--muted);">Renovar contratos, CLT e imagem</div>
                 </button>
                 <button class="btn" style="text-align:left;padding:11px;" onclick="setTab('base')">
                   <div style="font-weight:900;">Base Sub-20 & Sub-17</div>
                   <div style="font-size:11px;color:var(--muted);">Promover joias como Lucca Caramico</div>
                 </button>
                 <button class="btn" style="text-align:left;padding:11px;" onclick="setTab('business')">
-                  <div style="font-weight:900;">Business & Sala do Diretor</div>
-                  <div style="font-size:11px;color:var(--muted);">Negociar patrocínios reais</div>
+                  <div style="font-weight:900;">Patrocínios & Sala do Diretor</div>
+                  <div style="font-size:11px;color:var(--muted);">Propostas de temporada, pesquisa e chat</div>
                 </button>
                 <button class="btn" style="text-align:left;padding:11px;" onclick="setTab('noticias')">
                   <div style="font-weight:900;">Notícias & Rede Social (X)</div>
@@ -1092,7 +1325,7 @@
       `;
     }
 
-    // --- 3. ELENCO 2027 (COMPLETO 35 ATLETAS COM CLT, IMAGEM, CONTRATO E % ECONÔMICO) ---
+    // --- 3. ELENCO 2027 (COMPLETO 35 ATLETAS COM CLT, IMAGEM, CONTRATO, ALERTAS E RENOVAÇÃO) ---
     function updatePlayer(id, field, val) {
       const p = state.players.find(x => x.id === id);
       if (!p) return;
@@ -1105,11 +1338,50 @@
       if (type === "pos") state.elencoFilterPos = val;
       if (type === "int") state.elencoFilterInt = val;
       if (type === "search") state.elencoSearch = val;
+      if (type === "vencendo") state.elencoFilterVencendo = Boolean(val);
       render();
     }
 
+    function openPlayerRenewal(id) {
+      state.playerRenegModalId = id;
+      render();
+    }
+
+    function confirmPlayerRenewal(e, id) {
+      e.preventDefault();
+      const p = state.players.find(x => x.id === id);
+      if (!p) return;
+      const anos = Number(document.getElementById("reneg-p-anos").value) || 2;
+      const novoSal = Number(document.getElementById("reneg-p-sal").value) || p.salario;
+      const novaImg = Number(document.getElementById("reneg-p-img").value) || p.imagem;
+
+      const baseDate = new Date(state.params.dataBase + "T00:00:00");
+      const currentEnd = p.fimContrato ? new Date(p.fimContrato + "T00:00:00") : baseDate;
+      const refYear = Math.max(baseDate.getFullYear(), currentEnd.getFullYear());
+      p.fimContrato = `${refYear + anos}-12-31`;
+      p.salario = novoSal;
+      p.imagem = novaImg;
+      p.interesse = "Ficar";
+      state.playerRenegModalId = null;
+
+      pushAutoNews(
+        "@corinthians",
+        "Corinthians",
+        `CONTRATO RENOVADO! O ${p.pos} ${p.nome} assinou extensão de vínculo com o Corinthians até ${p.fimContrato}! 🏴🏳️ #VaiCorinthians`,
+        `Boa! ${p.nome} garantido no elenco sem risco de sair de graça!`
+      );
+
+      saveState();
+      render();
+      showToast(`Contrato de ${p.nome} renovado até ${p.fimContrato}!`);
+    }
+
     function renderElenco(m) {
+      const expIds = new Set(m.expiringPlayers.map(x => x.id));
+      const refDate = new Date(state.params.dataBase + "T00:00:00");
+
       const filtered = m.activePlayers.filter(p => {
+        if (state.elencoFilterVencendo && !expIds.has(p.id)) return false;
         if (state.elencoFilterPos !== "TODOS" && p.pos !== state.elencoFilterPos) return false;
         if (state.elencoFilterInt !== "TODOS" && p.interesse !== state.elencoFilterInt) return false;
         if (state.elencoSearch) {
@@ -1119,8 +1391,59 @@
         return true;
       });
 
+      const renegPlayer = state.playerRenegModalId ? state.players.find(p => p.id === state.playerRenegModalId) : null;
+
       return `
         <div class="section-stack">
+          ${m.expiringPlayers.length > 0 ? `
+            <div class="alert-banner alert-banner-red">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="badge-red">Aviso de Vencimento Contratual</span>
+                  <strong style="font-size:13px;">${m.expiringPlayers.length} atleta(s) com contrato vencido ou vencendo em menos de 12 meses!</strong>
+                </div>
+                <div style="font-size:12px;color:#fca5a5;margin-top:4px;">
+                  Risco de pré-contrato gratuito: ${m.expiringPlayers.map(p => `<strong>${esc(p.nome)}</strong> (${esc(p.fimContrato)})`).join(" • ")}
+                </div>
+              </div>
+              <button class="btn ${state.elencoFilterVencendo ? "btn-gold" : "btn-primary"}" onclick="setElencoFilter('vencendo', ${!state.elencoFilterVencendo})">
+                ${state.elencoFilterVencendo ? "Mostrar Todos os Atletas" : "Filtrar Apenas Vencendo (" + m.expiringPlayers.length + ")"}
+              </button>
+            </div>
+          ` : ""}
+
+          ${renegPlayer ? `
+            <form class="card card-highlight" onsubmit="confirmPlayerRenewal(event, '${renegPlayer.id}')">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div>
+                  <span class="badge-gold">Renovação Contratual de Atleta</span>
+                  <div class="card-title" style="margin-top:4px;">Renovar Contrato: #${renegPlayer.numero} ${esc(renegPlayer.nome)} (${esc(renegPlayer.pos)})</div>
+                </div>
+                <button type="button" class="btn" onclick="openPlayerRenewal(null)">Fechar ×</button>
+              </div>
+              <div class="form-grid" style="margin-bottom:12px;">
+                <div class="field">
+                  <label>Extensão do Contrato</label>
+                  <select id="reneg-p-anos">
+                    <option value="1">+1 Ano</option>
+                    <option value="2" selected>+2 Anos</option>
+                    <option value="3">+3 Anos</option>
+                    <option value="4">+4 Anos</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Novo Salário CLT (Atual: ${fmtBRL(renegPlayer.salario)})</label>
+                  <input type="number" id="reneg-p-sal" value="${Math.round(renegPlayer.salario * 1.10)}" />
+                </div>
+                <div class="field">
+                  <label>Novo Dir. Imagem (Atual: ${fmtBRL(renegPlayer.imagem)})</label>
+                  <input type="number" id="reneg-p-img" value="${Math.round(renegPlayer.imagem * 1.10)}" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-gold">Assinar Renovação de Contrato</button>
+            </form>
+          ` : ""}
+
           <div class="grid-4">
             <div class="card card-kpi">
               <div class="kpi-label">Meta Folha Mensal</div>
@@ -1133,9 +1456,9 @@
               <div class="kpi-sub">Pós-saídas: ${fmtBRL(m.folhaMensalPosSaidas)}/mês</div>
             </div>
             <div class="card card-kpi-gold">
-              <div class="kpi-label">Alívio Saídas</div>
-              <div class="kpi-value">${fmtBRL(m.alivioMensalSaidas)}/mês</div>
-              <div class="kpi-sub">Economia Anual: ${fmtBRL(m.alivioMensalSaidas * 12)}</div>
+              <div class="kpi-label">Contratos Vencendo</div>
+              <div class="kpi-value">${m.expiringPlayers.length} atleta(s)</div>
+              <div class="kpi-sub">Alívio saídas: ${fmtBRL(m.alivioMensalSaidas)}/mês</div>
             </div>
             <div class="card card-kpi">
               <div class="kpi-label">Plantel Completo 2026/27</div>
@@ -1145,16 +1468,20 @@
           </div>
 
           <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <input type="text" value="${esc(state.elencoSearch)}" oninput="setElencoFilter('search', this.value)" placeholder="Buscar nome ou nº..." style="width:180px;" />
-              <select onchange="setElencoFilter('pos', this.value)" style="width:140px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <input type="text" value="${esc(state.elencoSearch)}" oninput="setElencoFilter('search', this.value)" placeholder="Buscar nome ou nº..." style="width:170px;" />
+              <select onchange="setElencoFilter('pos', this.value)" style="width:135px;">
                 ${["TODOS","GOL","ZAG","LD","LE","VOL","MC","MEI","PD","PE","ATA"].map(pos => `<option value="${pos}" ${state.elencoFilterPos === pos ? "selected" : ""}>${pos === "TODOS" ? "Todas Posições" : pos}</option>`).join("")}
               </select>
-              <select onchange="setElencoFilter('int', this.value)" style="width:150px;">
+              <select onchange="setElencoFilter('int', this.value)" style="width:145px;">
                 ${["TODOS","Ficar","Vender","Emprestar","Dispensar"].map(i => `<option value="${i}" ${state.elencoFilterInt === i ? "selected" : ""}>${i === "TODOS" ? "Todas Projeções" : i}</option>`).join("")}
               </select>
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;cursor:pointer;">
+                <input type="checkbox" ${state.elencoFilterVencendo ? "checked" : ""} onchange="setElencoFilter('vencendo', this.checked)" style="accent-color:var(--gold);" />
+                Só vencendo (${m.expiringPlayers.length})
+              </label>
             </div>
-            <span class="kpi-sub">Edite Nº, Salário CLT ou Dir. Imagem diretamente na tabela.</span>
+            <span class="kpi-sub">Clique em "Renovar" nos contratos próximos do fim.</span>
           </div>
 
           <div class="table-wrap">
@@ -1175,8 +1502,10 @@
               <tbody>
                 ${filtered.map(p => {
                   const cost = m.calcCost(p);
+                  const isExp = expIds.has(p.id);
+                  const isOverdue = p.fimContrato && (new Date(p.fimContrato + "T00:00:00") <= refDate);
                   return `
-                    <tr>
+                    <tr style="${isExp ? "background:rgba(239,68,68,0.06);" : ""}">
                       <td class="text-center">
                         <input type="number" class="num-input" min="1" max="99" value="${p.numero}" onchange="updatePlayer('${p.id}', 'numero', this.value)" />
                       </td>
@@ -1185,17 +1514,23 @@
                         <div style="font-size:10px;color:var(--muted);">${esc(p.vinculo)}</div>
                       </td>
                       <td><strong>${esc(p.pos)}</strong> (${p.idade}a)</td>
-                      <td style="color:var(--muted);">${esc(p.fimContrato)}</td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <span style="color:${isExp ? "#fca5a5" : "var(--muted)"};font-weight:${isExp ? "800" : "400"};">${esc(p.fimContrato)}</span>
+                          ${isExp ? `<span class="${isOverdue ? "badge-red" : "badge-gold"}">${isOverdue ? "VENCIDO" : "VENCENDO"}</span>` : ""}
+                          <button class="btn ${isExp ? "btn-gold" : ""}" style="padding:2px 7px;font-size:10px;" onclick="openPlayerRenewal('${p.id}')">Renovar</button>
+                        </div>
+                      </td>
                       <td class="text-center"><span class="badge-dark">${((Number(p.dirEconomicos)||0)*100).toFixed(0)}%</span></td>
                       <td class="text-right">
-                        <input type="number" value="${p.salario}" onchange="updatePlayer('${p.id}', 'salario', this.value)" style="width:95px;text-align:right;font-family:monospace;" />
+                        <input type="number" value="${p.salario}" onchange="updatePlayer('${p.id}', 'salario', this.value)" style="width:92px;text-align:right;font-family:monospace;" />
                       </td>
                       <td class="text-right">
-                        <input type="number" value="${p.imagem}" onchange="updatePlayer('${p.id}', 'imagem', this.value)" style="width:95px;text-align:right;font-family:monospace;" />
+                        <input type="number" value="${p.imagem}" onchange="updatePlayer('${p.id}', 'imagem', this.value)" style="width:92px;text-align:right;font-family:monospace;" />
                       </td>
                       <td class="text-right"><strong>${fmtBRL(cost)}</strong></td>
                       <td>
-                        <select onchange="updatePlayer('${p.id}', 'interesse', this.value)" style="width:115px;${p.interesse !== 'Ficar' ? 'background:#fde047;color:#09090b;font-weight:900;' : ''}">
+                        <select onchange="updatePlayer('${p.id}', 'interesse', this.value)" style="width:112px;${p.interesse !== 'Ficar' ? 'background:#fde047;color:#09090b;font-weight:900;' : ''}">
                           ${["Ficar","Vender","Emprestar","Dispensar"].map(opt => `<option value="${opt}" ${p.interesse === opt ? "selected" : ""}>${opt}</option>`).join("")}
                         </select>
                       </td>
@@ -1561,47 +1896,123 @@
       `;
     }
 
-    // --- 6. BUSINESS & SALA DO DIRETOR ---
+    // --- 6. BUSINESS & PATROCÍNIOS (PROPOSTAS POR TEMPORADA, PESQUISA, RENEGOCIAÇÃO & SALA DO DIRETOR) ---
     function setBusinessSub(sub) {
       state.businessSubTab = sub;
       render();
     }
 
-    function updateProposalCounter(id, val) {
-      const prop = state.businessProposals.find(p => p.id === id);
-      if (!prop) return;
-      prop.contraProposta = Number(val) || prop.valorOfertadoAnual;
+    function openNegotiationRoom(propId) {
+      state.activeNegotiationId = propId;
+      state.businessSubTab = "sala_diretor";
       render();
     }
 
-    function negotiateProposal(id) {
+    function sendNegotiationRound(e, id) {
+      e.preventDefault();
       const prop = state.businessProposals.find(p => p.id === id);
-      if (!prop) return;
-      const ratio = prop.contraProposta / prop.valorOfertadoAnual;
-      if (ratio <= 1.15) {
-        prop.valorOfertadoAnual = prop.contraProposta;
-        prop.status = "Contraproposta Aceita";
-        showToast(`${prop.empresa} aceitou sua contraproposta de ${fmtBRL(prop.valorOfertadoAnual)}/ano!`);
-      } else {
-        const meioTermo = Math.round(prop.valorOfertadoAnual * 1.08);
-        prop.valorOfertadoAnual = meioTermo;
-        prop.status = "Contraproposta Parcial";
-        showToast(`${prop.empresa} recusou o teto, mas subiu a oferta para ${fmtBRL(meioTermo)}/ano!`);
+      if (!prop || prop.status === "Assinado" || prop.status === "Recusada") return;
+
+      const askVal = Number(document.getElementById("neg-val-" + id).value) || prop.valorOfertadoAnual;
+      const askYears = Number(document.getElementById("neg-years-" + id).value) || prop.duracaoAnos;
+      const stance = document.getElementById("neg-stance-" + id).value; // "colaborativa", "firme", "agressiva"
+      const customNote = document.getElementById("neg-msg-" + id).value.trim();
+
+      prop.rodadas = (prop.rodadas || 1) + 1;
+      const pctIncrease = (askVal - prop.valorOfertadoAnual) / prop.valorOfertadoAnual;
+
+      // Dificuldade sobe a cada rodada de conversa
+      const diffPenalty = (prop.dificuldade || 3) * 4;
+      let tolLoss = 10 + diffPenalty + (prop.rodadas * 3);
+      if (pctIncrease > 0.25) tolLoss += 28;
+      else if (pctIncrease > 0.15) tolLoss += 18;
+      else if (pctIncrease > 0.05) tolLoss += 8;
+      else if (pctIncrease <= 0) tolLoss -= 5;
+
+      if (stance === "agressiva") tolLoss += 12;
+      if (stance === "colaborativa") tolLoss -= 6;
+
+      prop.tolerancia = Math.max(0, Math.min(100, (prop.tolerancia || 80) - tolLoss));
+
+      const clubText = customNote
+        ? `${customNote} (Pedida: ${fmtBRL(askVal)}/ano por ${askYears} ano(s))`
+        : stance === "agressiva"
+          ? `A nova diretoria exige ${fmtBRL(askVal)}/ano por ${askYears} ano(s). O peso da camisa do Corinthians vale esse investimento!`
+          : stance === "colaborativa"
+            ? `Queremos construir uma parceria sólida de ${askYears} ano(s). Se chegarem em ${fmtBRL(askVal)}/ano, fechamos hoje.`
+            : `Nossa contraproposta oficial é de ${fmtBRL(askVal)}/ano por ${askYears} ano(s) para ${prop.posicaoCamisa}.`;
+
+      prop.chat.push({ sender: "club", name: "Diretoria Corinthians", text: clubText });
+
+      // Aumenta dificuldade conforme o andamento
+      if (prop.rodadas >= 3 && prop.dificuldade < 5) {
+        prop.dificuldade += 1;
       }
+
+      if (prop.tolerancia <= 0) {
+        prop.status = "Recusada";
+        prop.chat.push({
+          sender: "rep",
+          name: `${prop.representante} (${prop.empresa})`,
+          text: `Infelizmente nossa tolerância esgotou. Vocês esticaram demais as exigências e o comitê da ${prop.empresa} decidiu encerrar as tratativas.`
+        });
+        saveState();
+        render();
+        showToast(`${prop.empresa} encerrou a negociação por falta de tolerância!`);
+        return;
+      }
+
+      // Resposta dinâmica do representante conforme tolerância e dificuldade
+      const maxStretch = prop.dificuldade >= 4 ? 1.09 : prop.dificuldade === 3 ? 1.14 : 1.20;
+      if (askVal <= prop.valorOfertadoAnual * maxStretch && prop.tolerancia >= 25) {
+        prop.valorOfertadoAnual = askVal;
+        prop.duracaoAnos = askYears;
+        prop.status = "Acordo Alinhado";
+        prop.chat.push({
+          sender: "rep",
+          name: `${prop.representante} (${prop.empresa})`,
+          text: `Após consultar nossa diretoria, aceitamos chegar em ${fmtBRL(askVal)}/ano por ${askYears} ano(s)! Porém, mantemos firme nossa exigência esportiva: "${prop.metaEsportiva}". Pode mandar o contrato para assinatura.`
+        });
+        showToast(`${prop.empresa} aceitou sua contraproposta de ${fmtBRL(askVal)}/ano!`);
+      } else {
+        const stepUp = prop.dificuldade >= 4 ? 1.03 : 1.06;
+        const counterOffer = Math.min(askVal, Math.round(prop.valorOfertadoAnual * stepUp));
+        prop.valorOfertadoAnual = counterOffer;
+        prop.duracaoAnos = askYears;
+        prop.status = "Em Negociação";
+
+        // Escala exigência esportiva se a negociação ficar difícil
+        const extraSportReq = prop.rodadas >= 3 ? " + Cláusula de multa por não classificação continental" : "";
+        if (extraSportReq && !prop.metaEsportiva.includes("Cláusula de multa")) {
+          prop.metaEsportiva += extraSportReq;
+        }
+
+        prop.chat.push({
+          sender: "rep",
+          name: `${prop.representante} (${prop.empresa})`,
+          text: `Não conseguimos aprovar ${fmtBRL(askVal)}/ano neste estágio (Dificuldade Nível ${prop.dificuldade}/5). Nosso teto subiu para ${fmtBRL(counterOffer)}/ano, mas exigimos comprometimento total com: ${prop.metaEsportiva}. Nossa paciência está em ${prop.tolerancia}%.`
+        });
+        showToast(`${prop.empresa} fez contra-oferta de ${fmtBRL(counterOffer)}/ano (Tolerância: ${prop.tolerancia}%).`);
+      }
+
       saveState();
       render();
     }
 
     function signBusinessProposal(id) {
       const prop = state.businessProposals.find(p => p.id === id);
-      if (!prop || prop.status === "Assinado") return;
+      if (!prop || prop.status === "Assinado" || prop.status === "Recusada") return;
 
-      // Substitui patrocinador da mesma propriedade na camisa, se existir
+      const endYear = Number(state.params.dataBase.slice(0, 4)) + (Number(prop.duracaoAnos) || 2);
+      const vencimentoStr = `${endYear}-12-31`;
+
+      // Substitui patrocinador da mesma propriedade na camisa ou Naming Rights da Arena
       const existing = state.sponsors.find(s => s.posicaoCamisa === prop.posicaoCamisa && s.ladoCamisa !== "nenhum");
       if (existing) {
         existing.nome = prop.empresa;
         existing.valorAnual = prop.valorOfertadoAnual;
-        existing.obs = `Contrato assinado na Sala do Diretor (${prop.duracaoAnos} anos).`;
+        existing.vencimento = vencimentoStr;
+        existing.obs = `Fechado na Sala do Diretor (${prop.duracaoAnos} anos) | Meta: ${prop.metaEsportiva}`;
       } else {
         state.sponsors.push({
           id: "REC-" + String(state.sponsors.length + 1).padStart(3, "0"),
@@ -1609,13 +2020,12 @@
           posicaoCamisa: prop.posicaoCamisa,
           ladoCamisa: prop.ladoCamisa,
           valorAnual: prop.valorOfertadoAnual,
-          vencimento: "2029-12-31",
+          vencimento: vencimentoStr,
           status: "Ativo",
-          obs: `Contrato assinado na Sala do Diretor (${prop.duracaoAnos} anos).`
+          obs: `Fechado na Sala do Diretor (${prop.duracaoAnos} anos) | Meta: ${prop.metaEsportiva}`
         });
       }
 
-      // 50% de luvas/adiantamento vai para amortização automática de dívida
       const luvasDivida = Math.round(prop.valorOfertadoAnual * (state.params.pctDestinacaoDividaNovosPatrocinios || 0.5));
       if (state.debts.length > 0) {
         state.debts[0].saldoAtual = Math.max(0, state.debts[0].saldoAtual - luvasDivida);
@@ -1628,122 +2038,433 @@
       }
 
       prop.status = "Assinado";
+      prop.chat.push({ sender: "sys", text: `CONTRATO ASSINADO EM ${state.params.dataBase} • ${fmtBRL(prop.valorOfertadoAnual)}/ano até ${vencimentoStr}.` });
+
       pushAutoNews(
         "@corinthians",
         "Corinthians",
-        `NOVO PARCEIRO DO TIMÃO! O Sport Club Corinthians Paulista anuncia acordo oficial com ${prop.empresa} (${prop.posicaoCamisa}) no valor de ${fmtBRL(prop.valorOfertadoAnual)}/ano! 🏴🏳️`,
-        `Baita acordo! ${fmtBRL(prop.valorOfertadoAnual)} por ano reforçando o caixa e abatendo dívida!`
+        `NOVO ACORDO COMERCIAL! O Corinthians oficializa contrato com ${prop.empresa} (${prop.posicaoCamisa}) no valor de ${fmtBRL(prop.valorOfertadoAnual)}/ano até ${endYear}! 🏴🏳️`,
+        `Ótima negociação da diretoria! ${fmtBRL(luvasDivida)} já foram direto abater dívida!`
       );
 
       saveState();
       render();
-      showToast(`Contrato com ${prop.empresa} assinado! Camisa atualizada e ${fmtBRL(luvasDivida)} abatidos na dívida!`);
+      showToast(`Contrato com ${prop.empresa} assinado! ${fmtBRL(luvasDivida)} abatidos na dívida!`);
     }
 
-    function updateExistingSponsor(id, val) {
-      const s = state.sponsors.find(x => x.id === id);
-      if (!s) return;
-      s.valorAnual = Number(val) || s.valorAnual;
+    // Pesquisa de Patrocinadores: gera exigências financeiras e esportivas conforme propriedade escolhida
+    function runSponsorResearch(e) {
+      e.preventDefault();
+      const empresa = document.getElementById("pesq-empresa").value.trim();
+      const setor = document.getElementById("pesq-setor").value.trim() || "Corporativo / Consumo";
+      const propKey = document.getElementById("pesq-prop").value;
+      if (!empresa) return showToast("Digite o nome da empresa que deseja prospectar.");
+
+      const mapProp = {
+        "Peito / Máster Frontal": { lado: "frente", baseVal: 105000000, diff: 4, fin: "Contrato mínimo de 3 anos, exclusividade de segmento e bônus de +20% por títulos.", esp: "G4 do Brasileirão, Semifinal da Copa do Brasil e classificação à Libertadores." },
+        "Naming Rights da Arena": { lado: "arena", baseVal: 52000000, diff: 5, fin: "Contrato longo de 5 a 10 anos, naming rights completo da Neo Química Arena e camarote presidencial.", esp: "Vaga na Libertadores em pelo menos 3 dos 5 anos + zero transferbans ativos." },
+        "Mangas (Esquerda/Direita)": { lado: "frente", baseVal: 30000000, diff: 3, fin: "Contrato de 2 anos com exposição nas duas mangas e ativações digitais em dia de jogo.", esp: "Top 6 no Brasileirão e presença em competições CONMEBOL." },
+        "Omoplata / Clavícula": { lado: "frente", baseVal: 27000000, diff: 3, fin: "Contrato de 2 anos com direito a backdrops de entrevistas no CT Dr. Joaquim Grava.", esp: "Final do Paulistão ou Quartas de Final da Copa do Brasil." },
+        "Costas Superior (Acima Número)": { lado: "verso", baseVal: 22000000, diff: 2, fin: "Contrato de 2 anos com visibilidade garantida em transmissões abertas.", esp: "Metade superior da tabela do Brasileirão (Top 8)." },
+        "Barra Frontal Inferior": { lado: "frente", baseVal: 19000000, diff: 2, fin: "Contrato de 1 a 2 anos com promoções exclusivas para sócios Fiel Torcedor.", esp: "Média de público superior a 35.000 torcedores na Arena." },
+        "Costas Inferior (Barra)": { lado: "verso", baseVal: 15000000, diff: 2, fin: "Contrato de 1 a 2 anos com ações promocionais no intervalo das partidas.", esp: "Classificação às fases eliminatórias do Paulistão e Sul-Americana." },
+        "Calção / Barra Lateral": { lado: "frente", baseVal: 12000000, diff: 1, fin: "Contrato de 1 ano renovável automaticamente por desempenho.", esp: "Permanência na Série A e participação ativa na base." }
+      };
+
+      const spec = mapProp[propKey] || mapProp["Mangas (Esquerda/Direita)"];
+      const repNames = ["Carlos Eduardo (Dir. Marketing)", "Mariana Costa (VP Comercial)", "Roberto Mendes (Head de Patrocínios)", "Fernanda Lima (Dir. Executiva)"];
+      const rep = repNames[Math.floor(Math.random() * repNames.length)];
+
+      const item = {
+        id: "PESQ-" + Date.now(),
+        empresa,
+        setor,
+        propriedade: propKey,
+        ladoCamisa: spec.lado,
+        valorSugerido: spec.baseVal,
+        exigenciaFinanceira: spec.fin,
+        exigenciaEsportiva: spec.esp,
+        dificuldade: spec.diff,
+        representante: rep
+      };
+
+      state.sponsorResearchHistory.unshift(item);
       saveState();
       render();
-      showToast(`Renovação de ${s.nome} ajustada para ${fmtBRL(s.valorAnual)}/ano!`);
+      showToast(`Estudo de mercado concluído para ${empresa} (${propKey})!`);
+    }
+
+    function startNegotiationFromResearch(pesqId) {
+      const item = state.sponsorResearchHistory.find(x => x.id === pesqId);
+      if (!item) return;
+      const m = getMetrics();
+      const newId = "PROP-PESQ-" + Date.now();
+      state.businessProposals.unshift({
+        id: newId,
+        empresa: item.empresa,
+        representante: item.representante,
+        setor: item.setor,
+        janelaTemporada: `${m.faseTemporada} (Prospecção)`,
+        posicaoCamisa: item.propriedade,
+        ladoCamisa: item.ladoCamisa,
+        valorOfertadoAnual: item.valorSugerido,
+        contraProposta: Math.round(item.valorSugerido * 1.10),
+        duracaoAnos: item.propriedade === "Naming Rights da Arena" ? 5 : 2,
+        exigencia: item.exigenciaFinanceira,
+        metaEsportiva: item.exigenciaEsportiva,
+        dificuldade: item.dificuldade,
+        tolerancia: 80,
+        rodadas: 1,
+        status: "Em Negociação",
+        chat: [
+          {
+            sender: "rep",
+            name: `${item.representante} (${item.empresa})`,
+            text: `Recebemos o contato do Corinthians para ${item.propriedade}. Nossa base inicial é ${fmtBRL(item.valorSugerido)}/ano. Exigência financeira: ${item.exigenciaFinanceira} | Exigência esportiva: ${item.exigenciaEsportiva}`
+          }
+        ]
+      });
+      state.activeNegotiationId = newId;
+      state.businessSubTab = "sala_diretor";
+      saveState();
+      render();
+      showToast(`Mesa de negociação aberta com ${item.empresa}!`);
+    }
+
+    // Renegociação de contratos vigentes ou expirando (Nova Gestão)
+    function startExistingSponsorRenegotiation(sponsorId) {
+      const sp = state.sponsors.find(s => s.id === sponsorId);
+      if (!sp) return;
+      const m = getMetrics();
+      const existingProp = state.businessProposals.find(p => p.sponsorSourceId === sponsorId && p.status !== "Assinado" && p.status !== "Recusada");
+      if (existingProp) {
+        state.activeNegotiationId = existingProp.id;
+        state.businessSubTab = "sala_diretor";
+        render();
+        return;
+      }
+
+      const newId = "PROP-RENEG-" + Date.now();
+      const isExpiring = m.expiringSponsors.some(x => x.id === sponsorId);
+      const offeredBump = Math.round(sp.valorAnual * (isExpiring ? 1.12 : 1.06));
+
+      state.businessProposals.unshift({
+        id: newId,
+        sponsorSourceId: sponsorId,
+        empresa: `${sp.nome} (Renegociação)`,
+        representante: `Diretor Comercial — ${sp.nome}`,
+        setor: "Parceiro Vigente",
+        janelaTemporada: isExpiring ? "Renovação (Contrato Vencendo)" : "Revisão Nova Gestão",
+        posicaoCamisa: sp.posicaoCamisa,
+        ladoCamisa: sp.ladoCamisa,
+        valorOfertadoAnual: offeredBump,
+        contraProposta: Math.round(sp.valorAnual * 1.22),
+        duracaoAnos: 2,
+        exigencia: isExpiring
+          ? `Renovação antecipada antes do vencimento (${sp.vencimento}) com reajuste sobre ${fmtBRL(sp.valorAnual)}/ano.`
+          : `Revisão contratual solicitada pela nova diretoria sobre o acordo vigente de ${fmtBRL(sp.valorAnual)}/ano.`,
+        metaEsportiva: "Top 4 no Brasileirão + Mata-mata de Copa + Estabilidade Administrativa",
+        dificuldade: isExpiring ? 3 : 4,
+        tolerancia: isExpiring ? 82 : 68,
+        rodadas: 1,
+        status: "Em Negociação",
+        chat: [
+          {
+            sender: "rep",
+            name: `Representante (${sp.nome})`,
+            text: isExpiring
+              ? `Sabemos que nosso contrato em ${sp.posicaoCamisa} vence em ${sp.vencimento}. Topamos renovar já subindo de ${fmtBRL(sp.valorAnual)} para ${fmtBRL(offeredBump)}/ano, desde que cumpram metas esportivas.`
+              : `Como vocês acabaram de assumir o Corinthians e já temos contrato vigente até ${sp.vencimento} (${fmtBRL(sp.valorAnual)}/ano), aceitamos abrir aditivo para ${fmtBRL(offeredBump)}/ano se houver contrapartidas esportivas claras.`
+          }
+        ]
+      });
+
+      state.activeNegotiationId = newId;
+      state.businessSubTab = "sala_diretor";
+      saveState();
+      render();
+      showToast(`Renegociação aberta com ${sp.nome} na Sala do Diretor!`);
     }
 
     function renderBusiness(m) {
+      const expSponsorIds = new Set(m.expiringSponsors.map(x => x.id));
+      const openProps = state.businessProposals.filter(p => p.status !== "Assinado" && p.status !== "Recusada");
+      const activeNeg = state.businessProposals.find(p => p.id === state.activeNegotiationId) || openProps[0] || state.businessProposals[0];
+
       return `
         <div class="section-stack">
+          ${m.expiringSponsors.length > 0 ? `
+            <div class="alert-banner">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="badge-gold">Aviso de Patrocínios Vencendo</span>
+                  <strong style="font-size:13px;">${m.expiringSponsors.length} contrato(s) comercial(is) próximos do fim!</strong>
+                </div>
+                <div style="font-size:12px;color:#e4e4e7;margin-top:4px;">
+                  Vencendo em breve: ${m.expiringSponsors.map(s => `<strong>${esc(s.nome)}</strong> (${esc(s.posicaoCamisa)} • vence ${esc(s.vencimento)})`).join(" • ")}
+                </div>
+              </div>
+              <button class="btn btn-gold" onclick="setBusinessSub('vigentes')">Renegociar Contratos Vigentes →</button>
+            </div>
+          ` : ""}
+
           <div class="card card-highlight" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
             <div>
-              <span class="badge-gold">Departamento Comercial & Marketing</span>
-              <div class="card-title" style="margin-top:6px;">Business & Sala do Diretor</div>
-              <div class="card-desc" style="margin:0;">Analise propostas de empresas reais para o manto alvinegro, negocie valores na Sala do Diretor e renove contratos vigentes.</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="badge-gold">Departamento Comercial & Marketing</span>
+                <span class="badge-white">Janela Atual: ${esc(m.faseTemporada)}</span>
+              </div>
+              <div class="card-title" style="margin-top:6px;">Business, Prospecção & Sala do Diretor</div>
+              <div class="card-desc" style="margin:0;">Receba propostas no início, meio e fim da temporada, pesquise novos patrocinadores (camisa ou Naming Rights), renegocie acordos vigentes da antiga gestão e negocie cara a cara.</div>
             </div>
-            <div class="text-right">
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
               <div class="kpi-label">Receita Comercial Anual</div>
               <div style="font-size:20px;font-weight:900;">${fmtBRL(m.receitaAnual)}/ano</div>
+              <button class="btn" style="font-size:11px;padding:5px 10px;" onclick="const n=triggerSeasonProposals('${m.faseTemporada}', false);saveState();render();showToast(n>0 ? '+'+n+' proposta(s) recebida(s) na janela de ${m.faseTemporada}!' : 'Todas as propostas desta janela já estão na mesa!');">
+                Simular Rodada de Mercado (${esc(m.faseTemporada)})
+              </button>
             </div>
           </div>
 
           <div class="subtabs">
             <button class="btn ${state.businessSubTab === "propostas" ? "btn-primary" : ""}" onclick="setBusinessSub('propostas')">
-              Propostas de Empresas Reais (${state.businessProposals.filter(p => p.status !== "Assinado").length})
+              Propostas da Temporada (${openProps.length})
             </button>
             <button class="btn ${state.businessSubTab === "sala_diretor" ? "btn-primary" : ""}" onclick="setBusinessSub('sala_diretor')">
-              Sala do Diretor (Negociação & Renovações)
+              Sala do Diretor (Conversa & Negociação)
+            </button>
+            <button class="btn ${state.businessSubTab === "pesquisa" ? "btn-primary" : ""}" onclick="setBusinessSub('pesquisa')">
+              Pesquisa de Patrocinadores
+            </button>
+            <button class="btn ${state.businessSubTab === "vigentes" ? "btn-primary" : ""}" onclick="setBusinessSub('vigentes')">
+              Contratos Vigentes & Vencendo (${m.expiringSponsors.length} vencendo)
             </button>
           </div>
 
           ${state.businessSubTab === "propostas" ? `
             <div class="grid-2">
-              ${state.businessProposals.map(p => `
-                <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <span class="badge-dark">${esc(p.setor)}</span>
-                      <span class="${p.status === "Assinado" ? "badge-green" : "badge-gold"}">${esc(p.status)}</span>
-                    </div>
-                    <div style="font-size:19px;font-weight:900;margin-top:8px;">${esc(p.empresa)}</div>
-                    <div style="font-size:12px;color:var(--muted);margin-top:2px;">Propriedade: <strong>${esc(p.posicaoCamisa)}</strong> • Contrato de ${p.duracaoAnos} anos</div>
-                    <p style="font-size:12px;color:#d4d4d8;margin-top:8px;">${esc(p.exigencia)}</p>
-                  </div>
-                  <div>
-                    <div style="background:#09090b;padding:10px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
-                      <div>
-                        <div class="kpi-label">Oferta Atual</div>
-                        <div style="font-size:16px;font-weight:900;">${fmtBRL(p.valorOfertadoAnual)}/ano</div>
+              ${state.businessProposals.map(p => {
+                const isClosed = p.status === "Assinado" || p.status === "Recusada";
+                return `
+                  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;opacity:${isClosed ? "0.68" : "1"};">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                        <span class="badge-dark">${esc(p.janelaTemporada || m.faseTemporada)} • ${esc(p.setor)}</span>
+                        <span class="${p.status === "Assinado" ? "badge-green" : p.status === "Recusada" ? "badge-red" : "badge-gold"}">${esc(p.status)}</span>
                       </div>
-                      <button class="btn" onclick="setBusinessSub('sala_diretor')">Negociar na Sala →</button>
+                      <div style="font-size:19px;font-weight:900;margin-top:8px;">${esc(p.empresa)}</div>
+                      <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                        Representante: <strong>${esc(p.representante || "Diretor Comercial")}</strong> • Propriedade: <strong>${esc(p.posicaoCamisa)}</strong> (${p.duracaoAnos} anos)
+                      </div>
+                      <div style="background:#09090b;border:1px solid var(--border);border-radius:8px;padding:9px;margin-top:8px;font-size:11.5px;">
+                        <div style="color:#fde047;font-weight:800;">Exigência Esportiva: ${esc(p.metaEsportiva || "Top 6 Brasileirão")}</div>
+                        <div style="color:#d4d4d8;margin-top:3px;">Exigência Comercial: ${esc(p.exigencia)}</div>
+                        <div style="color:var(--muted);margin-top:4px;">Dificuldade: <strong>Nível ${p.dificuldade || 3}/5</strong> • Tolerância: <strong>${p.tolerancia ?? 80}%</strong></div>
+                      </div>
                     </div>
-                    <button class="btn ${p.status === "Assinado" ? "" : "btn-gold"} btn-full" ${p.status === "Assinado" ? "disabled" : ""} onclick="signBusinessProposal('${p.id}')">
-                      ${p.status === "Assinado" ? "✓ Contrato Assinado & Estampado na Camisa" : "Aceitar Proposta & Assinar Contrato"}
-                    </button>
+                    <div>
+                      <div style="background:#09090b;padding:10px;border-radius:8px;border:1px solid var(--border);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+                        <div>
+                          <div class="kpi-label">Oferta na Mesa</div>
+                          <div style="font-size:16px;font-weight:900;">${fmtBRL(p.valorOfertadoAnual)}/ano</div>
+                        </div>
+                        <button class="btn" ${isClosed ? "disabled" : ""} onclick="openNegotiationRoom('${p.id}')">Conversar na Sala →</button>
+                      </div>
+                      <button class="btn ${isClosed ? "" : "btn-gold"} btn-full" ${isClosed ? "disabled" : ""} onclick="signBusinessProposal('${p.id}')">
+                        ${p.status === "Assinado" ? "✓ Contrato Assinado & Aplicado" : p.status === "Recusada" ? "✗ Negociação Encerrada" : "Aceitar Termos & Assinar Contrato"}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
-          ` : `
-            <div class="section-stack">
+
+          ` : state.businessSubTab === "sala_diretor" ? `
+            <div class="grid-2">
               <div class="card">
-                <div class="card-title">Mesa de Negociação — Novas Propostas</div>
-                <div class="card-desc">Envie uma contraproposta de até +15% para fechar no valor desejado ou receba uma contra-oferta da empresa.</div>
-                <div style="display:flex;flex-direction:column;gap:12px;">
-                  ${state.businessProposals.filter(p => p.status !== "Assinado").map(p => `
-                    <div style="background:#09090b;border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
-                      <div style="min-width:220px;">
-                        <strong>${esc(p.empresa)}</strong> <span class="badge-dark">${esc(p.posicaoCamisa)}</span>
-                        <div style="font-size:12px;color:var(--muted);margin-top:4px;">Proposta na mesa: <strong>${fmtBRL(p.valorOfertadoAnual)}/ano</strong> (${esc(p.status)})</div>
-                      </div>
-                      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                        <input type="number" value="${p.contraProposta}" onchange="updateProposalCounter('${p.id}', this.value)" style="width:145px;" />
-                        <button class="btn" onclick="negotiateProposal('${p.id}')">Enviar Contraproposta</button>
-                        <button class="btn btn-gold" onclick="signBusinessProposal('${p.id}')">Fechar Acordo</button>
-                      </div>
-                    </div>
-                  `).join("")}
+                <div class="card-title">Negociações na Mesa (${openProps.length} abertas)</div>
+                <div class="card-desc">Selecione uma empresa para conversar com o representante. Quanto mais rodadas e pedidos altos, maior a dificuldade e menor a tolerância.</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  ${state.businessProposals.map(p => {
+                    const sel = activeNeg && activeNeg.id === p.id;
+                    return `
+                      <button class="spot-item ${sel ? "selected" : ""}" onclick="openNegotiationRoom('${p.id}')">
+                        <div>
+                          <div>${esc(p.empresa)} <small>(${esc(p.posicaoCamisa)})</small></div>
+                          <div style="font-size:10px;opacity:0.8;">${esc(p.status)} • Dificuldade ${p.dificuldade||3}/5 • Tolerância ${p.tolerancia??80}%</div>
+                        </div>
+                        <strong>${fmtBRL(p.valorOfertadoAnual)}/ano</strong>
+                      </button>
+                    `;
+                  }).join("")}
                 </div>
               </div>
 
-              <div class="card">
-                <div class="card-title">Contratos Vigentes no Clube (Renovação / Reajuste)</div>
-                <div class="table-wrap" style="margin-top:10px;">
-                  <table>
-                    <thead>
-                      <tr><th>Empresa</th><th>Propriedade</th><th>Vencimento</th><th class="text-right">Valor Anual (Editar para Renovar)</th></tr>
-                    </thead>
-                    <tbody>
-                      ${state.sponsors.filter(s => s.ladoCamisa !== "nenhum").map(s => `
-                        <tr>
-                          <td><strong>${esc(s.nome)}</strong></td>
+              ${activeNeg ? `
+                <div class="card card-highlight" style="display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+                    <div>
+                      <span class="badge-gold">Reunião Presencial • Parque São Jorge</span>
+                      <div style="font-size:18px;font-weight:900;margin-top:4px;">${esc(activeNeg.empresa)}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${esc(activeNeg.representante || "Diretor Executivo")} • ${esc(activeNeg.posicaoCamisa)}</div>
+                    </div>
+                    <div class="text-right">
+                      <span class="${activeNeg.status === "Assinado" ? "badge-green" : activeNeg.status === "Recusada" ? "badge-red" : "badge-gold"}">${esc(activeNeg.status)}</span>
+                      <div style="font-size:15px;font-weight:900;margin-top:4px;">${fmtBRL(activeNeg.valorOfertadoAnual)}/ano</div>
+                    </div>
+                  </div>
+
+                  <div style="background:#09090b;border:1px solid var(--border);border-radius:10px;padding:10px;">
+                    <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+                      <span>Tolerância do Representante: <strong>${activeNeg.tolerancia ?? 80}%</strong></span>
+                      <span>Dificuldade: <strong>Nível ${activeNeg.dificuldade || 3}/5</strong> (Rodada ${activeNeg.rodadas || 1})</span>
+                    </div>
+                    <div class="tol-track">
+                      <div class="tol-fill" style="width:${activeNeg.tolerancia ?? 80}%;background:${(activeNeg.tolerancia ?? 80) > 50 ? "var(--emerald)" : (activeNeg.tolerancia ?? 80) > 25 ? "var(--gold)" : "var(--red)"};"></div>
+                    </div>
+                    <div style="font-size:11px;color:#fde047;margin-top:6px;">
+                      Meta Esportiva Exigida: <strong>${esc(activeNeg.metaEsportiva || "Top 6 Brasileirão")}</strong>
+                    </div>
+                  </div>
+
+                  <div class="chat-box">
+                    ${(activeNeg.chat || []).map(msg => `
+                      <div class="chat-msg ${msg.sender}">
+                        ${msg.name ? `<div style="font-size:10px;font-weight:900;margin-bottom:2px;opacity:0.85;">${esc(msg.name)}</div>` : ""}
+                        <div>${esc(msg.text)}</div>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  ${(activeNeg.status !== "Assinado" && activeNeg.status !== "Recusada") ? `
+                    <form onsubmit="sendNegotiationRound(event, '${activeNeg.id}')" style="display:flex;flex-direction:column;gap:8px;">
+                      <div class="form-grid">
+                        <div class="field">
+                          <label>Valor Pedido (R$/ano)</label>
+                          <input type="number" id="neg-val-${activeNeg.id}" value="${activeNeg.contraProposta || Math.round(activeNeg.valorOfertadoAnual * 1.1)}" />
+                        </div>
+                        <div class="field">
+                          <label>Duração (Anos)</label>
+                          <select id="neg-years-${activeNeg.id}">
+                            ${[1,2,3,4,5].map(y => `<option value="${y}" ${activeNeg.duracaoAnos === y ? "selected" : ""}>${y} ano(s)</option>`).join("")}
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label>Postura na Reunião</label>
+                          <select id="neg-stance-${activeNeg.id}">
+                            <option value="colaborativa">Colaborativa (-desgaste)</option>
+                            <option value="firme" selected>Firme / Profissional</option>
+                            <option value="agressiva">Agressiva (+risco de romper)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <input type="text" id="neg-msg-${activeNeg.id}" placeholder="Fala opcional ao representante (ex: 'Temos a maior torcida de SP...')" />
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="submit" class="btn btn-primary" style="flex:1;">Enviar Contraproposta na Conversa</button>
+                        <button type="button" class="btn btn-gold" onclick="signBusinessProposal('${activeNeg.id}')">Fechar & Assinar Acordo</button>
+                      </div>
+                    </form>
+                  ` : ""}
+                </div>
+              ` : ""}
+            </div>
+
+          ` : state.businessSubTab === "pesquisa" ? `
+            <div class="section-stack">
+              <form class="card card-highlight" onsubmit="runSponsorResearch(event)">
+                <span class="badge-gold">Inteligência Comercial • Prospecção Ativa</span>
+                <div class="card-title" style="margin-top:6px;">Pesquisa de Patrocinadores (Camisa ou Naming Rights)</div>
+                <div class="card-desc">Informe uma empresa e a propriedade desejada para consultar as exigências financeiras, metas esportivas e abrir negociação direta.</div>
+                <div class="form-grid" style="margin-bottom:12px;">
+                  <div class="field">
+                    <label>Nome da Empresa</label>
+                    <input type="text" id="pesq-empresa" placeholder="Ex: Samsung, Itaú, Red Bull, Vivo..." />
+                  </div>
+                  <div class="field">
+                    <label>Segmento / Setor</label>
+                    <input type="text" id="pesq-setor" placeholder="Ex: Tecnologia, Banco, Bebidas..." />
+                  </div>
+                  <div class="field">
+                    <label>Intenção / Propriedade Desejada</label>
+                    <select id="pesq-prop">
+                      <option value="Peito / Máster Frontal">Camisa: Peito / Máster Frontal</option>
+                      <option value="Naming Rights da Arena">Estádio: Naming Rights da Arena</option>
+                      <option value="Mangas (Esquerda/Direita)">Camisa: Mangas (Esquerda/Direita)</option>
+                      <option value="Omoplata / Clavícula">Camisa: Omoplata / Clavícula</option>
+                      <option value="Costas Superior (Acima Número)">Camisa: Costas Superior (Acima Número)</option>
+                      <option value="Barra Frontal Inferior">Camisa: Barra Frontal Inferior</option>
+                      <option value="Costas Inferior (Barra)">Camisa: Costas Inferior (Barra)</option>
+                      <option value="Calção / Barra Lateral">Uniforme: Calção / Barra Lateral</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-gold">Consultar Exigências da Empresa</button>
+              </form>
+
+              <div class="grid-2">
+                ${state.sponsorResearchHistory.map(item => `
+                  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="badge-dark">${esc(item.setor)}</span>
+                        <span class="badge-gold">Dificuldade Nível ${item.dificuldade}/5</span>
+                      </div>
+                      <div style="font-size:18px;font-weight:900;margin-top:8px;">${esc(item.empresa)}</div>
+                      <div style="font-size:12px;color:var(--muted);">Alvo: <strong>${esc(item.propriedade)}</strong> • Contato: ${esc(item.representante)}</div>
+                      <div style="background:#09090b;border:1px solid var(--border);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;">
+                        <div style="margin-bottom:4px;"><strong style="color:#6ee7b7;">Exigência Financeira:</strong> ${esc(item.exigenciaFinanceira)}</div>
+                        <div><strong style="color:#fde047;">Exigência Esportiva:</strong> ${esc(item.exigenciaEsportiva)}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:10px;">
+                      <div>
+                        <div class="kpi-label">Patamar Estimado</div>
+                        <div style="font-size:16px;font-weight:900;">${fmtBRL(item.valorSugerido)}/ano</div>
+                      </div>
+                      <button class="btn btn-primary" onclick="startNegotiationFromResearch('${item.id}')">Iniciar Negociação na Sala →</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+          ` : `
+            <div class="card">
+              <div class="card-title">Contratos Vigentes & Vencendo (Revisão da Nova Gestão)</div>
+              <div class="card-desc">Como você acabou de assumir o Corinthians, é possível chamar para a Sala do Diretor tanto os patrocinadores com contrato vencendo quanto os acordos já em andamento para tentar reajuste.</div>
+              <div class="table-wrap" style="margin-top:10px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Empresa</th>
+                      <th>Propriedade</th>
+                      <th>Vencimento</th>
+                      <th class="text-right">Valor Atual/Ano</th>
+                      <th class="text-right">Ação Comercial</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${state.sponsors.filter(s => s.ladoCamisa !== "nenhum").map(s => {
+                      const isExp = expSponsorIds.has(s.id);
+                      return `
+                        <tr style="${isExp ? "background:rgba(234,179,8,0.08);" : ""}">
+                          <td>
+                            <strong>${esc(s.nome)}</strong>
+                            ${isExp ? ` <span class="badge-red">VENCENDO</span>` : ` <span class="badge-dark">EM ANDAMENTO</span>`}
+                          </td>
                           <td>${esc(s.posicaoCamisa)}</td>
-                          <td style="color:var(--muted);">${esc(s.vencimento || "2027-12-31")}</td>
+                          <td style="color:${isExp ? "#fde047" : "var(--muted)"};font-weight:${isExp ? "800" : "400"};">${esc(s.vencimento || "2027-12-31")}</td>
+                          <td class="text-right"><strong>${fmtBRL(s.valorAnual)}</strong></td>
                           <td class="text-right">
-                            <input type="number" value="${s.valorAnual}" onchange="updateExistingSponsor('${s.id}', this.value)" style="width:140px;text-align:right;font-family:monospace;" />
+                            <button class="btn ${isExp ? "btn-gold" : "btn-primary"}" style="padding:5px 10px;font-size:11px;" onclick="startExistingSponsorRenegotiation('${s.id}')">
+                              ${isExp ? "Renegociar Vencimento" : "Renegociar Contrato Vigente"}
+                            </button>
                           </td>
                         </tr>
-                      `).join("")}
-                    </tbody>
-                  </table>
-                </div>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
               </div>
             </div>
           `}
@@ -1884,7 +2605,7 @@
                 <div>
                   <div class="kpi-label" style="margin-bottom:6px;">Clique para destacar na camisa:</div>
                   <div style="max-height:230px;overflow-y:auto;">
-                    ${state.sponsors.filter(s => s.ladoCamisa !== "nenhum").map(s => `
+                    ${state.sponsors.filter(s => s.ladoCamisa === "frente" || s.ladoCamisa === "verso").map(s => `
                       <button class="spot-item ${sel.id === s.id ? "selected" : ""}" onclick="selectSponsorSpot('${s.id}', '${s.ladoCamisa}')">
                         <span>${esc(s.nome)} <small style="opacity:0.75;">(${esc(s.posicaoCamisa)})</small></span>
                         <span>${fmtBRL(s.valorAnual)}/ano</span>
