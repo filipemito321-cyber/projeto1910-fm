@@ -657,11 +657,17 @@
     // --- METRICS ENGINE ---
     function getMetrics() {
       const p = state.params;
+      const dividaInicial = Number(p.dividaInicial) || 2800000000;
+      const metaReducao = Number(p.metaReducaoDivida) || 450000000;
+      const dividaAlvo = Math.max(0, dividaInicial - metaReducao);
       const dividaAtual = state.debts.reduce((s, d) => s + (Number(d.saldoAtual) || 0), 0);
       const totalPagoDivida = state.payments.reduce((s, x) => s + (Number(x.valor) || 0), 0);
-      const reducaoLiquida = Math.max(0, p.dividaInicial - dividaAtual);
-      const pctMetaDivida = p.metaReducaoDivida > 0 ? Math.min(1, reducaoLiquida / p.metaReducaoDivida) : 0;
-      const jurosProximoMes = dividaAtual * (Number(p.taxaJurosMensal) || 0.0085);
+      const variacaoDivida = dividaInicial - dividaAtual; // positivo = diminuiu, negativo = aumentou com juros/empréstimos
+      const reducaoLiquida = Math.max(0, variacaoDivida);
+      const aumentoLiquido = Math.max(0, -variacaoDivida);
+      const pctMetaDivida = metaReducao > 0 ? Math.max(0, Math.min(1, variacaoDivida / metaReducao)) : 0;
+      const faltaParaMetaDivida = Math.max(0, metaReducao - variacaoDivida);
+      const jurosProximoMes = state.debts.reduce((s, d) => s + (Number(d.saldoAtual) || 0) * (Number(d.taxaMensal) || Number(p.taxaJurosMensal) || 0.0085), 0);
 
       const activePlayers = state.players.filter(j => j.status === "Ativo");
       const calcCost = (j) => (Number(j.salario) || 0) * (1 + (Number(p.aliquotaEncargosCLT) || 0.35)) + (Number(j.imagem) || 0);
@@ -721,7 +727,7 @@
       }).sort((a, b) => a.vencimento.localeCompare(b.vencimento));
 
       return {
-        dividaAtual, totalPagoDivida, reducaoLiquida, pctMetaDivida, jurosProximoMes,
+        dividaInicial, metaReducao, dividaAlvo, dividaAtual, totalPagoDivida, variacaoDivida, reducaoLiquida, aumentoLiquido, pctMetaDivida, faltaParaMetaDivida, jurosProximoMes,
         activePlayers, calcCost, folhaMensalAtual, excessoMetaFolha, alivioMensalSaidas, folhaMensalPosSaidas,
         totalArrecadadoVendas, caixaAtual, orcamentoSalario, orcamentoTransferencia,
         bansAtivos, bansVencidos, totalValorBans, receitaAnual,
@@ -924,7 +930,9 @@
             <div class="card card-kpi">
               <div class="kpi-label">Dívida Consolidada Atual</div>
               <div class="kpi-value">${fmtBRL(m.dividaAtual)}</div>
-              <div class="kpi-sub">Balanço 2026 (Déficit 10m: R$ 392,2 Mi)</div>
+              <div class="kpi-sub" style="color:${m.variacaoDivida > 0 ? "#6ee7b7" : m.variacaoDivida < 0 ? "#fca5a5" : "var(--muted)"};">
+                ${m.variacaoDivida > 0 ? `↓ Diminuiu ${fmtBRL(m.reducaoLiquida)} desde a base` : m.variacaoDivida < 0 ? `↑ Aumentou ${fmtBRL(m.aumentoLiquido)} (juros/empréstimos)` : `Base inicial: ${fmtBRL(m.dividaInicial)} (Déficit 10m: R$ 392,2 Mi)`}
+              </div>
             </div>
             <div class="card card-kpi-gold">
               <div class="kpi-label">Caixa Total do Clube</div>
@@ -944,23 +952,43 @@
           </div>
 
           <div class="grid-2">
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <div class="card-title" style="margin:0;">Meta de Redução da Dívida</div>
-                <span class="badge-gold">${(m.pctMetaDivida * 100).toFixed(1)}%</span>
+            <div class="card card-highlight">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <div class="card-title" style="margin:0;">Meta de Redução da Dívida</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+                    Alvo: reduzir <strong>${fmtBRL(m.metaReducao)}</strong> (de ${fmtBRL(m.dividaInicial)} para ${fmtBRL(m.dividaAlvo)})
+                  </div>
+                </div>
+                <span class="${m.variacaoDivida > 0 ? "badge-green" : m.variacaoDivida < 0 ? "badge-red" : "badge-gold"}" style="font-size:11px;padding:4px 10px;">
+                  ${(m.pctMetaDivida * 100).toFixed(1)}% da Meta
+                </span>
               </div>
-              <div class="progress-track"><div class="progress-fill" style="width:${(m.pctMetaDivida * 100).toFixed(1)}%"></div></div>
-              <div class="grid-2" style="margin:12px 0;">
-                <div style="background:#09090b;padding:10px;border-radius:8px;border:1px solid var(--border);">
-                  <div class="kpi-label">Déficit (10 Primeiros Meses)</div>
-                  <div style="font-size:15px;font-weight:900;margin-top:3px;">R$ 392.200.000</div>
+
+              <div class="progress-track" style="height:16px;margin:12px 0 6px;position:relative;">
+                <div class="progress-fill" style="width:${(m.pctMetaDivida * 100).toFixed(1)}%;background:${m.variacaoDivida > 0 ? "linear-gradient(90deg, #10b981 0%, #eab308 100%)" : "linear-gradient(90deg, #ffffff 0%, var(--gold) 100%)"};"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:12px;">
+                <span>Base: ${fmtBRL(m.dividaInicial)}</span>
+                <span>${m.variacaoDivida >= 0 ? `Faltam ${fmtBRL(m.faltaParaMetaDivida)} p/ meta` : `Acima da base em +${fmtBRL(m.aumentoLiquido)}`}</span>
+                <span>Meta: ${fmtBRL(m.dividaAlvo)}</span>
+              </div>
+
+              <div class="grid-2" style="margin:10px 0;gap:10px;">
+                <div style="background:#09090b;padding:10px;border-radius:8px;border:1px solid ${m.variacaoDivida > 0 ? "rgba(16,185,129,0.45)" : m.variacaoDivida < 0 ? "rgba(239,68,68,0.45)" : "var(--border)"};">
+                  <div class="kpi-label">${m.variacaoDivida >= 0 ? "Quanto Já Diminuiu (Líquido)" : "Variação Líquida (Juros > Pagos)"}</div>
+                  <div style="font-size:15px;font-weight:900;margin-top:3px;color:${m.variacaoDivida > 0 ? "#6ee7b7" : m.variacaoDivida < 0 ? "#fca5a5" : "#fff"};">
+                    ${m.variacaoDivida > 0 ? `- ${fmtBRL(m.reducaoLiquida)}` : m.variacaoDivida < 0 ? `+ ${fmtBRL(m.aumentoLiquido)}` : fmtBRL(0)}
+                  </div>
+                  <div style="font-size:10px;color:var(--muted);margin-top:2px;">Amortizado bruto: ${fmtBRL(m.totalPagoDivida)}</div>
                 </div>
                 <div style="background:#09090b;padding:10px;border-radius:8px;border:1px solid var(--border);">
-                  <div class="kpi-label">Dívida Paga no Save</div>
-                  <div style="font-size:15px;font-weight:900;margin-top:3px;">${fmtBRL(m.totalPagoDivida)}</div>
+                  <div class="kpi-label">Resultado Atual da Dívida</div>
+                  <div style="font-size:15px;font-weight:900;margin-top:3px;color:#fde047;">${fmtBRL(m.dividaAtual)}</div>
+                  <div style="font-size:10px;color:var(--muted);margin-top:2px;">Juros próx. mês: +${fmtBRL(m.jurosProximoMes)}</div>
                 </div>
               </div>
-              <button class="btn btn-primary" onclick="setTab('gestao')">Abrir Gestão do Clube, Empréstimos & Transferbans →</button>
+              <button class="btn btn-primary btn-full" onclick="setTab('gestao')">Abrir Gestão do Clube, Empréstimos & Amortização →</button>
             </div>
 
             <div class="card">
